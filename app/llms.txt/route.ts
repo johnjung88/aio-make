@@ -17,7 +17,8 @@ export function GET() {
     "- [문의](" + siteUrl + "/contact)",
     "- [이용 안내](" + siteUrl + "/terms)",
     "- [의뢰 준비 체크리스트](" + siteUrl + "/guides/project-checklist)",
-    "- [공개 작업](" + siteUrl + "/work)",
+    "- [컨텐츠 레퍼런스](" + siteUrl + "/content/references)",
+    "- [마케팅 작업](" + siteUrl + "/marketing/work)",
     "",
     ...divisions.flatMap((d) => [
       "## " + d.label,
