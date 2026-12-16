@@ -515,6 +515,11 @@
   flex-wrap: wrap;
   min-height: 44px;
 }
+.page :global(.channel-name) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
 .page :global(.chh svg) {
   width: 26px;
   height: 26px;
@@ -523,14 +528,14 @@
 .page :global(.chh b) {
   font: 800 20px/1.2 var(--hd);
 }
-.page :global(.chh span) {
+.page :global(.chh .ext) {
   font: 500 15px/1 var(--bd);
   color: var(--soft);
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: rgba(244, 243, 239, 0.35);
 }
-.page :global(.chh:hover span),
+.page :global(.chh:hover .ext),
 .page :global(.chh:hover b) {
   color: var(--lav);
 }
@@ -804,6 +809,15 @@
   }
   .page :global(.ch .ds .b) {
     display: block;
+  }
+  .page :global(.ch) {
+    text-align: center;
+  }
+  .page :global(.chh) {
+    justify-content: center;
+  }
+  .page :global(.ch .ds:not(:has(+ .three))) {
+    margin-bottom: 0;
   }
 }
 
@@ -1163,6 +1177,17 @@
     position: relative;
     z-index: 2;
     margin-top: -34px;
+    width: 100%;
+    justify-self: center;
+  }
+  .page :global(.wtxt .tags),
+  .page :global(.wst),
+  .page :global(.acts) {
+    justify-content: center;
+  }
+  .page :global(.wttl),
+  .page :global(.aimark) {
+    text-align: center;
   }
   .page :global(.wttl) {
     margin-top: 10px;
@@ -1185,11 +1210,12 @@
   }
   .page :global(.acts) {
     margin-top: 12px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
   }
   .page :global(.acts .btn) {
-    grid-column: 1/-1;
+    width: 100%;
+  }
+  .page :global(.acts .chl) {
+    padding-inline: 12px;
   }
   .page :global(.aimark) {
     margin-top: 16px;
@@ -1226,7 +1252,8 @@
     grid-auto-columns: 38vw;
   }
   .page :global(.soon) {
-    padding-left: 70px;
+    justify-content: space-between;
+    padding-left: 0;
     min-height: 60px;
     gap: 14px;
   }

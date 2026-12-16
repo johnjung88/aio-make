@@ -510,28 +510,33 @@
   background: var(--ink2);
 }
 .page :global(.chh) {
-  display: inline-grid;
-  grid-template-columns: auto auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 10px;
-  vertical-align: top;
+  text-align: center;
+}
+.page :global(.channel-name) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 .page :global(.chh svg) {
   width: 26px;
   height: 26px;
+  flex: none;
 }
 .page :global(.chh b) {
   font: 800 20px/1.2 var(--hd);
 }
-.page :global(.chh span) {
-  grid-column: 1 / -1;
+.page :global(.chh .ext) {
   font: 500 15px/1 var(--bd);
   color: var(--soft);
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: rgba(244, 243, 239, 0.35);
 }
-.page :global(.chh:hover span),
+.page :global(.chh:hover .ext),
 .page :global(.chh:hover b) {
   color: var(--lav);
 }
@@ -667,6 +672,7 @@
     bottom: 0;
     z-index: 2;
     padding: 0 var(--gr) 20px var(--gl);
+    text-align: center;
   }
   .page :global(.over .ttl) {
     margin: 0;
@@ -677,19 +683,14 @@
     display: block;
   }
   .page :global(.over .act) {
-    justify-content: flex-start;
     margin-top: 14px;
     gap: 14px;
   }
   .page :global(.info) {
-    text-align: left;
     margin-top: 16px;
   }
   .page :global(.info .dup) {
     display: none;
-  }
-  .page :global(.tags) {
-    justify-content: flex-start;
   }
   .page :global(.log) {
     font-size: 16px;
@@ -704,6 +705,16 @@
   }
   .page :global(.ep .txt) {
     padding: 20px;
+    text-align: center;
+  }
+  .page :global(.ep .wk),
+  .page :global(.ep h3),
+  .page :global(.ep .go) {
+    align-self: center;
+    text-wrap: balance;
+  }
+  .page :global(.ep .st) {
+    justify-content: center;
   }
   .page :global(.scroller) {
     display: grid;
@@ -739,9 +750,14 @@
   .page :global(.pp) {
     background: var(--ink3);
   }
-  .page :global(.pp .tg),
-  .page :global(.pp .ig) {
+  .page :global(.pp .tg) {
     white-space: nowrap;
+  }
+  .page :global(.pp .ig) {
+    align-self: stretch;
+    justify-content: center;
+    gap: 5px;
+    margin-inline: -14px;
   }
   .page :global(.dots) {
     display: flex;

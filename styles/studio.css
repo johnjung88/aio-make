@@ -408,12 +408,22 @@
   .studio .drawer a {
     display: flex;
     align-items: center;
+    justify-content: center;
     min-height: 52px;
     font: 700 17px/1 var(--hd);
     border-bottom: 1px solid var(--line);
   }
   .studio .drawer a:last-child {
     border-bottom: 0;
+  }
+  .studio .routes .rt {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr);
+    padding-inline: 14px;
+    text-align: center;
+  }
+  .studio .routes .rt .th {
+    margin-top: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

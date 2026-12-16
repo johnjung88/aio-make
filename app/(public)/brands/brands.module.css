@@ -888,12 +888,19 @@
     grid-template-columns: 1fr;
     gap: 36px;
   }
+  .page :global(.hg .tx),
+  .page :global(.kd .tx),
+  .page :global(.fit),
+  .page :global(.endb h2) {
+    text-align: center;
+  }
   .page :global(.bigl) {
     font-size: clamp(40px, 11.2vw, 46px);
     margin-top: 18px;
   }
   .page :global(.subl) {
     font-size: 16px;
+    margin-inline: auto;
   }
   .page :global(.cta) {
     width: 100%;
@@ -910,6 +917,8 @@
   }
   .page :global(.legend) {
     margin-right: 0;
+    width: 72%;
+    justify-content: center;
   }
   .page :global(.pcard) {
     left: auto;

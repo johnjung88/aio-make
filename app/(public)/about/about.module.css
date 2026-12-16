@@ -677,9 +677,14 @@
   }
   .page :global(.jt) {
     padding: 24px 20px 26px;
+    text-align: center;
   }
   .page :global(.jt h3) {
     font-size: 28px;
+  }
+  .page :global(.jt h3),
+  .page :global(.jt .more) {
+    align-self: center;
   }
   .page :global(.jb) {
     font-size: 16px;

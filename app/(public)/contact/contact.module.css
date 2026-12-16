@@ -598,9 +598,11 @@
   .page :global(.chd) {
     padding-top: 0;
     margin-bottom: 28px;
+    text-align: center;
   }
   .page :global(.chd .ln) {
     margin-top: 14px;
+    margin-inline: auto;
   }
   .page :global(.cg) {
     margin-top: 36px;
