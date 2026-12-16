@@ -88,7 +88,6 @@ export type StudioCatalog = {
     handle: string;
     label: string;
     profileUrl: string;
-    homeIntro: string;
     workIntro: string;
     followLabel: string;
   }[];

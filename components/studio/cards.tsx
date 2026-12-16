@@ -181,16 +181,12 @@ export function ChannelCards({ work }: { work?: StudioWork }) {
               <b>{channel.label}</b>
               <span className="ext">{channel.handle}</span>
             </a>
-            <p className="ds">
-              {work ? (
-                <>
-                  《{work.title}》{" "}
-                  <span className="b">{channel.workIntro}</span>
-                </>
-              ) : (
-                channel.homeIntro
-              )}
-            </p>
+            {work && (
+              <p className="ds">
+                《{work.title}》{" "}
+                <span className="b">{channel.workIntro}</span>
+              </p>
+            )}
             {parts.length > 0 && (
               <ul className="three">
                 {parts.map(({ work, episode, part }) => (

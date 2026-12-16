@@ -510,21 +510,21 @@
   background: var(--ink2);
 }
 .page :global(.chh) {
-  display: inline-flex;
+  display: inline-grid;
+  grid-template-columns: auto auto;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
-  min-height: 44px;
+  vertical-align: top;
 }
 .page :global(.chh svg) {
   width: 26px;
   height: 26px;
-  flex: none;
 }
 .page :global(.chh b) {
   font: 800 20px/1.2 var(--hd);
 }
 .page :global(.chh span) {
+  grid-column: 1 / -1;
   font: 500 15px/1 var(--bd);
   color: var(--soft);
   text-decoration: underline;
@@ -534,12 +534,6 @@
 .page :global(.chh:hover span),
 .page :global(.chh:hover b) {
   color: var(--lav);
-}
-.page :global(.ch .ds) {
-  color: #cfced7;
-  font-size: 15px;
-  margin: 4px 0 18px;
-  text-wrap: balance;
 }
 .page :global(.three) {
   display: grid;
