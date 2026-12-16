@@ -38,7 +38,7 @@ export function shortLinkDestination(
   segments: string[],
   query: URLSearchParams,
 ) {
-  const fallback = "/content/contact";
+  const fallback = "/contact";
   const [account, kind, contentId] = segments;
   if (
     !/^a\d{3}$/.test(account ?? "") ||

@@ -1,152 +1,55 @@
-import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
-import { execFileSync } from "node:child_process";
-import path from "node:path";
-import ts from "typescript";
+import { test } from "node:test";
+import { existsSync, readFileSync } from "node:fs";
 import {
-  kakaoChatUrl,
-  contactDivision,
-  KAKAO_CHANNEL_URL,
-} from "../lib/contact-channels.ts";
-import { track } from "../lib/tracking-events.ts";
-import { seoDescriptions } from "../lib/seo-descriptions.ts";
-import { developmentSchemaOffers } from "../lib/development-offers.ts";
-import { marketingFaq } from "../lib/marketing-faq.ts";
-import { faqSchema } from "../lib/seo.ts";
+  pageMetadata,
+  siteDescription,
+  siteName,
+  siteUrl,
+} from "../lib/metadata.ts";
+import { organizationSchema, websiteSchema } from "../lib/seo.ts";
+import { assertNoPrivateNames } from "./support/private-names.mjs";
 
-test("Kakao component renders no links when empty and secure chat links when configured", () => {
-  const require = createRequire(import.meta.url);
-  let source = readFileSync(
-    new URL("../components/kakao-contact.tsx", import.meta.url),
-    "utf8",
-  )
-    .replace(
-      'import { usePathname } from "next/navigation";',
-      'const usePathname = () => "/content/services/webtoon";',
-    )
-    .replace(
-      'import styles from "./kakao-contact.module.css";',
-      'const styles = { header:"header", footer:"footer", button:"button" };',
-    );
-  source = source
-    .replaceAll(
-      '"@/lib/contact-channels"',
-      JSON.stringify(
-        new URL("../lib/contact-channels.ts", import.meta.url).href,
-      ),
-    )
-    .replaceAll(
-      '"@/lib/tracking-events"',
-      JSON.stringify(
-        new URL("../lib/tracking-events.ts", import.meta.url).href,
-      ),
-    );
-  let code = ts.transpileModule(source, {
-    compilerOptions: {
-      jsx: ts.JsxEmit.ReactJSX,
-      module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ES2022,
-    },
-  }).outputText;
-  code = code.replaceAll(
-    '"react/jsx-runtime"',
-    JSON.stringify(
-      pathToFileURL(
-        path.join(
-          path.dirname(require.resolve("react/package.json")),
-          "jsx-runtime.js",
-        ),
-      ).href,
-    ),
+test("스튜디오 검색·공유 정보에는 기존 가격 대신 실제 브랜드와 주소가 들어간다", () => {
+  assert.equal(siteName, "AIO MAKE STUDIO");
+  assert.match(siteDescription, /AI 인플루언서/);
+  const meta = pageMetadata(
+    "브랜드 협업",
+    "두 가지 협업 방법을 알아보세요.",
+    "/brands",
   );
-  const component =
-    "data:text/javascript;base64," + Buffer.from(code).toString("base64");
-  const script = `import assert from 'node:assert/strict'; import { renderToStaticMarkup } from ${JSON.stringify(pathToFileURL(path.join(path.dirname(require.resolve("react-dom/package.json")), "server.node.js")).href)}; import { KakaoContact } from ${JSON.stringify(component)};
-    assert.equal(renderToStaticMarkup(KakaoContact({channelUrl:""})), "");
-    const html=renderToStaticMarkup(KakaoContact({channelUrl:"https://pf.kakao.com/_localtest/"}));
-    assert.ok(html.includes('href="https://pf.kakao.com/_localtest/chat"')); assert.ok(html.includes('target="_blank"')); assert.ok(html.includes('rel="noopener"'));`;
-  execFileSync(
-    process.execPath,
-    ["--experimental-strip-types", "--input-type=module", "-e", script],
-    { stdio: "pipe" },
-  );
-  assert.equal(KAKAO_CHANNEL_URL, "");
+  assert.equal(meta.description, "두 가지 협업 방법을 알아보세요");
+  assert.equal(meta.alternates.canonical, siteUrl + "/brands");
   assert.equal(
-    kakaoChatUrl("https://pf.kakao.com/_localtest/chat/"),
-    "https://pf.kakao.com/_localtest/chat",
+    meta.openGraph.images[0].url,
+    siteUrl + "/studio/share-card.png",
   );
+  assert.equal(meta.twitter.images[0].url, meta.openGraph.images[0].url);
+  assert.deepEqual(organizationSchema.sameAs, [
+    "https://www.instagram.com/aio.make.studio/",
+    "https://www.youtube.com/@aio.make.studio",
+  ]);
+  assert.equal(websiteSchema.publisher["@id"], organizationSchema["@id"]);
 });
 
-test("Kakao click sends page and division to dataLayer and gtag", () => {
-  const previous = globalThis.window,
-    calls = [];
-  globalThis.window = { dataLayer: [], gtag: (...args) => calls.push(args) };
-  try {
-    track("kakao_chat_click", {
-      page: "/lab/services/website",
-      division: contactDivision("/lab/services/website"),
-    });
-    assert.deepEqual(window.dataLayer, [
-      {
-        event: "kakao_chat_click",
-        page: "/lab/services/website",
-        division: "development",
-      },
-    ]);
-    assert.deepEqual(calls, [
-      [
-        "event",
-        "kakao_chat_click",
-        { page: "/lab/services/website", division: "development" },
-      ],
-    ]);
-    assert.equal(contactDivision("/about"), "main");
-    assert.equal(contactDivision("/content"), "video");
-  } finally {
-    globalThis.window = previous;
-  }
-});
-
-test("Audited descriptions meet the public length and punctuation contract", () => {
-  assert.equal(Object.keys(seoDescriptions).length, 39);
-  for (const [path, description] of Object.entries(seoDescriptions)) {
-    assert.ok(
-      description.length >= 70 && description.length <= 160,
-      `${path}: ${description.length}`,
+test("공개 검색 자료에는 폐지된 주소·검토용 URL·비공개 인물이 들어가지 않는다", () => {
+  for (const path of ["app/sitemap.ts", "app/llms.txt/route.ts"]) {
+    const text = readFileSync(path, "utf8");
+    assert.doesNotMatch(
+      text,
+      /\/(content|marketing|lab|work)["/]|\bpricing\b|review\.ts|studioLocalReview/,
     );
-    assert.doesNotMatch(description, /[\r\n]|[.。]$/);
-    assert.doesNotMatch(description, /마케팅 가이드 마케팅/);
+    assert.match(text, /\bindexable\b/);
+    assertNoPrivateNames(text);
   }
-});
-
-test("FAQs serialize the same source and development offers preserve current prices without VAT assumptions", () => {
-  for (const id of ["integrated", "sns", "ai-influencer", "seo"]) {
-    const items = marketingFaq(id),
-      schema = faqSchema(items);
-    assert.deepEqual(
-      schema.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]),
-      items,
-    );
-    assert.equal(new Set(items.map(([q]) => q)).size, items.length);
+  for (const path of [
+    "public/social/main-seo2.jpg",
+    "public/quote-service-detail/index.html",
+    "public/lab-renewal/sources.json",
+    "public/studio/phone_full.jpg",
+  ]) {
+    assert.equal(existsSync(path), false, path);
   }
-  assert.deepEqual(
-    developmentSchemaOffers("website").map(
-      (o) => o.price ?? o.priceSpecification.minPrice,
-    ),
-    [100000, 200000, 300000, 30000],
-  );
-  assert.deepEqual(
-    developmentSchemaOffers("shopping-mall").map((o) => o.price),
-    [150000, 300000],
-  );
-  assert.equal(developmentSchemaOffers("automation"), undefined);
-  assert.equal(developmentSchemaOffers("program"), undefined);
-  assert.ok(
-    !JSON.stringify(developmentSchemaOffers("website")).includes(
-      "valueAddedTaxIncluded",
-    ),
-  );
+  assert.match(readFileSync("app/robots.ts", "utf8"), /disallow: "\/"/);
+  assert.ok(existsSync("public/studio/share-card.png"));
 });

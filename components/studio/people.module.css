@@ -1,0 +1,1068 @@
+/* 머리띠 */
+
+/* 머리 */
+.list :global(.head) {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(44px, 6vw, 84px) clamp(28px, 3.4vw, 48px);
+}
+.list :global(.head .wrap) {
+  text-align: center;
+}
+.list :global(.head h1) {
+  font-weight: 900;
+  font-size: clamp(44px, 5.6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.list :global(.head .sub) {
+  margin-top: 16px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  color: #cfced7;
+  text-wrap: balance;
+}
+.list :global(.note) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font: 500 14px/1.4 var(--bd);
+  color: var(--muted);
+}
+.list :global(.note i) {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--lav);
+  position: relative;
+}
+.list :global(.note i::after) {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--lav);
+}
+
+/* 인물 카드 */
+.list :global(.cast) {
+  padding-bottom: clamp(56px, 7vw, 104px);
+}
+.list :global(.people) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.7vw, 24px);
+}
+.list :global(.pp) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  border-radius: 16px;
+}
+.list :global(.pp .pic) {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ink3);
+  box-shadow: 0 0 0 1px rgba(244, 243, 239, 0.12);
+  transition: box-shadow 0.25s;
+}
+.list :global(.pp:hover .pic) {
+  box-shadow: 0 0 0 2px var(--lav);
+}
+.list :global(.pp img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.list :global(.pp:hover img) {
+  transform: scale(1.04);
+}
+.list :global(.pp .tg) {
+  margin-top: 26px;
+  font: 600 11px/1 var(--lt);
+  letter-spacing: 0.04em;
+  color: var(--lav);
+}
+.list :global(.pp h2) {
+  margin-top: 12px;
+  font-weight: 800;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.list :global(.pp .hn) {
+  font: 500 14px/1.3 var(--bd);
+  color: var(--muted);
+  margin-top: 6px;
+}
+.list :global(.pp .one) {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #e2e1e8;
+  text-wrap: balance;
+}
+.list :global(.pp .ig) {
+  margin-top: auto;
+  padding-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  font: 700 14px/1 var(--bd);
+  color: var(--lav);
+}
+.list :global(.pp .ig svg) {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.list :global(.pp:hover .ig) {
+  color: #fff;
+}
+
+/* 협업 띠 */
+.list :global(.ask) {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--ink2);
+}
+.list :global(.ask a) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  font: 700 17px/1.3 var(--hd);
+}
+.list :global(.ask a span) {
+  border-bottom: 1px solid rgba(244, 243, 239, 0.35);
+  padding-bottom: 2px;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.list :global(.ask a svg) {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s;
+}
+.list :global(.ask a:hover span) {
+  color: var(--lav);
+  border-bottom-color: var(--lav);
+}
+.list :global(.ask a:hover svg) {
+  transform: translateX(4px);
+  color: var(--lav);
+}
+
+/* 바닥글 — 여덟 페이지 공통(이 줄부터 「바닥글 끝」까지 글자 그대로 같다) */
+/* 바닥글 끝 */
+
+/* 폰 */
+@media (max-width: 760px) {
+  .list :global(.head) {
+    padding-block: 24px 20px;
+  }
+  .list :global(.head h1) {
+    font-size: 40px;
+  }
+  .list :global(.head .sub) {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .list :global(.note) {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .list :global(.people) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .list :global(.people) {
+    row-gap: 28px;
+  }
+  .list :global(.pp .tg) {
+    margin-top: 16px;
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+  }
+  .list :global(.pp h2) {
+    margin-top: 8px;
+    font-size: clamp(15px, 4.2vw, 18px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .list :global(.pp .hn) {
+    font-size: 12.5px;
+    margin-top: 3px;
+  }
+  .list :global(.pp .one) {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .list :global(.pp .ig) {
+    padding-top: 20px;
+    font-size: 13px;
+    gap: 5px;
+    min-height: 44px;
+  }
+  .list :global(.pp .ig svg) {
+    width: 14px;
+    height: 14px;
+  }
+  .list :global(.ask a) {
+    min-height: 68px;
+    font-size: 16px;
+  }
+}
+
+.profile :global(.draft) {
+  background: repeating-linear-gradient(
+    135deg,
+    #2a2a33 0 10px,
+    #22222a 10px 20px
+  );
+  border-bottom: 1.5px dashed #7a7a8a;
+  padding: 9px var(--gr) 9px var(--gl);
+  font: 500 13px/1.5 var(--bd);
+  color: #e6e5ec;
+  text-align: center;
+}
+.profile :global(.draft em) {
+  font-style: normal;
+  font-size: 11px;
+  color: #bdbcc8;
+  padding: 2px 6px;
+  border: 1px solid #4a4a58;
+  border-radius: 4px;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+/* 머리띠 */
+
+/* 첫 화면 */
+.profile :global(.hero) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: 8px clamp(40px, 5vw, 72px);
+}
+.profile :global(.hero::before) {
+  content: "";
+  position: absolute;
+  inset: -120px -80px -80px 40%;
+  background: var(--person-image, none) center/cover;
+  filter: blur(110px) saturate(1.1);
+  opacity: 0.08;
+  z-index: -1;
+}
+.profile :global(.back) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  font: 500 15px/1 var(--bd);
+  color: var(--soft);
+}
+.profile :global(.back svg) {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.profile :global(.back:hover) {
+  color: var(--lav);
+}
+.profile :global(.face) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(32px, 5vw, 88px);
+  margin-top: clamp(4px, 1vw, 16px);
+}
+.profile :global(.who .tg) {
+  font: 600 13px/1 var(--lt);
+  letter-spacing: 0.06em;
+  color: var(--lav);
+}
+.profile :global(.who h1) {
+  margin-top: 18px;
+  font-weight: 900;
+  font-size: clamp(64px, 8vw, 116px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+.profile :global(.who .one) {
+  margin-top: 22px;
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.45;
+  color: #e2e1e8;
+  text-wrap: balance;
+}
+.profile :global(.who .one span) {
+  display: inline;
+}
+.profile :global(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 28px;
+  margin-top: 34px;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 16px/1 var(--bd);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.profile :global(.btn svg) {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.profile :global(.btn:hover) {
+  background: var(--violet);
+  color: #fff;
+}
+.profile :global(.portrait) {
+  --d: min(560px, 40vw, calc(100svh - 230px));
+  width: var(--d);
+  flex: none;
+}
+.profile :global(.disc) {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ink3);
+  box-shadow:
+    0 0 0 1px rgba(244, 243, 239, 0.12),
+    0 0 0 14px var(--ink),
+    0 0 0 15px rgba(244, 243, 239, 0.08),
+    0 40px 90px -30px rgba(0, 0, 0, 0.9);
+}
+.profile :global(.disc img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.93);
+}
+
+/* 구역 머리 */
+.profile :global(.sec) {
+  padding-block: clamp(56px, 7vw, 104px);
+}
+.profile :global(.body) {
+  border-top: 1px solid var(--line);
+}
+.profile :global(.shd) {
+  font-weight: 800;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.1;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* 소개 */
+.profile :global(.about) {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 0 clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+.profile :global(.cat) {
+  padding-right: clamp(24px, 3vw, 48px);
+  border-right: 1px solid var(--line);
+}
+.profile :global(.cat .k) {
+  font: 500 14px/1.4 var(--bd);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.profile :global(.cat .big) {
+  margin-top: 10px;
+  margin-left: -0.025em;
+  font: 900 clamp(46px, 4.2vw, 60px) / 1 var(--hd);
+  letter-spacing: -0.05em;
+}
+.profile :global(.cat .sub) {
+  margin-top: 12px;
+  font: 700 18px/1.4 var(--bd);
+  letter-spacing: 0;
+  color: #e2e1e8;
+}
+.profile :global(.kw) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.profile :global(.kw li) {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(244, 243, 239, 0.13);
+  border-radius: 4px;
+  font: 500 13px/1 var(--bd);
+  color: var(--muted);
+  cursor: default;
+}
+.profile :global(.say .lead) {
+  margin-left: -0.035em;
+  font: 800 clamp(26px, 2.6vw, 36px) / 1.3 var(--hd);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.profile :global(.say .txt) {
+  margin-top: 20px;
+  font: 400 18px/1.75 var(--bd);
+  color: #cfced7;
+  max-width: 640px;
+}
+.profile :global(.say .txt span) {
+  display: block;
+  text-wrap: balance;
+}
+.profile :global(.say .txt span + span) {
+  margin-top: 6px;
+}
+.profile :global(.say .txt .hang) {
+  text-indent: -0.6em;
+}
+.profile :global(.say .txt .cq) {
+  font-style: normal;
+  margin-right: -0.5em;
+}
+
+/* 출연 작품 */
+.profile :global(.works) {
+  border-block: 1px solid var(--line);
+  background: var(--ink2);
+}
+.profile :global(.works + .postsec) {
+  border-top: 0;
+}
+.profile :global(.wlist) {
+  --wg: clamp(14px, 1.6vw, 22px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wg);
+}
+.profile :global(.wlist > .wc:only-child) {
+  grid-column: 1/-1;
+  justify-self: center;
+  width: calc((100% - var(--wg)) / 2);
+}
+.profile :global(.wc) {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  grid-template-areas: "po main" "po acts";
+  grid-template-rows: 1fr auto;
+  gap: 0 clamp(22px, 2.4vw, 32px);
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--ink3);
+  border: 1px solid var(--line);
+}
+.profile :global(.wpo) {
+  grid-area: po;
+  aspect-ratio: 9/16;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ink4);
+}
+.profile :global(.wpo img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile :global(.wmain) {
+  grid-area: main;
+  align-self: center;
+  padding-top: 4px;
+}
+.profile :global(.tags) {
+  display: flex;
+  flex-wrap: wrap;
+  font: 500 14px/1.3 var(--bd);
+  color: var(--muted);
+}
+.profile :global(.tags span) {
+  display: inline-flex;
+  align-items: center;
+}
+.profile :global(.tags span + span::before) {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--muted);
+  margin: 0 10px;
+}
+.profile :global(.wt) {
+  margin-top: 10px;
+  font-weight: 800;
+  font-size: clamp(24px, 2.1vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.profile :global(.wt > span) {
+  display: block;
+}
+.profile :global(.role) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+.profile :global(.role .rp) {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ink4);
+  box-shadow: 0 0 0 1px rgba(244, 243, 239, 0.12);
+}
+.profile :global(.role .rp img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+.profile :global(.role .rn) {
+  font: 800 18px/1.25 var(--hd);
+}
+.profile :global(.role .rl) {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+  text-wrap: balance;
+  text-indent: -0.45em;
+}
+.profile :global(.role .nw) {
+  white-space: nowrap;
+}
+.profile :global(.wst) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font: 700 15px/1 var(--bd);
+}
+.profile :global(.wst i) {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mag);
+}
+.profile :global(.wacts) {
+  grid-area: acts;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.profile :global(.wb1) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 16px/1 var(--bd);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.profile :global(.wb1:hover) {
+  background: var(--violet);
+  color: #fff;
+}
+.profile :global(.wb1 svg),
+.profile :global(.wb2 svg) {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: currentColor;
+}
+.profile :global(.wb2) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(244, 243, 239, 0.3);
+  font: 700 15px/1 var(--bd);
+  color: var(--paper);
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.profile :global(.wb2:hover) {
+  border-color: var(--lav);
+  color: var(--lav);
+}
+
+/* 게시물 */
+.profile :global(.postsec) {
+  border-top: 1px solid var(--line);
+}
+.profile :global(.lbl) {
+  font: 700 15px/1.4 var(--bd);
+  color: var(--muted);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.profile :global(.posts .lbl a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(244, 243, 239, 0.35);
+}
+.profile :global(.posts .lbl a:hover) {
+  color: var(--lav);
+  text-decoration-color: var(--lav);
+}
+.profile :global(.grid6) {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 0.8vw, 12px);
+}
+.profile :global(.tile) {
+  aspect-ratio: 4/5;
+  border-radius: 10px;
+  background: var(--ink2);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+.profile :global(.tile svg) {
+  width: 26px;
+  height: 26px;
+  color: rgba(244, 243, 239, 0.14);
+}
+.profile :global(.mark) {
+  margin-top: clamp(40px, 5vw, 64px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 15px/1.4 var(--bd);
+  color: var(--soft);
+}
+.profile :global(.mark i) {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--lav);
+  position: relative;
+}
+.profile :global(.mark i::after) {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--lav);
+}
+
+/* 다른 AI 인플루언서 */
+.profile :global(.others) {
+  border-top: 1px solid var(--line);
+}
+.profile :global(.others h2) {
+  font-weight: 800;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.1;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+  text-align: center;
+  text-wrap: balance;
+}
+.profile :global(.people) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+}
+.profile :global(.pp) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  padding: 20px 14px 8px;
+  border-radius: 16px;
+  background: var(--ink2);
+  border: 1px solid var(--line);
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.profile :global(.pp:hover) {
+  background: var(--ink3);
+  border-color: rgba(169, 155, 255, 0.35);
+}
+.profile :global(.pp .pic) {
+  position: relative;
+  width: min(46%, 180px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ink3);
+  box-shadow: 0 0 0 1px rgba(244, 243, 239, 0.1);
+}
+.profile :global(.pp img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.profile :global(.pp:hover img) {
+  transform: scale(1.04);
+}
+.profile :global(.pp .tg) {
+  margin-top: 16px;
+  font: 600 10px/1 var(--lt);
+  letter-spacing: 0.04em;
+  color: var(--lav);
+}
+.profile :global(.pp h3) {
+  margin-top: 8px;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.profile :global(.pp .hn) {
+  font: 500 13px/1.3 var(--bd);
+  color: var(--muted);
+  margin-top: 4px;
+}
+.profile :global(.pp .one) {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #e2e1e8;
+  text-wrap: balance;
+}
+.profile :global(.pp .ig) {
+  margin-top: auto;
+  padding-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font: 700 13px/1 var(--bd);
+  color: var(--lav);
+}
+.profile :global(.pp .ig svg) {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.profile :global(.pp:hover .ig) {
+  color: #fff;
+}
+.profile :global(.dots) {
+  display: none;
+}
+
+/* 협업 띠 */
+.profile :global(.ask) {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--ink2);
+}
+.profile :global(.ask a) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  font: 700 17px/1.3 var(--hd);
+}
+.profile :global(.ask a span) {
+  border-bottom: 1px solid rgba(244, 243, 239, 0.35);
+  padding-bottom: 2px;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.profile :global(.ask a svg) {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s;
+}
+.profile :global(.ask a:hover span) {
+  color: var(--lav);
+  border-bottom-color: var(--lav);
+}
+.profile :global(.ask a:hover svg) {
+  transform: translateX(4px);
+  color: var(--lav);
+}
+
+/* 바닥글 — 여덟 페이지 공통(이 줄부터 「바닥글 끝」까지 글자 그대로 같다) */
+/* 바닥글 끝 */
+
+/* 폰 */
+@media (max-width: 760px) {
+  .profile :global(.draft) {
+    text-align: left;
+    font-size: 12.5px;
+    padding-block: 8px;
+  }
+  .profile :global(.hero) {
+    padding-block: 0 64px;
+  }
+  .profile :global(.hero::before) {
+    inset: -60px -60px 40% -60px;
+    filter: blur(70px);
+  }
+  .profile :global(.back) {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .profile :global(.face) {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 4px;
+  }
+  .profile :global(.portrait) {
+    order: -1;
+    --d: min(78vw, 310px, calc(100svh - 400px));
+    justify-self: center;
+  }
+  .profile :global(.disc) {
+    box-shadow:
+      0 0 0 1px rgba(244, 243, 239, 0.12),
+      0 0 0 8px var(--ink),
+      0 0 0 9px rgba(244, 243, 239, 0.08),
+      0 30px 60px -24px rgba(0, 0, 0, 0.9);
+  }
+  .profile :global(.who) {
+    text-align: center;
+  }
+  .profile :global(.who .tg) {
+    font-size: 11px;
+  }
+  .profile :global(.who h1) {
+    margin-top: 10px;
+    font-size: 52px;
+  }
+  .profile :global(.who .one) {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+  .profile :global(.btn) {
+    display: flex;
+    width: 100%;
+    min-height: 56px;
+    margin-top: 20px;
+    font-size: 17px;
+  }
+  .profile :global(.shd) {
+    font-size: 26px;
+  }
+  .profile :global(.about) {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .profile :global(.cat) {
+    padding-right: 0;
+    border-right: 0;
+  }
+  .profile :global(.cat .big) {
+    font-size: 46px;
+  }
+  .profile :global(.cat .sub) {
+    font-size: 17px;
+  }
+  .profile :global(.kw) {
+    margin-top: 18px;
+  }
+  .profile :global(.say .lead) {
+    font-size: 24px;
+  }
+  .profile :global(.say .txt) {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+  .profile :global(.wlist) {
+    grid-template-columns: 1fr;
+  }
+  .profile :global(.wlist > .wc:only-child) {
+    width: 100%;
+  }
+  .profile :global(.wc) {
+    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-areas: "po main" "acts acts";
+    grid-template-rows: auto;
+    gap: 0 14px;
+    padding: 14px;
+  }
+  .profile :global(.wpo) {
+    border-radius: 8px;
+    align-self: start;
+  }
+  .profile :global(.wmain) {
+    padding-top: 0;
+  }
+  .profile :global(.tags) {
+    font-size: 13px;
+  }
+  .profile :global(.tags span + span::before) {
+    margin: 0 7px;
+  }
+  .profile :global(.wt) {
+    font-size: 20px;
+    margin-top: 6px;
+  }
+  .profile :global(.role) {
+    margin-top: 12px;
+    gap: 10px;
+  }
+  .profile :global(.role .rp) {
+    width: 44px;
+    height: 44px;
+  }
+  .profile :global(.role .rn) {
+    font-size: 15px;
+  }
+  .profile :global(.role .rl) {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .profile :global(.wst) {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .profile :global(.wacts) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 14px;
+    gap: 8px;
+  }
+  .profile :global(.wb1),
+  .profile :global(.wb2) {
+    padding: 0 12px;
+  }
+  .profile :global(.lbl) {
+    margin-bottom: 6px;
+  }
+  .profile :global(.grid6) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .profile :global(.tile) {
+    border-radius: 4px;
+  }
+  .profile :global(.tile svg) {
+    width: 22px;
+    height: 22px;
+  }
+  .profile :global(.mark) {
+    font-size: 14px;
+  }
+  .profile :global(.scroller) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-left: calc(-1 * var(--gl));
+    margin-right: calc(-1 * var(--gr));
+    padding-left: var(--gl);
+    padding-right: var(--gr);
+    scroll-padding-left: var(--gl);
+    scrollbar-width: none;
+  }
+  .profile :global(.scroller::-webkit-scrollbar) {
+    display: none;
+  }
+  .profile :global(.scroller > *) {
+    scroll-snap-align: start;
+  }
+  .profile :global(.people.scroller) {
+    grid-auto-columns: 64vw;
+    gap: 10px;
+  }
+  .profile :global(.pp) {
+    padding: 16px 8px 4px;
+  }
+  .profile :global(.pp .pic) {
+    width: 62%;
+  }
+  .profile :global(.pp h3) {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .profile :global(.dots) {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .profile :global(.dots i) {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(244, 243, 239, 0.25);
+    transition:
+      width 0.2s,
+      background 0.2s;
+  }
+  .profile :global(.dots i.on) {
+    width: 18px;
+    border-radius: 3px;
+    background: var(--paper);
+  }
+  .profile :global(.ask a) {
+    min-height: 68px;
+    font-size: 16px;
+  }
+}
+
+.profile :global(.tile a) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.profile :global(.tile img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.list :global(.head p) {
+  line-height: 1.6;
+}

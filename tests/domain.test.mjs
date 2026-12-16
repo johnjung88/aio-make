@@ -113,22 +113,22 @@ test("legacy locale and service aliases resolve in one step", () => {
   for (const [from, to] of [
     ["/ko", "/"],
     ["/KO/", "/"],
-    ["/ko/marketing", "/marketing"],
-    ["/en/dev", "/lab"],
-    ["/dev", "/lab"],
+    ["/ko/marketing", "/"],
+    ["/en/dev", "/"],
+    ["/dev", "/"],
     ["/ko/quote", "/contact"],
-    ["/ko/services/development", "/lab"],
-    ["/video", "/content"],
-    ["/video/work/example-webtoon", "/content/work/example-webtoon"],
-    ["/ko/video/services/webtoon", "/content/services/webtoon"],
-    ["/en/services/video-content/insights", "/content/insights"],
+    ["/ko/services/development", "/"],
+    ["/video", "/"],
+    ["/video/work/example-webtoon", null],
+    ["/ko/video/services/webtoon", "/"],
+    ["/en/services/video-content/insights", "/"],
   ])
     assert.equal(legacyDestination(from), to);
-  assert.equal(legacyDestination("/lab"), null);
+  assert.equal(legacyDestination("/lab"), "/");
 });
-test("retired content service redirects permanently to the content home", () => {
+test("retired editing alias redirects permanently to the studio home", () => {
   for (const path of ["/content/services/editing", "/video/services/editing", "/ko/video/services/editing", "/content/services/editing/"])
-    assert.equal(legacyDestination(path), "/content");
+    assert.equal(legacyDestination(path), "/");
 });
 test("motion graphics is a valid content inquiry and entry service", () => {
   assert.equal(contactSchema.safeParse({ ...valid, division: "video", service: "motion-graphics" }).success, true);

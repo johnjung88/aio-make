@@ -46,7 +46,7 @@ test("short links construct five UTMs from approved identifiers and reject every
       shortLinkDestination(["a001", key], new URLSearchParams()),
       "https://example.test",
     );
-    assert.equal(url.pathname, "/content/contact");
+    assert.equal(url.pathname, "/contact");
     assert.deepEqual(Object.fromEntries(url.searchParams), {
       utm_source: source,
       utm_medium: "social",
@@ -79,7 +79,7 @@ test("short links construct five UTMs from approved identifiers and reject every
   ])
     assert.equal(
       shortLinkDestination(segments, new URLSearchParams(query)),
-      "/content/contact",
+      "/contact",
     );
   const withoutPlacement = new URL(
     shortLinkDestination(

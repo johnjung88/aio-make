@@ -1,0 +1,765 @@
+/* 머리띠 */
+.page :global(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 16px/1 var(--bd);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.page :global(.btn svg) {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.page :global(.btn:hover) {
+  background: var(--violet);
+  color: #fff;
+}
+.page :global(.sec) {
+  padding-block: clamp(56px, 7vw, 104px);
+}
+.page :global(.hd) {
+  margin-bottom: clamp(24px, 3vw, 36px);
+  text-align: center;
+}
+.page :global(.kick) {
+  font: 500 14px/1.4 var(--bd);
+  color: var(--lav);
+  margin-bottom: 8px;
+}
+.page :global(.hd h2) {
+  font-weight: 800;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.05;
+}
+.page :global(.hd .sub) {
+  margin-top: 12px;
+  color: #cfced7;
+  font-size: 17px;
+  text-wrap: balance;
+}
+.page :global(.more) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 700 15px/1 var(--bd);
+  color: var(--paper);
+  border-bottom: 1px solid rgba(244, 243, 239, 0.35);
+}
+.page :global(.more:hover) {
+  color: var(--lav);
+  border-bottom-color: var(--lav);
+}
+/* ⑤ 함께하는 사이트 */
+.page :global(.routes) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
+}
+.page :global(.rt) {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 22px);
+  min-height: 96px;
+  padding: 14px clamp(14px, 1.6vw, 20px) 14px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.page :global(.rt .th) {
+  flex: none;
+  width: clamp(112px, 11vw, 150px);
+  aspect-ratio: 2.2;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ink3);
+}
+.page :global(.rt .th img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: brightness(0.62) saturate(0.6);
+  transition: filter 0.3s;
+}
+.page :global(.rt b) {
+  display: block;
+  font: 700 clamp(16px, 1.3vw, 18px) / 1.4 var(--bd);
+  text-wrap: balance;
+}
+.page :global(.rt span) {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.page :global(.rt:hover) {
+  border-color: rgba(169, 155, 255, 0.5);
+  background: var(--ink2);
+}
+.page :global(.rt:hover .th img) {
+  filter: none;
+}
+.page :global(.rt:hover b) {
+  color: var(--lav);
+}
+/* 바닥글 — 여덟 페이지 공통(이 줄부터 「바닥글 끝」까지 글자 그대로 같다) */
+/* 바닥글 끝 */
+
+/* 페이지 공통 */
+.page :global(ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.page :global([hidden]) {
+  display: none !important;
+}
+.page :global(.en) {
+  font: 600 12px/1 var(--lt);
+  letter-spacing: 0.08em;
+  color: var(--lav);
+}
+
+/* 1 배너 — 장면 띠 + 인물 동그라미 */
+.page :global(.ab) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(28px, 4.4vh, 52px) 0 clamp(48px, 6vw, 88px);
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.page :global(.ab::before) {
+  content: "";
+  position: absolute;
+  inset: -80px;
+  background: url(/studio/about-s18.jpg) center 30% / cover;
+  filter: blur(100px) saturate(1.1);
+  opacity: 0.14;
+  z-index: -1;
+}
+.page :global(.ab .tx) {
+  padding-left: var(--gl);
+  padding-right: var(--gr);
+}
+.page :global(.ab h1) {
+  display: inline-block;
+  font-weight: 900;
+  font-size: clamp(40px, 4.7vw, 70px);
+  line-height: 1.13;
+  letter-spacing: -0.05em;
+}
+.page :global(.ab h1 > span) {
+  display: block;
+}
+.page :global(.nw) {
+  white-space: nowrap;
+}
+.page :global(.lede) {
+  display: inline-block;
+  max-width: 34em;
+  margin-top: clamp(16px, 2.2vh, 24px);
+  font: 500 clamp(16px, 1.3vw, 19px) / 1.6 var(--bd);
+  color: #cfced7;
+  text-wrap: balance;
+}
+.page :global(.reel) {
+  --h: clamp(300px, calc(100svh - 468px), 440px);
+  --c: clamp(72px, 7.2vw, 104px);
+  position: relative;
+  margin-top: clamp(24px, 3.6vh, 40px);
+}
+.page :global(.rl) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(10px, 1.1vw, 16px);
+  height: var(--h);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 16%,
+    #000 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 16%,
+    #000 84%,
+    transparent 100%
+  );
+}
+.page :global(.fr) {
+  flex: none;
+  height: calc(var(--h) * var(--k));
+  aspect-ratio: 9/16;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ink3);
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+.page :global(.fr img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(var(--b)) saturate(0.8);
+}
+.page :global(.f0) {
+  --k: 0.6;
+  --b: 0.55;
+}
+.page :global(.f1) {
+  --k: 0.74;
+  --b: 0.72;
+}
+.page :global(.f2) {
+  --k: 0.87;
+  --b: 0.86;
+}
+.page :global(.f3) {
+  --k: 1;
+  --b: 1;
+}
+.page :global(.reel::after) {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 13, 18, 0),
+    rgba(13, 13, 18, 0.92)
+  );
+  pointer-events: none;
+}
+.page :global(.cast) {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 1.3vw, 20px);
+  margin-top: calc(var(--c) / -2);
+}
+.page :global(.cast img) {
+  width: var(--c);
+  height: var(--c);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 4px var(--ink),
+    0 0 0 5px rgba(169, 155, 255, 0.55),
+    0 18px 40px -12px rgba(0, 0, 0, 0.9);
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(480ms + var(--i) * 80ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+/* 2 하는 일 — 큰 판 둘, 좌우 엇갈림 */
+.page :global(.jobs) {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+.page :global(.job) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  background: var(--ink2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.page :global(.job.flip .jv) {
+  order: 2;
+}
+.page :global(.jv) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  padding: clamp(28px, 3.4vw, 52px) clamp(20px, 2.6vw, 40px);
+  background: var(--ink3);
+}
+.page :global(.jv::before) {
+  content: "";
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(107, 77, 255, 0.28),
+    rgba(107, 77, 255, 0) 68%
+  );
+  z-index: -1;
+}
+.page :global(.trio) {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 16px);
+}
+.page :global(.trio span) {
+  display: block;
+  width: clamp(124px, 13vw, 190px);
+  aspect-ratio: 9/16;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.9);
+  transition: transform 0.4s;
+}
+.page :global(.trio span:nth-child(2)) {
+  transform: translateY(-22px);
+}
+.page :global(.trio span:nth-child(1)) {
+  transform: translateY(16px);
+}
+.page :global(.trio span:nth-child(3)) {
+  transform: translateY(30px);
+}
+.page :global(.trio img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page :global(.jv:hover .trio span:nth-child(2)) {
+  transform: translateY(-30px);
+}
+.page :global(.four) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 2.6vw, 34px) clamp(16px, 2.4vw, 40px);
+  width: 100%;
+  max-width: 440px;
+}
+.page :global(.four li) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.page :global(.four img) {
+  width: clamp(104px, 10vw, 140px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(244, 243, 239, 0.14);
+  transition: transform 0.4s;
+}
+.page :global(.jv:hover .four img) {
+  transform: scale(1.03);
+}
+.page :global(.four b) {
+  margin-top: 12px;
+  font: 800 17px/1.25 var(--hd);
+  letter-spacing: -0.02em;
+}
+.page :global(.four .en) {
+  margin-top: 6px;
+  font-size: 10px;
+}
+.page :global(.jt) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 3.4vw, 56px);
+}
+.page :global(.jt .en) {
+  margin-bottom: 16px;
+}
+.page :global(.jt h3) {
+  align-self: flex-start;
+  font-weight: 800;
+  font-size: clamp(28px, 2.7vw, 40px);
+  line-height: 1.15;
+}
+.page :global(.jb) {
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #e2e1e8;
+}
+.page :global(.jb > span) {
+  display: block;
+  text-wrap: balance;
+}
+.page :global(.wk) {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--muted);
+}
+.page :global(.jt .more) {
+  align-self: flex-start;
+  margin-top: 22px;
+}
+.page :global(.next) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(28px, 3vw, 40px);
+  color: #cfced7;
+  font-size: 16px;
+  text-align: center;
+}
+.page :global(.next svg) {
+  flex: none;
+  width: 58px;
+  height: 28px;
+  color: var(--lav);
+}
+
+/* 3 보는 법 — 그림 세 칸을 선으로 잇는다 */
+.page :global(.howsec) {
+  background: var(--ink2);
+  border-block: 1px solid var(--line);
+}
+.page :global(.how) {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 48px);
+}
+.page :global(.how::before) {
+  content: "";
+  position: absolute;
+  left: 16.6%;
+  right: 16.6%;
+  top: 66px;
+  border-top: 1.5px dashed rgba(169, 155, 255, 0.45);
+}
+.page :global(.how li) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.page :global(.hv) {
+  display: grid;
+  place-items: center;
+  width: 168px;
+  height: 132px;
+  border-radius: 18px;
+  background: var(--ink);
+  border: 1px solid rgba(244, 243, 239, 0.16);
+}
+.page :global(.hv svg) {
+  width: 120px;
+  height: 90px;
+  color: var(--paper);
+}
+.page :global(.how .en) {
+  margin-top: 22px;
+}
+.page :global(.how h3) {
+  margin-top: 10px;
+  font-weight: 800;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.2;
+}
+.page :global(.how p) {
+  margin-top: 8px;
+  color: #cfced7;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 22em;
+  text-wrap: balance;
+}
+
+/* 4 밝혀 두는 것 */
+.page :global(.stmts) {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.page :global(.stmts li) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(22px, 2.6vw, 32px) 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.page :global(.stmts li:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+.page :global(.stmts i) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(107, 77, 255, 0.16);
+  color: var(--lav);
+}
+.page :global(.stmts i svg) {
+  width: 22px;
+  height: 22px;
+}
+.page :global(.stmts p) {
+  font: 800 clamp(22px, 2.6vw, 36px) / 1.3 var(--hd);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* 6 맺는 띠 — 사진관과 주방의 빈자리 */
+.page :global(.close) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(28px, 3vw, 44px);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #1b1530, #15151c 55%);
+  border: 1px solid rgba(169, 155, 255, 0.22);
+  overflow: hidden;
+}
+.page :global(.spot) {
+  position: relative;
+  width: clamp(150px, 14vw, 200px);
+  aspect-ratio: 9/16;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.page :global(.spot img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+.page :global(.spot .gap) {
+  position: absolute;
+  border: 2px dashed rgba(244, 243, 239, 0.9);
+  border-radius: 10px;
+  background: rgba(107, 77, 255, 0.18);
+  display: grid;
+  place-items: center;
+}
+.page :global(.spot .gap::after) {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--violet);
+  color: #fff;
+  font: 700 16px/1 var(--bd);
+}
+.page :global(.cl) {
+  text-align: center;
+}
+.page :global(.cl p) {
+  font: 800 clamp(28px, 3vw, 44px) / 1.2 var(--hd);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.page :global(.cl .btn) {
+  margin-top: 26px;
+}
+
+/* 처음 한 번 떠오르는 움직임은 배너에만 */
+@media (prefers-reduced-motion: reduce) {
+  .page :global(.fr),
+  .page :global(.cast img) {
+    animation: none;
+  }
+}
+
+/* 폰 */
+@media (max-width: 760px) {
+  .page :global(.routes) {
+    grid-template-columns: 1fr;
+  }
+  .page :global(.rt .th) {
+    width: 104px;
+  }
+
+  .page :global(.ab) {
+    padding: 30px 0 48px;
+  }
+  .page :global(.ab h1) {
+    font-size: clamp(30px, 9vw, 38px);
+    line-height: 1.2;
+  }
+  .page :global(.lede) {
+    font-size: 15px;
+    margin-top: 14px;
+  }
+  .page :global(.reel) {
+    --h: min(280px, 70vw);
+    --c: 62px;
+    margin-top: 26px;
+  }
+  .page :global(.rl .f2) {
+    --k: 0.8;
+  }
+  .page :global(.rl .f1) {
+    --k: 0.66;
+  }
+  .page :global(.rl) {
+    gap: 8px;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 12%,
+      #000 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 12%,
+      #000 88%,
+      transparent 100%
+    );
+  }
+  .page :global(.rl .f0) {
+    display: none;
+  }
+  .page :global(.cast) {
+    gap: 10px;
+  }
+  .page :global(.cast img) {
+    box-shadow:
+      0 0 0 3px var(--ink),
+      0 0 0 4px rgba(169, 155, 255, 0.55);
+  }
+
+  .page :global(.job) {
+    grid-template-columns: 1fr;
+    border-radius: 16px;
+  }
+  .page :global(.job.flip .jv) {
+    order: 0;
+  }
+  .page :global(.jv) {
+    padding: 34px 16px 46px;
+  }
+  .page :global(.trio) {
+    gap: 8px;
+  }
+  .page :global(.trio span) {
+    width: calc((100vw - 2 * var(--gl) - 48px) / 3);
+  }
+  .page :global(.four) {
+    gap: 22px 12px;
+    max-width: 320px;
+  }
+  .page :global(.four img) {
+    width: 112px;
+  }
+  .page :global(.four b) {
+    font-size: 16px;
+  }
+  .page :global(.jt) {
+    padding: 24px 20px 26px;
+  }
+  .page :global(.jt h3) {
+    font-size: 28px;
+  }
+  .page :global(.jb) {
+    font-size: 16px;
+  }
+  .page :global(.next) {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+  }
+
+  .page :global(.how) {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .page :global(.how::before) {
+    left: 42px;
+    right: auto;
+    top: 52px;
+    bottom: 52px;
+    border-top: 0;
+    border-left: 1.5px dashed rgba(169, 155, 255, 0.45);
+  }
+  .page :global(.how li) {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: center;
+    text-align: left;
+    padding: 14px 0;
+  }
+  .page :global(.hv) {
+    grid-row: 1/4;
+    width: 84px;
+    height: 84px;
+    border-radius: 14px;
+  }
+  .page :global(.hv svg) {
+    width: 64px;
+    height: 48px;
+  }
+  .page :global(.how .en) {
+    margin-top: 0;
+  }
+  .page :global(.how h3) {
+    margin-top: 6px;
+    font-size: 22px;
+  }
+  .page :global(.how p) {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+
+  .page :global(.stmts li) {
+    gap: 12px;
+  }
+  .page :global(.stmts p) {
+    font-size: 22px;
+  }
+
+  .page :global(.close) {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 20px 16px 26px;
+  }
+  .page :global(.spot) {
+    width: 100%;
+  }
+  .page :global(.cl) {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin-top: 10px;
+  }
+  .page :global(.cl p) {
+    font-size: 26px;
+  }
+  .page :global(.cl .btn) {
+    margin-top: 18px;
+  }
+  .page :global(.spot.r) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

@@ -14,6 +14,7 @@ import {
   validEnvelope,
   type Envelope,
 } from "./local-store.ts";
+import { studioInquiryLabel } from "./studio/inquiry.ts";
 export const mailbox = "aiomake2023@gmail.com";
 function signingKey() {
   const k = process.env.INQUIRY_SIGNING_SECRET;
@@ -98,12 +99,21 @@ export async function sendInquiry(envelope: Envelope) {
     "이메일: " + p.email,
     "전화: " + p.phone,
     "회사: " + p.company,
-    "분야: " + p.division,
-    "서비스: " + p.service,
+    ...(envelope.version === 1
+      ? [
+          "분야: " + envelope.payload.division,
+          "서비스: " + envelope.payload.service,
+        ]
+      : [
+          "문의 종류: " + studioInquiryLabel(envelope.payload.kind),
+          ...(envelope.payload.target
+            ? ["문의 대상: " + envelope.payload.target.label]
+            : []),
+        ]),
     "",
     p.message,
     "",
-    "--- AIO INQUIRY V1 ---",
+    "--- AIO INQUIRY V" + envelope.version + " ---",
     signed.data,
     signed.signature,
     "--- END AIO INQUIRY ---",
@@ -191,7 +201,7 @@ export async function syncInquiries() {
         if (!res.ok) throw Error("MAIL_READ_FAILED");
         const body = await res.json();
         const match = textPart(body.payload).match(
-          /--- AIO INQUIRY V1 ---\s+([A-Za-z0-9_-]+)\s+([a-f0-9]{64})\s+--- END AIO INQUIRY ---/,
+          /--- AIO INQUIRY V([12]) ---\s+([A-Za-z0-9_-]+)\s+([a-f0-9]{64})\s+--- END AIO INQUIRY ---/,
         );
         if (!match) {
           rejected++;
@@ -199,7 +209,8 @@ export async function syncInquiries() {
         }
         let e: Envelope;
         try {
-          e = parseSigned(match[1], match[2]);
+          e = parseSigned(match[2], match[3]);
+          if (e.version !== Number(match[1])) throw Error("INVALID_ENVELOPE");
         } catch {
           rejected++;
           continue;

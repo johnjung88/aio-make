@@ -4,7 +4,12 @@ import { mkdir } from "node:fs/promises";
 import { randomUUID, createHash } from "node:crypto";
 import path from "node:path";
 import type { z } from "zod";
-import { contactSchema } from "./domain.ts";
+import {
+  contactSchema,
+  studioInquirySchema,
+  type StudioContact,
+} from "./domain.ts";
+import { studioInquiryLabel } from "./studio/inquiry.ts";
 import {
   cloudDb,
   cloudStoreReady,
@@ -12,12 +17,10 @@ import {
   type InquiryDb,
 } from "./inquiry-db.ts";
 export type Contact = z.infer<typeof contactSchema>;
-export type Envelope = {
-  version: 1;
-  id: string;
-  receivedAt: string;
-  payload: Contact;
-};
+export type Envelope = { id: string; receivedAt: string } & (
+  | { version: 1; payload: Contact }
+  | { version: 2; payload: StudioContact }
+);
 export function localMode() {
   return process.env.LOCAL_ADMIN_ENABLED === "true" && !process.env.VERCEL;
 }
@@ -56,10 +59,11 @@ export function validEnvelope(value: unknown): value is Envelope {
   if (!value || typeof value !== "object") return false;
   const v = value as Envelope;
   return (
-    v.version === 1 &&
     /^[0-9a-f-]{36}$/i.test(v.id) &&
     Number.isFinite(Date.parse(v.receivedAt)) &&
-    contactSchema.safeParse(v.payload).success &&
+    (v.version === 1
+      ? contactSchema.safeParse(v.payload).success
+      : v.version === 2 && studioInquirySchema.safeParse(v.payload).success) &&
     v.id === v.payload.idempotencyKey
   );
 }
@@ -77,24 +81,37 @@ function present(row: {
   envelope: Envelope;
   status: string;
   created_at: string;
+  notification_state?: string | null;
 }) {
-  const p = row.envelope.payload;
+  const { envelope } = row;
+  const p = envelope.payload;
+  const classification =
+    envelope.version === 1
+      ? {
+          division: envelope.payload.division,
+          service: envelope.payload.service,
+          purpose: envelope.payload.purpose,
+          found_via: envelope.payload.found_via,
+        }
+      : {
+          kind: envelope.payload.kind,
+          kind_label: studioInquiryLabel(envelope.payload.kind),
+          target: envelope.payload.target,
+        };
   return {
     id: row.id,
     lead_id: row.id,
     raw_text: p.message,
     status: row.status,
     created_at: row.created_at,
+    notification_state: row.notification_state,
     leads: {
       customer_name: p.name,
       company_name: p.company,
       email: p.email,
       phone: p.phone,
       source_meta: {
-        division: p.division,
-        service: p.service,
-        purpose: p.purpose,
-        found_via: p.found_via,
+        ...classification,
         attribution: p.attribution,
       },
     },
@@ -180,7 +197,11 @@ export async function inquiryDetail(id: string) {
     envelope: Envelope;
     status: string;
     created_at: string;
-  }>("SELECT * FROM inquiries WHERE id=$1", [id]);
+    notification_state: string | null;
+  }>(
+    "SELECT i.*, n.state AS notification_state FROM inquiries i LEFT JOIN inquiry_notifications n ON n.inquiry_id=i.id WHERE i.id=$1",
+    [id],
+  );
   if (!r.rows.length) return null;
   const notes = await db.query(
     "SELECT id,content,created_at,'admin' AS role,jsonb_build_object('to',status) AS metadata FROM notes WHERE inquiry_id=$1 ORDER BY created_at,id",

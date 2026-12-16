@@ -1,16 +1,8 @@
 // Loopback-only regression of list counts and GA endpoint behavior.
 import assert from "node:assert/strict";
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 const base = "http://127.0.0.1:3100";
-const env = Object.fromEntries(
-  (await readFile(".env.local", "utf8"))
-    .split(/\r?\n/)
-    .filter((l) => l.includes("="))
-    .map((l) => {
-      const i = l.indexOf("=");
-      return [l.slice(0, i), l.slice(i + 1)];
-    }),
-);
+const env = process.env;
 assert.equal(env.NEXT_PUBLIC_SUPABASE_URL, "http://127.0.0.1:3102");
 assert.equal(env.SUPABASE_SERVICE_ROLE_KEY, "local-qa-only");
 const login = await fetch(base + "/api/admin/login", {
@@ -93,7 +85,7 @@ pass(
   "7/28/90 day queries preserve period and never invent metrics without Google authorization",
 );
 await writeFile(
-  "docs/review-v04/http-dashboard.json",
+  ".git/studio-http-dashboard.json",
   JSON.stringify(
     {
       at: new Date().toISOString(),

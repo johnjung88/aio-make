@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { indexable, siteDescription, siteName, siteUrl } from "@/lib/metadata";
-import { ScrollToTop } from "@/components/scroll-to-top";
+import {
+  indexable,
+  siteDescription,
+  siteName,
+  siteUrl,
+  pageMetadata,
+} from "@/lib/metadata";
 
 import "./globals.css";
 import "@/components/copy-alignment-v17.css";
@@ -19,7 +24,8 @@ const unbounded = localFont({
 });
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "AIO MAKE | 올인원 에이전시", template: "%s | AIO MAKE" },
+  ...pageMetadata(siteName, siteDescription, "/"),
+  title: { default: siteName, template: "%s | " + siteName },
   description: siteDescription,
   applicationName: siteName,
   category: "business",
@@ -65,7 +71,7 @@ export default function RootLayout({
       className={`${pretendard.variable} ${unbounded.variable}`}
       data-scroll-behavior="smooth"
     >
-      <body>{children}<ScrollToTop /></body>
+      <body>{children}</body>
     </html>
   );
 }

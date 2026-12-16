@@ -2,7 +2,6 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { isSafeImageUrl } from "@/lib/domain";
-import { ArrowUpRight } from "lucide-react";
 import { divisions, divisionServices, type DivisionId } from "@/lib/content";
 import type { EntryData, EntryDraft } from "./types";
 import { ServiceCaseEditor } from "./service-case-editor";
@@ -17,7 +16,6 @@ type Props = {
   editor: EntryDraft | null;
   busy: boolean;
   openEditor: (next: EntryDraft | null) => boolean;
-  savedEntry: EntryDraft | null;
   setEntryFilter: (v: string) => void;
   setEditor: React.Dispatch<React.SetStateAction<EntryDraft | null>>;
   setMessage: (v: string) => void;
@@ -40,7 +38,6 @@ export function EntryPanel({
   editor,
   busy,
   openEditor,
-  savedEntry,
   setEntryFilter,
   setEditor,
   setMessage,
@@ -410,26 +407,6 @@ export function EntryPanel({
             >
               편집 닫기
             </button>
-            {savedEntry?.is_published && (
-              <a
-                className="secondary-button"
-                target="_blank"
-                rel="noopener noreferrer"
-                href={
-                  savedEntry.division === "video" && savedEntry.body.startsWith(CASE_BODY_PREFIX)
-                  ? `/content/services/${savedEntry.service}#case-${parseServiceCaseBody(savedEntry.body)?.caseId ?? ""}`
-                  :
-                  "/" +
-                  divisions.find((d) => d.id === savedEntry.division)?.path +
-                  "/" +
-                  (savedEntry.type === "reference" ? "work" : "insights") +
-                  "/" +
-                  savedEntry.slug
-                }
-              >
-                저장된 공개 페이지 보기 <ArrowUpRight size={14} />
-              </a>
-            )}
           </div>
         </form>
       )}

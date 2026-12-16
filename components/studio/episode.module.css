@@ -1,0 +1,1259 @@
+/* 머리띠 */
+
+/* ① 대표 작품 */
+.page :global(.hero) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 16px 0 40px;
+}
+.page :global(.hero::before) {
+  content: "";
+  position: absolute;
+  inset: -80px;
+  background: none center 35% / cover;
+  filter: blur(90px) saturate(1.1);
+  opacity: 0.13;
+  z-index: -1;
+}
+.page :global(.stage) {
+  --h: clamp(420px, calc(100svh - 280px), 640px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 22px);
+  height: var(--h);
+}
+.page :global(.side) {
+  flex: none;
+  height: calc(var(--h) * var(--k));
+  aspect-ratio: 9/16;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ink3);
+}
+.page :global(.side img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(var(--b)) saturate(0.55);
+}
+.page :global(.k1) {
+  --k: 0.7;
+  --b: 0.46;
+}
+.page :global(.k2) {
+  --k: 0.62;
+  --b: 0.34;
+}
+.page :global(.k2.l) {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 75%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 75%);
+}
+.page :global(.k2.r) {
+  -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 75%);
+  mask-image: linear-gradient(270deg, transparent 0, #000 75%);
+}
+.page :global(.main) {
+  position: relative;
+  flex: none;
+  height: 100%;
+  aspect-ratio: 9/16;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.9);
+}
+.page :global(.cover) {
+  display: block;
+  height: 100%;
+}
+.page :global(.cover img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.page :global(.cover:hover img) {
+  transform: scale(1.03);
+}
+.page :global(.main::after) {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 22%;
+  background: linear-gradient(180deg, rgba(13, 13, 18, 0), var(--ink));
+  pointer-events: none;
+}
+.page :global(.play) {
+  position: absolute;
+  right: 14px;
+  bottom: calc(22% + 6px);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(13, 13, 18, 0.6);
+  border: 1.5px solid rgba(244, 243, 239, 0.75);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+  z-index: 2;
+  pointer-events: none;
+}
+.page :global(.play svg) {
+  width: 18px;
+  height: 18px;
+  margin-left: 3px;
+  fill: var(--paper);
+}
+.page :global(.cover:hover ~ .play) {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+.page :global(.info) {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  margin-top: -52px;
+  padding-left: var(--gl);
+  padding-right: var(--gr);
+}
+.page :global(.tags) {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  font: 500 14px/1.3 var(--bd);
+  color: var(--muted);
+}
+.page :global(.tags span) {
+  display: inline-flex;
+  align-items: center;
+}
+.page :global(.tags span + span::before) {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--muted);
+  margin: 0 10px;
+}
+.page :global(.ttl) {
+  margin-top: 10px;
+  font-weight: 800;
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.page :global(.ttl a) {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 0.2s;
+}
+.page :global(.ttl a:hover) {
+  text-decoration-color: var(--violet);
+}
+.page :global(.log) {
+  margin: 10px auto 0;
+  color: #cfced7;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.page :global(.log span) {
+  display: block;
+}
+.page :global(.act) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.page :global(.state) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 15px/1 var(--bd);
+  color: var(--paper);
+}
+.page :global(.state i) {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mag);
+}
+.page :global(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 16px/1 var(--bd);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.page :global(.btn svg) {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.page :global(.btn:hover) {
+  background: var(--violet);
+  color: #fff;
+}
+.page :global(.over) {
+  display: none;
+}
+
+/* 구역 머리 */
+.page :global(.sec) {
+  padding-block: clamp(56px, 7vw, 104px);
+}
+.page :global(.hd) {
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.page :global(.kick) {
+  font: 500 14px/1.4 var(--bd);
+  color: var(--lav);
+  margin-bottom: 8px;
+}
+.page :global(.hd h2) {
+  font-weight: 800;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.05;
+}
+.page :global(.hd .sub) {
+  margin-top: 12px;
+  color: #cfced7;
+  font-size: 17px;
+}
+.page :global(.more) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 700 15px/1 var(--bd);
+  color: var(--paper);
+  border-bottom: 1px solid rgba(244, 243, 239, 0.35);
+}
+.page :global(.more:hover) {
+  color: var(--lav);
+  border-bottom-color: var(--lav);
+}
+.page :global(h3.row) {
+  font: 700 18px/1.3 var(--hd);
+  margin: clamp(40px, 5vw, 64px) 0 16px;
+}
+
+/* ② 작품 */
+.page :global(.ep) {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.6fr);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ink2);
+  border: 1px solid var(--line);
+  transition: background 0.25s;
+}
+.page :global(.ep:hover) {
+  background: var(--ink3);
+}
+.page :global(.ep .txt) {
+  padding: clamp(24px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.page :global(.ep .wk) {
+  font-size: 14px;
+  color: var(--muted);
+  align-self: flex-start;
+}
+.page :global(.ep .no) {
+  font: 800 clamp(28px, 2.8vw, 40px) / 1 var(--hd);
+  letter-spacing: -0.04em;
+  margin-top: 2px;
+}
+.page :global(.ep h3) {
+  font-weight: 700;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.25;
+  align-self: flex-start;
+}
+.page :global(.ep .st) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--soft);
+  margin-top: 2px;
+}
+.page :global(.ep .st i) {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mag);
+  flex: none;
+}
+.page :global(.ep .go) {
+  margin-top: 12px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(244, 243, 239, 0.35);
+  font: 700 15px/1 var(--bd);
+}
+.page :global(.ep:hover .go) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+.page :global(.ep .go svg) {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.page :global(.ep .all) {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.page :global(.strip) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  height: clamp(300px, 30vw, 420px);
+}
+.page :global(.strip div) {
+  overflow: hidden;
+}
+.page :global(.strip img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.page :global(.ep:hover .strip img) {
+  transform: scale(1.03);
+}
+.page :global(.vids) {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
+}
+.page :global(.vid) {
+  position: relative;
+  display: block;
+}
+.page :global(.vid .pic) {
+  position: relative;
+  aspect-ratio: 9/16;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ink3);
+}
+.page :global(.vid img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.4s,
+    filter 0.4s;
+}
+.page :global(.vid:hover img) {
+  transform: scale(1.04);
+  filter: brightness(1.08);
+}
+.page :global(.vid .tri) {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(13, 13, 18, 0.7);
+  display: grid;
+  place-items: center;
+}
+.page :global(.vid .tri svg) {
+  width: 10px;
+  height: 10px;
+  margin-left: 2px;
+  fill: var(--paper);
+}
+.page :global(.vid p) {
+  margin-top: 10px;
+  font: 500 14px/1.3 var(--bd);
+  color: var(--soft);
+}
+.page :global(.vid:hover p) {
+  color: #fff;
+}
+.page :global(.endl) {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+.page :global(.dots) {
+  display: none;
+}
+
+/* ③ AI 인플루언서 */
+.page :global(.infl) {
+  background: var(--ink2);
+  border-block: 1px solid var(--line);
+}
+.page :global(.people) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+}
+.page :global(.pp) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  padding: clamp(18px, 2vw, 28px) clamp(14px, 1.6vw, 22px) 10px;
+  border-radius: 16px;
+  transition: background 0.25s;
+}
+.page :global(.pp:hover) {
+  background: var(--ink3);
+}
+.page :global(.pp .pic) {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ink3);
+  box-shadow: 0 0 0 1px rgba(244, 243, 239, 0.1);
+}
+.page :global(.pp img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.page :global(.pp:hover img) {
+  transform: scale(1.04);
+}
+.page :global(.pp .tg) {
+  margin-top: 20px;
+  font: 600 11px/1 var(--lt);
+  letter-spacing: 0.04em;
+  color: var(--lav);
+}
+.page :global(.pp h3) {
+  margin-top: 10px;
+  font-weight: 800;
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.2;
+}
+.page :global(.pp .hn) {
+  font: 500 14px/1.3 var(--bd);
+  color: var(--muted);
+  margin-top: 4px;
+}
+.page :global(.pp .one) {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #e2e1e8;
+}
+.page :global(.pp .ig) {
+  margin-top: auto;
+  padding-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 700 14px/1 var(--bd);
+  color: var(--lav);
+}
+.page :global(.pp .ig svg) {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.page :global(.pp:hover .ig) {
+  color: #fff;
+}
+
+/* ④ 채널 */
+.page :global(.chs) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.page :global(.ch) {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(18px, 2vw, 26px);
+  background: var(--ink2);
+}
+.page :global(.chh) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 44px;
+}
+.page :global(.chh svg) {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.page :global(.chh b) {
+  font: 800 20px/1.2 var(--hd);
+}
+.page :global(.chh span) {
+  font: 500 15px/1 var(--bd);
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(244, 243, 239, 0.35);
+}
+.page :global(.chh:hover span),
+.page :global(.chh:hover b) {
+  color: var(--lav);
+}
+.page :global(.ch .ds) {
+  color: #cfced7;
+  font-size: 15px;
+  margin: 4px 0 18px;
+  text-wrap: balance;
+}
+.page :global(.three) {
+  display: grid;
+  grid-template-columns: repeat(3, 118px);
+  gap: 10px;
+}
+.page :global(.three .vid .pic) {
+  border-radius: 8px;
+}
+.page :global(.three .vid p) {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.page :global(.three .tri) {
+  width: 24px;
+  height: 24px;
+}
+@media (min-width: 761px) {
+  .page :global(.three) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .page :global(.three .vid .pic) {
+    aspect-ratio: 4/5;
+  }
+  .page :global(.three .vid img) {
+    object-position: 50% 30%;
+  }
+}
+
+/* ⑤ 함께하는 사이트 */
+.page :global(.sis) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.page :global(.si) {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ink2);
+  display: flex;
+  flex-direction: column;
+}
+.page :global(.si .shot) {
+  display: block;
+  margin: 14px 14px 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--ink3);
+  border: 1px solid var(--line);
+}
+.page :global(.si .shot span) {
+  display: block;
+  aspect-ratio: 2.2;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.page :global(.si .shot img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: brightness(0.86);
+  transition: filter 0.3s;
+}
+.page :global(.si .shot:hover img) {
+  filter: brightness(1);
+}
+.page :global(.si .bd) {
+  padding: clamp(18px, 2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.page :global(.si .nm) {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+}
+.page :global(.si .nm b) {
+  font: 800 24px/1.2 var(--hd);
+}
+.page :global(.si .nm a) {
+  font: 500 15px/1 var(--bd);
+  color: var(--soft);
+  padding: 12px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(244, 243, 239, 0.35);
+}
+.page :global(.si .nm a:hover) {
+  color: var(--lav);
+}
+.page :global(.si .wh) {
+  font-size: 15px;
+  color: var(--muted);
+}
+.page :global(.si q) {
+  display: block;
+  quotes: none;
+  margin: 12px 0 16px;
+  font: 700 clamp(18px, 1.6vw, 21px) / 1.45 var(--hd);
+}
+.page :global(.si q span) {
+  display: block;
+}
+.page :global(.si .ask) {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font: 700 15px/1.3 var(--bd);
+}
+.page :global(.si .ask:hover) {
+  color: var(--lav);
+}
+
+/* 바닥글 — 여덟 페이지 공통(이 줄부터 「바닥글 끝」까지 글자 그대로 같다) */
+/* 바닥글 끝 */
+
+/* 폰 */
+@media (max-width: 760px) {
+  .page :global(.hero) {
+    padding: 0 0 32px;
+  }
+  .page :global(.hero::before) {
+    display: none;
+  }
+  .page :global(.stage) {
+    height: auto;
+    display: block;
+  }
+  .page :global(.side),
+  .page :global(.play) {
+    display: none;
+  }
+  .page :global(.main) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .page :global(.cover img) {
+    height: min(150vw, calc(100svh - 190px));
+    object-position: center 28%;
+  }
+  .page :global(.main::after) {
+    height: 52%;
+    background: linear-gradient(
+      180deg,
+      rgba(13, 13, 18, 0),
+      rgba(13, 13, 18, 0.94) 72%
+    );
+  }
+  .page :global(.over) {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 0 var(--gr) 20px var(--gl);
+  }
+  .page :global(.over .ttl) {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  .page :global(.over .ttl .l) {
+    display: block;
+  }
+  .page :global(.over .act) {
+    justify-content: flex-start;
+    margin-top: 14px;
+    gap: 14px;
+  }
+  .page :global(.info) {
+    text-align: left;
+    margin-top: 16px;
+  }
+  .page :global(.info .dup) {
+    display: none;
+  }
+  .page :global(.tags) {
+    justify-content: flex-start;
+  }
+  .page :global(.log) {
+    font-size: 16px;
+  }
+  .page :global(.ep) {
+    grid-template-columns: 1fr;
+  }
+  .page :global(.ep .strip) {
+    order: -1;
+    height: auto;
+    aspect-ratio: 3/2.6;
+  }
+  .page :global(.ep .txt) {
+    padding: 20px;
+  }
+  .page :global(.scroller) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-left: calc(-1 * var(--gl));
+    margin-right: calc(-1 * var(--gr));
+    padding-left: var(--gl);
+    padding-right: var(--gr);
+    scroll-padding-left: var(--gl);
+    scrollbar-width: none;
+  }
+  .page :global(.scroller::-webkit-scrollbar) {
+    display: none;
+  }
+  .page :global(.scroller > *) {
+    scroll-snap-align: start;
+  }
+  .page :global(.vids.scroller) {
+    grid-auto-columns: 42vw;
+  }
+  .page :global(.people.scroller) {
+    grid-auto-columns: 78vw;
+  }
+  .page :global(.pp) {
+    background: var(--ink3);
+  }
+  .page :global(.dots) {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .page :global(.dots i) {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(244, 243, 239, 0.25);
+    transition:
+      width 0.2s,
+      background 0.2s;
+  }
+  .page :global(.dots i.on) {
+    width: 18px;
+    border-radius: 3px;
+    background: var(--paper);
+  }
+  .page :global(.chs),
+  .page :global(.sis) {
+    grid-template-columns: 1fr;
+  }
+  .page :global(.three) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .page :global(.ch .ds .b) {
+    display: block;
+  }
+}
+
+.page :global(ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* 지금 여기 */
+
+/* 화 화면 */
+.page :global(.epbar) {
+  display: none;
+}
+.page :global(.ew) {
+  padding-block: 20px 64px;
+}
+.page :global(.egrid) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(32px, 4.5vw, 72px);
+  align-items: start;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.page :global(.player) {
+  position: sticky;
+  top: 84px;
+}
+.page :global(.vbg) {
+  display: none;
+}
+.page :global(.vbox) {
+  position: relative;
+  height: clamp(560px, calc(100svh - 104px), 880px);
+  aspect-ratio: 9/16;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 0 0 1px rgba(244, 243, 239, 0.08),
+    0 30px 70px -24px rgba(0, 0, 0, 0.9);
+  cursor: pointer;
+}
+.page :global(.vbox img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page :global(.vshade) {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 24%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.72));
+  pointer-events: none;
+}
+.page :global(.vcap) {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 15px/1.2 var(--bd);
+}
+.page :global(.vplay) {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(13, 13, 18, 0.55);
+  border: 1.5px solid rgba(244, 243, 239, 0.8);
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.page :global(.vplay svg) {
+  width: 20px;
+  height: 20px;
+  margin-left: 3px;
+  fill: var(--paper);
+}
+.page :global(.vbox:hover .vplay) {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+
+.page :global(.eside) {
+  padding-top: 4px;
+  max-width: 600px;
+}
+.page :global(.crumb) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  font: 500 14px/1.4 var(--bd);
+  color: var(--muted);
+}
+.page :global(.crumb a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(244, 243, 239, 0.35);
+}
+.page :global(.crumb a:hover) {
+  color: var(--lav);
+  text-decoration-color: var(--lav);
+}
+.page :global(.eh1) {
+  margin-top: 4px;
+  font-weight: 800;
+  font-size: clamp(30px, 2.8vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.page :global(.eh1 .no) {
+  display: block;
+  font-size: 17px;
+  letter-spacing: 0;
+  color: var(--lav);
+  margin-bottom: 8px;
+}
+.page :global(.est) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.page :global(.est i) {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mag);
+  flex: none;
+}
+.page :global(.blk) {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.page :global(.lab) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  font: 700 16px/1.3 var(--hd);
+}
+.page :global(.lab span) {
+  font: 500 14px/1.3 var(--bd);
+  color: var(--muted);
+}
+.page :global(.lab span b) {
+  font-weight: 700;
+  color: var(--paper);
+}
+.page :global(.pgrid) {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.page :global(.pgrid a),
+.page :global(.pgrid span) {
+  height: 48px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font: 700 16px/1 var(--bd);
+}
+.page :global(.pgrid a) {
+  background: var(--ink3);
+  border: 1px solid rgba(244, 243, 239, 0.24);
+  color: var(--paper);
+  cursor: pointer;
+}
+.page :global(.pgrid a:hover) {
+  border-color: var(--lav);
+}
+.page :global(.pgrid a[aria-current="true"]) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+.page :global(.pgrid span) {
+  color: #5c5b68;
+  border: 1px dashed rgba(244, 243, 239, 0.12);
+}
+.page :global(.full) {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.page :global(.syn summary) {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  cursor: pointer;
+  font: 700 16px/1.3 var(--hd);
+}
+.page :global(.syn summary::-webkit-details-marker) {
+  display: none;
+}
+.page :global(.syn summary .cv) {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 243, 239, 0.25);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+.page :global(.syn summary .cv svg) {
+  width: 16px;
+  height: 16px;
+}
+.page :global(.syn[open] summary .cv svg) {
+  transform: rotate(180deg);
+}
+.page :global(.syn summary:hover .cv) {
+  background: var(--ink3);
+}
+.page :global(.syn p) {
+  margin-top: 8px;
+  color: #cfced7;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.page :global(.syn p span) {
+  display: block;
+  text-wrap: pretty;
+}
+.page :global(.syn p span + span) {
+  margin-top: 6px;
+}
+.page :global(.alle) {
+  border-top: 1px solid var(--line);
+}
+.page :global(.alle li) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  border-bottom: 1px solid var(--line);
+  font: 700 16px/1.2 var(--bd);
+}
+.page :global(.alle li small) {
+  font: 500 14px/1.2 var(--bd);
+}
+.page :global(.alle .here) {
+  color: var(--paper);
+}
+.page :global(.alle .here small) {
+  color: var(--lav);
+}
+.page :global(.alle .soon) {
+  color: #6e6d79;
+}
+.page :global(.alle .soon small) {
+  color: #6e6d79;
+}
+.page :global(.chlinks) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.page :global(.chl) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(244, 243, 239, 0.3);
+  font: 700 15px/1 var(--bd);
+  color: var(--paper);
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.page :global(.chl svg) {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.page :global(.chl:hover) {
+  border-color: var(--lav);
+  color: var(--lav);
+}
+
+@media (max-width: 760px) {
+  .page :global(.epbar) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding-left: var(--gl);
+    padding-right: var(--gr);
+    border-bottom: 1px solid var(--line);
+    font: 500 14px/1.3 var(--bd);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .page :global(.epbar a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--soft);
+  }
+  .page :global(.epbar a b) {
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .page :global(.epbar a svg) {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+  .page :global(.ew) {
+    padding-block: 0 40px;
+  }
+  .page :global(.egrid) {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .page :global(.player) {
+    position: relative;
+    top: auto;
+    display: flex;
+    justify-content: center;
+    margin-left: calc(-1 * var(--gl));
+    margin-right: calc(-1 * var(--gr));
+    padding: 10px 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #000;
+  }
+  .page :global(.vbg) {
+    display: block;
+    position: absolute;
+    inset: -30px;
+    width: calc(100% + 60px);
+    height: calc(100% + 60px);
+    object-fit: cover;
+    filter: blur(30px) brightness(0.4);
+    z-index: -1;
+  }
+  .page :global(.vbox) {
+    height: 62svh;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  .page :global(.vplay) {
+    width: 48px;
+    height: 48px;
+  }
+  .page :global(.eside) {
+    display: flex;
+    flex-direction: column;
+    padding-top: 16px;
+    max-width: none;
+  }
+  .page :global(.crumb) {
+    display: none;
+  }
+  .page :global(.eh1) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .page :global(.est) {
+    display: none;
+  }
+  .page :global(.pb) {
+    order: 3;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .page :global(.ab) {
+    order: 4;
+  }
+  .page :global(.sb) {
+    order: 5;
+  }
+  .page :global(.cb2) {
+    order: 6;
+  }
+  .page :global(.pgrid) {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 48px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin-left: calc(-1 * var(--gl));
+    margin-right: calc(-1 * var(--gr));
+    padding-left: var(--gl);
+    padding-right: var(--gr);
+    scroll-padding-left: var(--gl);
+  }
+  .page :global(.pgrid::-webkit-scrollbar) {
+    display: none;
+  }
+  .page :global(.pgrid > *) {
+    scroll-snap-align: start;
+  }
+  .page :global(.chlinks) {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+.page :global(.vbox iframe) {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.page :global(.vbox > .vplay) {
+  position: absolute;
+  inset: auto auto 16px 16px;
+  color: var(--paper);
+  cursor: pointer;
+}
+.page :global(.player-external) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.page:global(.horizontal-player) :global(.egrid) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.page:global(.horizontal-player) :global(.vbox) {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+}

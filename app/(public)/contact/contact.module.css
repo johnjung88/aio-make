@@ -1,0 +1,633 @@
+/* 머리띠 */
+.page :global(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 16px/1 var(--bd);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.page :global(.btn svg) {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.page :global(.btn:hover) {
+  background: var(--violet);
+  color: #fff;
+}
+.page :global(.sec) {
+  padding-block: clamp(56px, 7vw, 104px);
+}
+.page :global(.hd) {
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.page :global(.kick) {
+  font: 500 14px/1.4 var(--bd);
+  color: var(--lav);
+  margin-bottom: 8px;
+}
+.page :global(.hd h2) {
+  font-weight: 800;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.05;
+}
+.page :global(.hd .sub) {
+  margin-top: 12px;
+  color: #cfced7;
+  font-size: 17px;
+}
+.page :global(.more) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 700 15px/1 var(--bd);
+  color: var(--paper);
+  border-bottom: 1px solid rgba(244, 243, 239, 0.35);
+}
+.page :global(.more:hover) {
+  color: var(--lav);
+  border-bottom-color: var(--lav);
+}
+/* ⑤ 함께하는 사이트 */
+.page :global(.sis) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.page :global(.si) {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ink2);
+  display: flex;
+  flex-direction: column;
+}
+.page :global(.si .shot) {
+  display: block;
+  margin: 14px 14px 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--ink3);
+  border: 1px solid var(--line);
+}
+.page :global(.si .shot span) {
+  display: block;
+  aspect-ratio: 2.2;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.page :global(.si .shot img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: brightness(0.86);
+  transition: filter 0.3s;
+}
+.page :global(.si .shot:hover img) {
+  filter: brightness(1);
+}
+.page :global(.si .bd) {
+  padding: clamp(18px, 2vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.page :global(.si .nm) {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+}
+.page :global(.si .nm b) {
+  font: 800 24px/1.2 var(--hd);
+}
+.page :global(.si .nm a) {
+  font: 500 15px/1 var(--bd);
+  color: var(--soft);
+  padding: 12px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(244, 243, 239, 0.35);
+}
+.page :global(.si .nm a:hover) {
+  color: var(--lav);
+}
+.page :global(.si .wh) {
+  font-size: 15px;
+  color: var(--muted);
+}
+.page :global(.si q) {
+  display: block;
+  quotes: none;
+  margin: 12px 0 16px;
+  font: 700 clamp(18px, 1.6vw, 21px) / 1.45 var(--hd);
+}
+.page :global(.si q span) {
+  display: block;
+}
+.page :global(.si .ask) {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font: 700 15px/1.3 var(--bd);
+}
+.page :global(.si .ask:hover) {
+  color: var(--lav);
+}
+/* 바닥글 — 여덟 페이지 공통(이 줄부터 「바닥글 끝」까지 글자 그대로 같다) */
+/* 바닥글 끝 */
+
+/* 페이지 공통 */
+.page :global(ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.page :global([hidden]) {
+  display: none !important;
+}
+.page :global(.big) {
+  font-weight: 900;
+  font-size: clamp(52px, 6.2vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.page :global(.ln span) {
+  display: block;
+  text-wrap: balance;
+}
+.page :global(.kl) {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+/* 걸음 — 브랜드 협업 네 걸음 · 소개 세 걸음 */
+.page :global(.stepsec) {
+  background: var(--ink2);
+  border-block: 1px solid var(--line);
+}
+.page :global(.steps) {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+}
+.page :global(.steps li) {
+  position: relative;
+  padding-right: clamp(16px, 2.4vw, 40px);
+}
+.page :global(.steps .sn) {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.page :global(.steps .sn b) {
+  flex: none;
+  min-width: 40px;
+  font: 600 26px/1 var(--lt);
+  letter-spacing: -0.02em;
+  color: var(--lav);
+}
+.page :global(.steps .sn::after) {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-left: 14px;
+  background: rgba(244, 243, 239, 0.22);
+}
+.page :global(.steps li:last-child .sn::after) {
+  background: linear-gradient(90deg, rgba(244, 243, 239, 0.22), transparent);
+}
+.page :global(.steps h3) {
+  font-weight: 800;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.2;
+}
+.page :global(.steps p) {
+  margin-top: 10px;
+  color: #cfced7;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+/* 기준 줄 — 브랜드 협업 표시 기준 · 소개 AI로 만든다는 것 */
+.page :global(.rulebox) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: clamp(24px, 5vw, 88px);
+  align-items: start;
+}
+.page :global(.rulebox .hd) {
+  margin: 0;
+}
+.page :global(.rules li) {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.page :global(.rules li:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+.page :global(.rules svg) {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  color: var(--lav);
+}
+.page :global(.rules p) {
+  font: 700 clamp(19px, 1.7vw, 23px) / 1.45 var(--hd);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* 다른 사이트 안내 두 줄 */
+.page :global(.guides a) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 56px;
+  border-top: 1px solid var(--line);
+  font: 700 16px/1.35 var(--bd);
+  transition: color 0.2s;
+}
+.page :global(.guides li:last-child a) {
+  border-bottom: 1px solid var(--line);
+}
+.page :global(.guides a:hover) {
+  color: var(--lav);
+}
+
+/* contact */
+.page :global(.cpg) {
+  padding-block: clamp(40px, 4vw, 56px) clamp(56px, 7vw, 104px);
+}
+.page :global(.cgrid) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "h f" "g f";
+  gap: 0 clamp(32px, 5.5vw, 96px);
+  align-items: start;
+}
+.page :global(.chd) {
+  grid-area: h;
+  padding-top: clamp(8px, 2vw, 32px);
+}
+.page :global(.chd .ln) {
+  margin-top: 22px;
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.6;
+  color: #e2e1e8;
+  max-width: 24em;
+  text-wrap: balance;
+}
+.page :global(.cf) {
+  grid-area: f;
+}
+.page :global(.cg) {
+  grid-area: g;
+  margin-top: clamp(40px, 5vw, 72px);
+  max-width: 440px;
+}
+.page :global(.card) {
+  background: var(--ink2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(20px, 2.4vw, 34px);
+}
+
+.page :global(.fm) {
+  display: grid;
+  gap: 18px;
+}
+.page :global(fieldset) {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.page :global(.fd label),
+.page :global(.kind legend) {
+  display: block;
+  padding: 0;
+  margin-bottom: 8px;
+  font: 700 15px/1.3 var(--bd);
+  color: var(--paper);
+}
+.page :global(.rq) {
+  font-style: normal;
+  color: var(--lav);
+  margin-left: 3px;
+}
+.page :global(.op2) {
+  font-weight: 500;
+  color: var(--muted);
+}
+.page :global(.row2) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.page :global(.row2.opt) {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.page :global(input[type="text"]),
+.page :global(input[type="email"]),
+.page :global(input[type="tel"]),
+.page :global(textarea) {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  background: var(--ink);
+  border: 1px solid rgba(244, 243, 239, 0.34);
+  border-radius: 8px;
+  color: var(--paper);
+  font: 16px/1.45 var(--bd);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.page :global(textarea) {
+  min-height: 112px;
+  resize: vertical;
+}
+.page :global(::placeholder) {
+  color: #7f7e8a;
+}
+.page :global(input:hover),
+.page :global(textarea:hover) {
+  border-color: rgba(244, 243, 239, 0.5);
+}
+.page :global(input:focus),
+.page :global(textarea:focus) {
+  outline: none;
+  border-color: var(--lav);
+  box-shadow: 0 0 0 3px rgba(169, 155, 255, 0.22);
+}
+
+.page :global(.opts) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.page :global(.op) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 64px;
+  padding: 12px 16px;
+  border: 1px solid rgba(244, 243, 239, 0.34);
+  border-radius: 10px;
+  background: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.page :global(.op:hover) {
+  border-color: rgba(244, 243, 239, 0.55);
+}
+.page :global(.op input) {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.page :global(.op .nm) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 16px/1.3 var(--bd);
+}
+.page :global(.op .nm::before) {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #6c6c7c;
+  box-sizing: border-box;
+}
+.page :global(.from) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 10px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: rgba(107, 77, 255, 0.16);
+  font: 500 14px/1.3 var(--bd);
+  color: #d9d3ff;
+}
+.page :global(.from svg) {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--lav);
+}
+.page :global(.op:has(input:checked)) {
+  border-color: var(--violet);
+  background: rgba(107, 77, 255, 0.16);
+}
+.page :global(.op:has(input:checked) .nm::before) {
+  border: 6px solid var(--violet);
+  background: #fff;
+}
+.page :global(.op:has(input:focus-visible)) {
+  outline: 2px solid var(--lav);
+  outline-offset: 2px;
+}
+
+.page :global(.agree) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font: 500 15px/1.5 var(--bd);
+  cursor: pointer;
+}
+.page :global(.agree input) {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 1.5px solid #6c6c7c;
+  border-radius: 6px;
+  background: var(--ink) center/16px no-repeat;
+  cursor: pointer;
+}
+.page :global(.agree input:checked) {
+  background-color: var(--violet);
+  border-color: var(--violet);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+.page :global(.send) {
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  cursor: pointer;
+  font-size: 17px;
+  margin-top: 4px;
+}
+
+.page :global(.done) {
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+.page :global(.done .ok) {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(107, 77, 255, 0.2);
+  display: grid;
+  place-items: center;
+  color: var(--lav);
+  margin-bottom: 6px;
+}
+.page :global(.done .ok svg) {
+  width: 34px;
+  height: 34px;
+}
+.page :global(.done h2) {
+  font-weight: 800;
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 1.15;
+}
+.page :global(.done p) {
+  font-size: 17px;
+  color: #cfced7;
+}
+
+/* 폰 */
+@media (max-width: 760px) {
+  .page :global(.sis) {
+    grid-template-columns: 1fr;
+  }
+  .page :global(.big) {
+    font-size: 52px;
+  }
+  .page :global(.steps) {
+    grid-template-columns: 1fr;
+  }
+  .page :global(.steps li) {
+    padding: 0 0 30px 56px;
+  }
+  .page :global(.steps .sn b) {
+    min-width: 0;
+    width: 40px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .page :global(.steps li:last-child) {
+    padding-bottom: 0;
+  }
+  .page :global(.steps .sn) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    flex-direction: column;
+    margin: 0;
+  }
+  .page :global(.steps .sn::after) {
+    width: 1px;
+    height: auto;
+    margin: 6px 0 0 9px;
+    flex: 1;
+    align-self: flex-start;
+  }
+  .page :global(.steps li:last-child .sn::after) {
+    display: none;
+  }
+  .page :global(.steps h3) {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .page :global(.steps p) {
+    margin-top: 6px;
+  }
+  .page :global(.rulebox) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .page :global(.rules li) {
+    padding: 20px 0;
+  }
+  .page :global(.cpg) {
+    padding-block: 32px 56px;
+  }
+  .page :global(.cgrid) {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-areas: "h" "f" "g";
+  }
+  .page :global(.chd) {
+    padding-top: 0;
+    margin-bottom: 28px;
+  }
+  .page :global(.chd .ln) {
+    margin-top: 14px;
+  }
+  .page :global(.cg) {
+    margin-top: 36px;
+    max-width: none;
+  }
+  .page :global(.card) {
+    padding: 20px 16px;
+  }
+  .page :global(.row2) {
+    grid-template-columns: 1fr;
+  }
+  .page :global(.opts) {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .page :global(.op) {
+    min-height: 56px;
+  }
+  .page :global(.done) {
+    min-height: 420px;
+  }
+}
+.page :global(.policy-link) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.page :global(.submit-error) {
+  color: #ffb8b8;
+}

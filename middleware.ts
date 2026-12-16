@@ -1,10 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { legacyDestination } from "@/lib/redirects";
+import { campaignQuery, legacyDestination } from "@/lib/redirects";
+
 export function middleware(request: NextRequest) {
-  const path = legacyDestination(request.nextUrl.pathname);
-  if (!path || path === request.nextUrl.pathname) return NextResponse.next();
-  const url = request.nextUrl.clone();
+  const pathname = request.nextUrl.pathname;
+  const bypass = /^\/(?:api|admin|go|_next)(?:\/|$)/i.test(pathname) || pathname.includes(".");
+  const legacy = bypass ? null : legacyDestination(pathname);
+  const path = legacy ?? (pathname.replace(/\/$/, "") || "/");
+  if (path === pathname) return NextResponse.next();
+  const url = new URL(request.url);
   url.pathname = path;
-  return NextResponse.redirect(url, 301);
+  if (legacy) url.search = campaignQuery(url.searchParams);
+  return NextResponse.redirect(url, legacy ? 301 : 308);
 }
-export const config = { matcher: ["/((?!api|_next|.*\\..*).*)"] };

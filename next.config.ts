@@ -17,19 +17,9 @@ const config: NextConfig = {
       process.env.NEXT_PUBLIC_AIO_REFERENCE_REVIEW === "1" ? "1" : "0",
   },
   poweredByHeader: false,
+  skipTrailingSlashRedirect: true,
   // 모든 요청에 메타데이터를 head로 보낸다(스트리밍하면 일반 브라우저·Googlebot에서 body로 빠짐)
   htmlLimitedBots: /.*/,
-  async redirects() {
-    // Retire old lab pages while keeping current services and resource routes.
-    return [
-      {
-        source:
-          "/lab/:path((?!services/(?:website|shopping-mall|automation|program)(?:/|$)|insights(?:/|$)|references(?:/|$)|.*\\.(?:webp|png|jpe?g|svg|avif)$).+)",
-        destination: "/lab",
-        permanent: true,
-      },
-    ];
-  },
   serverExternalPackages: ["@electric-sql/pglite"],
   devIndicators: false,
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
@@ -44,7 +34,7 @@ const config: NextConfig = {
   },
   async headers() {
     return [
-      ...["/admin/:path*", "/api/:path*"].map((source) => ({
+      ...["/admin/:path*", "/api/:path*", "/go/:path*"].map((source) => ({
         source,
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
@@ -54,6 +44,7 @@ const config: NextConfig = {
         source: "/:path*",
         headers: [
           ...(process.env.NEXT_PUBLIC_AIO_REFERENCE_REVIEW === "1" ||
+          process.env.AIO_STUDIO_LOCAL_REVIEW === "1" ||
           process.env.VERCEL_ENV === "preview"
             ? [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]
             : []),

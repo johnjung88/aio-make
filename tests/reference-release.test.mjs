@@ -82,7 +82,7 @@ test("unapproved customer references never enter the public catalog or sitemap s
     new URL("../app/sitemap.ts", import.meta.url),
     "utf8",
   );
-  assert.match(sitemap, /publicWorkCatalog\(\[\]\)/);
+  assert.doesNotMatch(sitemap, /publicWorkCatalog|publicEntries|guideEntries/);
   assert.doesNotMatch(sitemap, /displayWorkCatalog|reviewWorks/);
 });
 

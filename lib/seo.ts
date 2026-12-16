@@ -1,3 +1,4 @@
+import { studioChannels } from "./studio/catalog.ts";
 import { siteDescription, siteName, siteUrl } from "./metadata.ts";
 import {
   BUSINESS_LEGAL_NAME,
@@ -21,6 +22,7 @@ export const organizationSchema = {
     height: 512,
   },
   description: siteDescription,
+  sameAs: studioChannels.map((channel) => channel.profileUrl),
   email: BUSINESS_EMAIL,
   taxID: BUSINESS_TAX_ID,
   address: {

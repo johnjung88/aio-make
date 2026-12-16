@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import vm from "node:vm";
 import ts from "typescript";
+import * as jsx from "react/jsx-runtime";
 import {
   analyticsAllowed,
   gtmId,
@@ -14,7 +15,9 @@ import {
   META_TIMEOUT_MS,
   META_GRAPH_API_VERSION,
 } from "../lib/meta-conversions.ts";
-import { trackLead } from "../lib/tracking-events.ts";
+import { track, trackFormStart, trackLead } from "../lib/tracking-events.ts";
+import { studioContactResponse } from "../lib/studio/contact-response.ts";
+import { studioInquiryOptions } from "../lib/studio/inquiry.ts";
 
 const id = "11111111-1111-4111-8111-111111111111";
 const receipt = { inquiryId: id, duplicate: false };
@@ -29,7 +32,10 @@ test("GTM does not add noscript or request headers to the root", () => {
 });
 test("metadata is sent in head for every user agent", () => {
   // 11/01 P-1101-14: 스트리밍이면 일반 브라우저·Googlebot에서 title·description이 body로 빠졌다
-  assert.match(readFileSync("next.config.ts", "utf8"), /htmlLimitedBots: \/\.\*\//);
+  assert.match(
+    readFileSync("next.config.ts", "utf8"),
+    /htmlLimitedBots: \/\.\*\//,
+  );
 });
 test("preview deployments do not save inquiries or send Meta leads", () => {
   assert.match(
@@ -59,6 +65,8 @@ function env(t, values) {
     "META_PIXEL_ID",
     "META_CAPI_TOKEN",
     "META_TEST_EVENT_CODE",
+    "CONTACT_PUBLIC_ENABLED",
+    "VERCEL_ENV",
   ];
   const before = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
   for (const key of keys) {
@@ -164,7 +172,7 @@ test("official loader preserves dataLayer and creates one async GTM request with
   assert.ok(!gtmSnippet("GTM-TEST000").includes("gtag("));
 });
 
-test("both forms share reversible legacy lead dispatch: GTM zero, gtag one, duplicates zero", (t) => {
+test("the older forms share legacy lead dispatch: GTM zero, gtag one, duplicates zero", (t) => {
   env(t, { NEXT_PUBLIC_GTM_ID: "GTM-TEST000" });
   const calls = [];
   globalValue(t, "window", { gtag: (...args) => calls.push(args) });
@@ -189,6 +197,127 @@ test("both forms share reversible legacy lead dispatch: GTM zero, gtag one, dupl
     assert.ok(source.includes("trackLegacyLead(result.data,"));
     assert.ok(!source.includes('window.gtag?.("event", "generate_lead"'));
   }
+});
+
+test("studio form restores the work target, sends only matched targets and registers a new lead once", async (t) => {
+  env(t, {});
+  const calls = [];
+  const dataLayer = [];
+  globalValue(t, "window", { dataLayer, gtag: (...args) => calls.push(args) });
+  globalValue(t, "location", { hostname: "aio-make.com" });
+  const attribution = { landingPath: "/works/test", submitPath: "/contact", referrer: "", utm: {} };
+  const target = { type: "work", slug: "test", label: "가상 검수 작품" };
+  const fields = new FormData();
+  fields.set("name", "로컬 검수");
+  fields.set("email", "studio@example.test");
+  fields.set("body", "문의 성공 경로 검수입니다");
+  fields.set("agree", "on");
+  const sent = [];
+  let fieldsResponse;
+  let state = [];
+  let refs = [];
+  let stateIndex;
+  let refIndex;
+  const modules = {
+    "react/jsx-runtime": jsx,
+    "next/link": "a",
+    react: {
+      useEffect() {},
+      useState(initial) {
+        const index = stateIndex++;
+        if (!(index in state)) state[index] = initial;
+        return [state[index], (value) => { state[index] = value; }];
+      },
+      useRef(initial) {
+        return (refs[refIndex++] ??= { current: initial });
+      },
+    },
+    "@/lib/analytics-config": { trackLegacyLead },
+    "@/lib/attribution": { submissionAttribution: () => attribution },
+    "@/lib/studio/contact-response": { studioContactResponse },
+    "@/lib/studio/inquiry": { studioInquiryOptions },
+    "@/lib/tracking-events": { track, trackFormStart, trackLead },
+  };
+  const compiled = ts.transpileModule(
+    readFileSync("components/studio/contact-form.tsx", "utf8"),
+    {
+      compilerOptions: {
+        target: ts.ScriptTarget.ES2022,
+        module: ts.ModuleKind.CommonJS,
+        jsx: ts.JsxEmit.ReactJSX,
+      },
+    },
+  ).outputText;
+  const exports = {};
+  vm.compileFunction(compiled, ["require", "exports", "FormData", "fetch"])(
+    (name) => {
+      assert.ok(Object.hasOwn(modules, name), name);
+      return modules[name];
+    },
+    exports,
+    function () { return fields; },
+    async (path, options) => {
+      assert.equal(path, "/api/contact");
+      sent.push(JSON.parse(options.body));
+      return fieldsResponse;
+    },
+  );
+  function render() {
+    stateIndex = 0;
+    refIndex = 0;
+    return exports.StudioContactForm({ initialKind: "sponsorship", initialTarget: target });
+  }
+  function find(node, predicate) {
+    if (Array.isArray(node)) return node.map((child) => find(child, predicate)).find(Boolean);
+    if (!node?.props) return undefined;
+    return predicate(node.props) ? node : find(node.props.children, predicate);
+  }
+  const targetVisible = (form) => !!find(form, (props) => props.className === "from");
+  const choose = (form, kind) =>
+    find(form, (props) => props.name === "kind" && props.value === kind).props.onChange();
+  const submit = (form) => form.props.onSubmit({ preventDefault() {}, currentTarget: {} });
+  const response = (status, inquiryId, duplicate) =>
+    Response.json({ success: true, data: { inquiryId, duplicate } }, { status });
+
+  let form = render();
+  assert.equal(targetVisible(form), true);
+  choose(form, "other");
+  form = render();
+  assert.equal(targetVisible(form), false);
+  fieldsResponse = Response.json({}, { status: 503 });
+  await submit(form);
+  assert.equal("work" in sent[0], false);
+  assert.equal(calls.length, 0);
+  choose(render(), "sponsorship");
+  form = render();
+  assert.equal(targetVisible(form), true);
+  fieldsResponse = response(201, "22222222-2222-4222-8222-222222222222", false);
+  await submit(form);
+  assert.equal(sent[1].work, target.slug);
+  assert.equal(render().props.role, "status");
+  assert.deepEqual(calls, [
+    ["event", "generate_lead", { form_name: "studio_contact", inquiry_kind: "sponsorship" }],
+  ]);
+
+  state = [];
+  refs = [];
+  form = render();
+  fieldsResponse = Response.json({}, { status: 503 });
+  await submit(form);
+  fieldsResponse = response(200, "33333333-3333-4333-8333-333333333333", true);
+  await submit(render());
+  assert.equal(sent[2].idempotencyKey, sent[3].idempotencyKey);
+  assert.equal(render().props.role, "status");
+  assert.equal(calls.length, 1);
+
+  state = [];
+  refs = [];
+  process.env.NEXT_PUBLIC_GTM_ID = "GTM-TEST000";
+  fieldsResponse = response(201, "44444444-4444-4444-8444-444444444444", false);
+  await submit(render());
+  assert.equal(render().props.role, "status");
+  assert.equal(calls.length, 1);
+  assert.equal(dataLayer.filter(({ event }) => event === "aio_lead").length, 2);
 });
 
 test("Meta sends zero without either env value, cookie consent, or for duplicates", async (t) => {
@@ -341,6 +470,9 @@ test("contact route schedules Meta only after a successful new save; response ne
   const tasks = [],
     meta = [],
     notifications = [];
+  env(t, { CONTACT_PUBLIC_ENABLED: "true", VERCEL_ENV: "production" });
+  let local = false;
+  let studio = false;
   let saveResult = receipt,
     failSave = false,
     valid = true;
@@ -351,17 +483,16 @@ test("contact route schedules Meta only after a successful new save; response ne
     readJson: async () => ({}),
     rateLimit: async () => true,
     inquiryStoreReady: () => true,
-    localMode: () => true,
-    contactRequestSchema: () => ({
-      safeParse: () => ({
-        success: valid,
-        data: {
-          idempotencyKey: id,
-          service: "webtoon",
-          attribution: { submitPath: "/content/contact" },
-        },
-        error: { issues: [{ message: "invalid" }] },
-      }),
+    localMode: () => local,
+    parseContactRequest: () => ({
+      success: valid,
+      version: studio ? 2 : 1,
+      payload: {
+        idempotencyKey: id,
+        ...(studio ? { kind: "sponsorship" } : { service: "webtoon" }),
+        attribution: { submitPath: studio ? "/contact" : "/content/contact" },
+      },
+      message: "invalid",
     }),
     saveInquiry: async () => {
       if (failSave) throw new Error("synthetic");
@@ -397,6 +528,16 @@ test("contact route schedules Meta only after a successful new save; response ne
   assert.equal(meta.length, 1);
   assert.equal(meta[0][1].inquiryId, id);
   assert.deepEqual(notifications, [id]);
+  studio = true;
+  assert.equal((await POST(request())).status, 201);
+  await Promise.all(tasks.splice(0).map((callback) => callback()));
+  assert.equal(meta[1][2], "sponsorship");
+  assert.equal(meta[1][3], "/contact");
+  local = true;
+  assert.equal((await POST(request())).status, 201);
+  assert.equal(tasks.length, 1);
+  await Promise.all(tasks.splice(0).map((callback) => callback()));
+  assert.equal(meta.length, 2);
   saveResult = { ...receipt, duplicate: true };
   assert.equal((await POST(request())).status, 200);
   assert.equal(tasks.length, 0);

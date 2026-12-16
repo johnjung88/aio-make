@@ -1,4 +1,5 @@
 import { cleanUtm, type Attribution } from "./attribution.ts";
+import type { StudioInquiryKind } from "./studio/inquiry.ts";
 type Events = {
   kakao_chat_click: "page" | "division";
   aio_page_view: "page_path" | "page_title" | "page_type" | "service_slug";
@@ -10,6 +11,8 @@ type Events = {
   aio_form_error: "error_field";
   aio_lead:
     | "event_id"
+    | "form_name"
+    | "inquiry_kind"
     | "division"
     | "service"
     | "purpose"
@@ -33,6 +36,8 @@ const fields: { [E in keyof Events]: readonly Events[E][] } = {
   aio_form_error: ["error_field"],
   aio_lead: [
     "event_id",
+    "form_name",
+    "inquiry_kind",
     "division",
     "service",
     "purpose",
@@ -84,20 +89,25 @@ function eventUtm(value: unknown) {
   );
 }
 const startedForms = new WeakSet<object>();
-export function trackFormStart(form: object | null) {
+export function trackFormStart(
+  form: object | null,
+  formName = "content_contact",
+) {
   if (!form || startedForms.has(form)) return;
   startedForms.add(form);
-  track("aio_form_start", { form_name: "content_contact" });
+  track("aio_form_start", { form_name: formName });
 }
 export function trackLead(
   receipt: { inquiryId?: unknown; duplicate?: unknown },
-  data: {
-    division: string;
-    service: string;
-    purpose?: string;
-    found_via?: string;
-    attribution: Attribution;
-  },
+  data: { attribution: Attribution } & (
+    | {
+        division: string;
+        service: string;
+        purpose?: string;
+        found_via?: string;
+      }
+    | { kind: StudioInquiryKind }
+  ),
 ) {
   const id = receipt.inquiryId;
   if (
@@ -112,10 +122,14 @@ export function trackLead(
     first = eventUtm(data.attribution.firstTouch?.utm);
   track("aio_lead", {
     event_id: id,
-    division: data.division,
-    service: data.service,
-    purpose: data.purpose ?? "",
-    found_via: data.found_via ?? "",
+    ...("kind" in data
+      ? { form_name: "studio_contact", inquiry_kind: data.kind }
+      : {
+          division: data.division,
+          service: data.service,
+          purpose: data.purpose ?? "",
+          found_via: data.found_via ?? "",
+        }),
     ...utm,
     first_utm_source: first.utm_source ?? "",
     first_utm_content: first.utm_content ?? "",
@@ -124,6 +138,15 @@ export function trackLead(
 }
 export function pageTracking(path: string) {
   const parts = path.split("/").filter(Boolean);
+  if (["works", "influencers", "brands", "about"].includes(parts[0])) {
+    return {
+      type: parts[0] === "works" && parts.length === 3 ? "episode" : parts[0],
+      service: "",
+      article: false,
+      slug: "",
+      contentType: "",
+    };
+  }
   const service =
     parts[0] === "content" &&
     parts[1] === "services" &&
