@@ -190,7 +190,7 @@ export function InquiryPanel({
                 <tr>
                   <th>접수일</th>
                   <th>고객·회사</th>
-                  <th>분야</th>
+                  <th>분야 · 문의 종류</th>
                   <th>상태</th>
                   <th>상담</th>
                 </tr>
@@ -207,9 +207,18 @@ export function InquiryPanel({
                       {i.leads?.company_name}
                     </td>
                     <td>
-                      {divisions.find(
-                        (d) => d.id === i.leads?.source_meta?.division,
-                      )?.label ?? "기존 문의"}
+                      {i.leads?.source_meta?.kind_label ??
+                        divisions.find(
+                          (d) => d.id === i.leads?.source_meta?.division,
+                        )?.label ??
+                        "기존 문의"}
+                      {i.leads?.source_meta?.kind &&
+                        i.leads.source_meta.target?.label && (
+                          <>
+                            <br />
+                            {i.leads.source_meta.target.label}
+                          </>
+                        )}
                     </td>
                     <td>
                       <span className="status-pill">
@@ -306,17 +315,36 @@ export function InquiryPanel({
           </div>
           <p>{selected.raw_text}</p>
           <p>
-            서비스:{" "}
-            {services.find(
-              (service) =>
-                service.id === selected.leads?.source_meta?.service &&
-                service.division === selected.leads?.source_meta?.division,
-            )?.name ?? "미분류"}{" "}
+            {selected.leads?.source_meta?.kind ? "문의 종류: " : "서비스: "}
+            {selected.leads?.source_meta?.kind_label ??
+              services.find(
+                (service) =>
+                  service.id === selected.leads?.source_meta?.service &&
+                  service.division === selected.leads?.source_meta?.division,
+              )?.name ??
+              "미분류"}{" "}
             · 유입:{" "}
             {selected.leads?.source_meta?.attribution?.utm?.utm_source ??
               selected.leads?.source_meta?.attribution?.landingPath ??
               "기존 기록"}
           </p>
+          {selected.leads?.source_meta?.target && (
+            <p>문의 대상: {selected.leads.source_meta.target.label}</p>
+          )}
+          {selected.notification_state && (
+            <p>
+              알림:{" "}
+              {(
+                {
+                  pending: "대기",
+                  sending: "처리 중",
+                  sent: "발송됨",
+                  failed: "실패",
+                  unknown: "도착 확인 필요",
+                } as Record<string, string>
+              )[selected.notification_state] ?? selected.notification_state}
+            </p>
+          )}
           <section aria-label="문의 유입 정보">
             <h4>유입</h4>
             <p>

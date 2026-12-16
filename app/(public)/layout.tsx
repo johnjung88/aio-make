@@ -1,41 +1,28 @@
-import { KakaoContact } from "@/components/kakao-contact";
-import { PageNavigation } from "@/components/page-navigation";
-import { FloatingContact } from "@/components/floating-contact";
 import { Suspense } from "react";
-import { Header, Footer } from "@/components/site-shell";
 import { Analytics } from "@/components/analytics";
+import { StudioFooter, StudioHeader } from "@/components/studio/shell";
 import { JsonLd } from "@/components/ui";
-import { organizationSchema } from "@/lib/seo";
+import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { siteUrl } from "@/lib/metadata";
-import "@/components/guide/guide.css";
-import "@/components/guide/review.css";
-import "@/components/guide/creative.css";
-import "@/components/guide/fixes.css";
-import "@/components/guide/ux.css";
-import "@/components/work-portfolio.css";
-import "@/components/guide/type.css";
-import "@/components/shared-renewal.css";
-import "@/components/home/main-about-renewal.css";
+import "@/styles/studio.css";
+
 export default function PublicLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <>
+    <div className="studio">
       <a href="#main-content" className="skip-link">
         본문 바로가기
       </a>
-      <Header />
-      <KakaoContact placement="header" />
-      <main id="main-content" className="guide-public">
+      <StudioHeader />
+      <main id="main-content" tabIndex={-1}>
         {children}
       </main>
-      <KakaoContact placement="footer" />
-      <Footer />
-      <FloatingContact />
-      <PageNavigation />
+      <StudioFooter />
       <JsonLd data={organizationSchema} />
+      <JsonLd data={websiteSchema} />
       <Suspense fallback={null}>
         <Analytics
           canonicalHost={new URL(siteUrl).hostname}
@@ -46,6 +33,6 @@ export default function PublicLayout({
           }
         />
       </Suspense>
-    </>
+    </div>
   );
 }

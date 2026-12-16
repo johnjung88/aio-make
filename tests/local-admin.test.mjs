@@ -107,7 +107,7 @@ test("local inquiry persistence, authenticated envelope, retries and Gmail failu
     const nextSigned = signedEnvelope(second);
     let failRead = false,
       failSend = false;
-    globalThis.fetch = async (input, options = {}) => {
+    globalThis.fetch = async (input) => {
       const url = String(input);
       if (url.includes("oauth2.googleapis.com"))
         return Response.json({ access_token: "fake-access" });

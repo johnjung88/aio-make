@@ -1,46 +1,45 @@
 import type { Metadata } from "next";
-import { seoDescriptions } from "./seo-descriptions.ts";
+
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://aio-make.com"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://aio-make.com"
 ).replace(/\/$/, "");
-export const siteName = "AIO MAKE";
-export const siteDescription = seoDescriptions["/"];
+export const siteName = "AIO MAKE STUDIO";
+export const siteDescription =
+  "AIO MAKE STUDIO는 AI로 콘텐츠를 제작하고 AI 인플루언서를 운영합니다";
+
 export const indexable =
   process.env.VERCEL_ENV !== "preview" &&
-  process.env.NEXT_PUBLIC_AIO_REFERENCE_REVIEW !== "1";
-export function socialImage(path: string) {
-  const division = path.split("/")[1];
-  const key = ["marketing", "lab", "content"].includes(division)
-    ? division === "content"
-      ? "video"
-      : division
-    : "main";
-  return siteUrl + `/social/${key}-seo2.jpg`;
+  process.env.NEXT_PUBLIC_AIO_REFERENCE_REVIEW !== "1" &&
+  process.env.AIO_STUDIO_LOCAL_REVIEW !== "1";
+
+export function socialImage() {
+  return siteUrl + "/studio/share-card.png";
 }
-export function seoDescription(path: string, fallback: string) {
-  return (seoDescriptions[path] ?? fallback)
+
+export function seoDescription(_path: string, value: string) {
+  return value
     .replace(/\s+/g, " ")
     .trim()
     .replace(/[.。]+$/, "");
 }
+
 export function pageMetadata(
   title: string,
-  description: string,
+  summary: string,
   path: string,
 ): Metadata {
-  description = seoDescription(path, description);
-  const shareTitle = title.includes(siteName)
-    ? title
-    : `${title} | ${siteName}`;
-  const image = socialImage(path);
+  const description = seoDescription(path, summary);
+  const shareTitle = title === siteName ? title : title + " | " + siteName;
+  const image = socialImage();
+  const url = siteUrl + path;
   return {
     title,
     description,
-    alternates: { canonical: siteUrl + path },
+    alternates: { canonical: url },
     openGraph: {
       title: shareTitle,
       description,
-      url: siteUrl + path,
+      url,
       siteName,
       locale: "ko_KR",
       type: "website",
@@ -49,8 +48,8 @@ export function pageMetadata(
           url: image,
           width: 1200,
           height: 630,
-          type: "image/jpeg",
-          alt: shareTitle,
+          type: "image/png",
+          alt: siteName,
         },
       ],
     },
@@ -58,7 +57,7 @@ export function pageMetadata(
       card: "summary_large_image",
       title: shareTitle,
       description,
-      images: [{ url: image, alt: shareTitle }],
+      images: [{ url: image, alt: siteName }],
     },
   };
 }

@@ -1,20 +1,26 @@
-# AIO MAKE — 가이드 기준 리뉴얼 v03
+# AIO MAKE STUDIO
 
-첨부 가이드의 밝은 공통 홈, 흰색 Marketing, 검정 Studio, 어두운 Lab을 정상 React/Next.js 페이지로 구현했습니다. 한국어 단일 URL과 14개 서비스, 실제 문의 저장 경로, 관리자 상담·콘텐츠 관리, GA4 조회 준비를 포함합니다. 챗봇은 사용자 지시로 보류했습니다.
-
-현재는 로컬 검증 후보입니다. 운영 배포와 Supabase/Storage 적용, GA4 서버 읽기 인증은 완료 전입니다. 실제 데이터가 없으면 수치를 만들거나 문의 접수를 성공 처리하지 않습니다.
+AI 드라마 · 영화 · 예능 제작과 AI 인플루언서 운영을 소개하는 사이트입니다
 
 ## 로컬 실행
 
-Windows Node.js 24.13.1에서 검증합니다. 서버 인증 값은 ignored .env.local 또는 호스팅 서버 환경에만 둡니다. 로컬 시험 계정을 운영에 복사하지 않습니다.
+Windows Node.js 24에서 저장소 루트에서 실행합니다
 
 ```powershell
 npm ci --ignore-scripts
-Copy-Item -LiteralPath .env.example -Destination .env.local
 npm run dev -- --hostname 127.0.0.1 --port 3100
 ```
 
-배포 빌드와 dev를 동시에 실행하지 않습니다. 타입 검사는 빌드의 생성 파일 작업이 끝난 뒤 실행합니다.
+일반 상태에서 게시된 영상은 0건입니다. 작품과 계정 목록을 볼 수 있으며 아직 열리지 않은 화와 인물 상세 주소는 404입니다. 루프백에 묶은 서버를 실행할 때 `$env:AIO_STUDIO_LOCAL_REVIEW='1'`을 지정하면 `/works/ai-boyfriend/1`과 `/influencers/babwoosung`의 검토 화면을 볼 수 있습니다. 검토를 마치면 해당 환경변수를 제거합니다
+
+## 자료와 검증
+
+- `content/studio/catalog.ts`에서 작품 · 화 · 편 · 인물 · 채널 · 자매 사이트 자료를 관리합니다
+- `lib/studio/catalog.ts`에서 게시 여부를 판단하고 화면 · 검색 정본이 같은 판정을 사용합니다
+- 문의는 `POST /api/contact`로 받습니다. 관리자와 CSV는 기존 v1 문의와 스튜디오 v2 문의를 함께 읽습니다. 배포 미리 보기에서는 유효한 요청도 503으로 차단됩니다
+- 로컬 접수 시험은 `LOCAL_ADMIN_ENABLED=true`와 새로운 절대 `LOCAL_DATA_DIR`을 지정한 PGlite에서 실행합니다. `AIO_QA_USERNAME`과 `AIO_QA_PASSWORD`에는 그 서버에서 만든 로컬 검증 계정을 지정합니다. 실제 메일 키와 전환 키는 연결하지 않습니다
+
+빌드와 dev를 동시에 실행하지 않습니다
 
 ```powershell
 npm run lint
@@ -24,25 +30,23 @@ npm run typecheck
 npm run start -- --hostname 127.0.0.1 --port 3100
 ```
 
-## 구조와 편집
+```powershell
+node tests/studio-http.mjs http://127.0.0.1:3100
+```
 
-- 공개 경로: /, /about, /about/team, /marketing, /lab, /video, 분야별 services/contact/work/insights, /work, /contact.
-- /ko·/KO·/en은 301로 제거하고 UTM을 유지합니다. /dev는 /lab로 연결합니다.
-- lib/content.ts: 서비스 분류와 공개 사업 조건. lib/guide-content.ts: 14개 제작 방향 예시와 9개 안내 글. 운영 DB에 시험 콘텐츠를 넣지 않습니다.
-- components/guide: 가이드 화면 12개, 공통 내비게이션·이미지·폼·모션·필터. 관리자와 서버 코드에 DC 편집 런타임을 넣지 않습니다.
-- scripts/restore-guide.py: 보존한 HTML을 일반 React로 변환합니다. Python beautifulsoup4가 필요한 개발용 도구입니다. 실행 후 generated JSX를 Prettier로 정리합니다. 변경은 compiler adaptation 또는 공통 primitives에 기록합니다.
-- docs/renewal/guide-source: 읽기 기준 원본 12개와 SHA-256. public/images/guide: 제공 이미지. 생성 자산 10개 원본을 보존하며 현재 화면에는 6개를 제작 예시로 사용합니다.
-- legacy/2026-10-01: 원본 저장소 코드 364개 보존. 기존 ERP/cron/API 사용 상태 확인 전 운영 교체를 하지 않습니다.
+격리한 문의 서버에서는 위 명령에 `--inquiries`를 붙여 저장 · 중복 · 관리자 · CSV를 확인합니다. `AIO_QA_FORBIDDEN_NAMES`를 비공개 검수 입력으로 지정하면 게시 0 상태의 HTML·RSC 및 검색 자료에서 이름을 검사합니다. 값은 정규식 문자열의 JSON 목록입니다. 공개 계정명에 겹쳐 들어간 문자열은 정규식에서 제외할 수 있습니다. 값이 없으면 실제 이름 대조만 건너뜁니다
 
-## 검증과 운영 연결
+화면 검수는 루프백 검토를 켜고 저장소 루트에서 실행합니다. 확정 시안도 대조하려면 `AIO_QA_REFERENCE_ROOT`에 시안 폴더들의 상위 절대 경로를 지정합니다
 
-- [이번 수정과 검증](docs/renewal/iteration-v03/REPORT.md)
-- [원본 화면 비교](design-qa.md)
-- [종합 검증](docs/renewal/QA_REPORT.md)
-- [구조](docs/renewal/ARCHITECTURE.md)
-- [운영 전환과 롤백](docs/renewal/RELEASE.md)
-- [자산 출처](docs/renewal/assets.json)
+```powershell
+ego-browser skill
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$repo = ConvertTo-Json -InputObject (Get-Location).Path -Compress
+$reference = ConvertTo-Json -InputObject $env:AIO_QA_REFERENCE_ROOT -Compress
+$(
+  "globalThis.studioRepo = $repo; globalThis.studioReferenceRoot = $reference;"
+  Get-Content -Raw -Encoding UTF8 -LiteralPath 'tests/studio-visual.mjs'
+) | ego-browser nodejs
+```
 
-격리 통합 시험은 tests/support/local-supabase.mjs의 메모리 PostgreSQL을 127.0.0.1:3102에서 실행합니다. .env.local의 DB 주소/키를 loopback/local-qa-only로 임시 지정한 뒤 tests/http-flow.mjs → tests/http-usability.mjs 순으로 실행합니다. 첫 시험은 비어 있는 시험 DB가 필요합니다. 실행 후 환경 원상 복구와 어댑터 종료가 필수입니다. 실제 Supabase·Storage·GA 결과로 해석하지 않습니다.
-
-로컬 dev에서는 시험 계정 로그인과 미연결 대시보드를 확인할 수 있습니다. production은 DB 기반 로그인 보호가 연결되기 전503을 반환합니다. 개발 공개 가격/범위는 lib/development-offers.ts의 사업v12 공통 값을 사용합니다.
+화면별 대조와 캡처는 `.git/studio-visual-artifacts`에 생성됩니다. 검수 뒤 같은 이고라이트 작업 칸에서 `task.finish({ keep: [] })`를 실행합니다. 원격 반영 전에는 검토용 스틸 · 인물 그림 · 작품/인물 공개 여부를 승인받습니다

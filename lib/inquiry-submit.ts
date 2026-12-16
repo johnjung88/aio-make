@@ -1,4 +1,5 @@
 import "server-only";
+import { studioInquiryLabel } from "./studio/inquiry.ts";
 import { inquiryDb, validEnvelope, type Envelope } from "./local-store.ts";
 
 export function notificationConfigured() {
@@ -16,8 +17,8 @@ export async function saveInquiry(envelope: Envelope) {
       [envelope.id, JSON.stringify(envelope), envelope.receivedAt],
     );
     if (!result.rows.length) {
-      const previous = await tx.query<{ payload: unknown }>(
-        "SELECT envelope->'payload' AS payload FROM inquiries WHERE id=$1",
+      const previous = await tx.query<{ envelope: Envelope }>(
+        "SELECT envelope FROM inquiries WHERE id=$1",
         [envelope.id],
       );
       const canonical = (value: unknown): string =>
@@ -28,7 +29,11 @@ export async function saveInquiry(envelope: Envelope) {
               )
             : v;
         });
-      if (canonical(previous.rows[0]?.payload) !== canonical(envelope.payload))
+      const stored = previous.rows[0]?.envelope;
+      if (
+        stored?.version !== envelope.version ||
+        canonical(stored.payload) !== canonical(envelope.payload)
+      )
         throw Error("IDEMPOTENCY_CONFLICT");
     } else {
       await tx.query(
@@ -79,8 +84,14 @@ export async function notifyInquiry(id: string) {
           "회사: " + p.company,
           "이메일: " + p.email,
           "전화: " + p.phone,
-          "분야: " + p.division,
-          "서비스: " + p.service,
+          ...(e.version === 1
+            ? ["분야: " + e.payload.division, "서비스: " + e.payload.service]
+            : [
+                "문의 종류: " + studioInquiryLabel(e.payload.kind),
+                ...(e.payload.target
+                  ? ["문의 대상: " + e.payload.target.label]
+                  : []),
+              ]),
           "",
           p.message,
           "",

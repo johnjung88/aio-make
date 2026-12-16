@@ -1,3 +1,5 @@
+import type { StudioInquiryKind } from "./studio/inquiry.ts";
+
 export function gtmId(value = process.env.NEXT_PUBLIC_GTM_ID ?? "") {
   return /^GTM-[A-Z0-9]+$/.test(value) ? value : "";
 }
@@ -30,7 +32,9 @@ export function gtmSnippet(id: string) {
 
 export function trackLegacyLead(
   receipt: { duplicate?: unknown },
-  values: { division: string; service: string },
+  values:
+    | { division: string; service: string }
+    | { form_name: "studio_contact"; inquiry_kind: StudioInquiryKind },
 ) {
   if (
     gtmId() ||
@@ -39,5 +43,9 @@ export function trackLegacyLead(
     ["localhost", "127.0.0.1", "::1", "[::1]"].includes(location.hostname)
   )
     return;
-  window.gtag?.("event", "generate_lead", values);
+  try {
+    window.gtag?.("event", "generate_lead", values);
+  } catch {
+    // Tracking failures must not change a successful inquiry.
+  }
 }

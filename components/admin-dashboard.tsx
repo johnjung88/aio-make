@@ -534,7 +534,6 @@ export function AdminDashboard() {
             setError={setError}
             setBusy={setBusy}
             openEditor={openEditor}
-            savedEntry={editorBaseline.current}
             initialEntry={initialEntry}
             updateEditor={updateEditor}
             saveEntry={saveEntry}

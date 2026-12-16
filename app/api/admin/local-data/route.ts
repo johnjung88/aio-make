@@ -1,3 +1,4 @@
+import { studioInquiryLabel } from "@/lib/studio/inquiry";
 import { NextResponse } from "next/server";
 import { hasAdmin } from "@/lib/auth";
 import { inquiryDb, validEnvelope, type Envelope } from "@/lib/local-store";
@@ -57,6 +58,8 @@ export async function GET(request: Request) {
           "서비스",
           "내용",
           "상태",
+          "문의 종류",
+          "문의 대상",
         ],
         ...dump.inquiries.map((row) => {
           const e = row.envelope as Envelope,
@@ -68,10 +71,12 @@ export async function GET(request: Request) {
             p.company,
             p.email,
             p.phone,
-            p.division,
-            p.service,
+            e.version === 1 ? e.payload.division : "",
+            e.version === 1 ? e.payload.service : "",
             p.message,
             row.status,
+            e.version === 2 ? studioInquiryLabel(e.payload.kind) : "",
+            e.version === 2 ? (e.payload.target?.label ?? "") : "",
           ];
         }),
       ]

@@ -1,5 +1,6 @@
 import type { Entry } from "@/lib/db";
 import type { Attribution } from "@/lib/attribution";
+import type { StudioInquiryTarget } from "@/lib/studio/inquiry";
 export type Lead = {
   customer_name: string;
   company_name: string;
@@ -10,6 +11,9 @@ export type Lead = {
     service?: string;
     purpose?: string;
     found_via?: string;
+    kind?: string;
+    kind_label?: string;
+    target?: StudioInquiryTarget;
     attribution?: Partial<Attribution>;
   };
 };
@@ -20,6 +24,7 @@ export type Inquiry = {
   status: string;
   created_at: string;
   leads: Lead | null;
+  notification_state?: string | null;
 };
 export type Note = {
   id: string;

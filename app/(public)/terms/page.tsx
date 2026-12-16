@@ -9,7 +9,7 @@ export const metadata = pageMetadata(
 );
 export default function Terms() {
   return <><PageBreadcrumb path="/terms" />{(
-    <div className={`guide-page guide-utility ${styles.policyPage}`}>
+    <div className={`policy-surface ${styles.policyPage}`}>
       <div className="container page-intro">
         <Eyebrow>TERMS</Eyebrow>
         <h1>이용 안내</h1>

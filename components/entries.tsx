@@ -221,7 +221,7 @@ export async function EntryDetail({
               image:
                 entry.cover_url && isSafeImageUrl(entry.cover_url)
                   ? new URL(entry.cover_url, siteUrl).href
-                  : socialImage(pagePath),
+                  : socialImage(),
               inLanguage: "ko-KR",
               dateModified: entry.updated_at,
               datePublished: entry.created_at,

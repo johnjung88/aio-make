@@ -1,5 +1,5 @@
 import { NextResponse, after } from "next/server";
-import { contactRequestSchema } from "@/lib/domain";
+import { parseContactRequest } from "@/lib/studio/contact";
 import { sameOrigin, readJson, rateLimit } from "@/lib/http";
 import { inquiryStoreReady, localMode } from "@/lib/local-store";
 import { saveInquiry, notifyInquiry } from "@/lib/inquiry-submit";
@@ -20,12 +20,13 @@ export async function POST(request: Request) {
           (request.headers.get("host") ?? new URL(request.url).host) &&
         /^\/content(?:\/|$)/.test(referer.pathname);
     } catch {}
-    const parsed = contactRequestSchema(fromContentPage).safeParse(
+    const parsed = parseContactRequest(
       await readJson(request),
+      fromContentPage,
     );
     if (!parsed.success)
       return NextResponse.json(
-        { success: false, error: parsed.error.issues[0].message },
+        { success: false, error: parsed.message },
         { status: 400 },
       );
     if (
@@ -49,21 +50,25 @@ export async function POST(request: Request) {
         },
         { status: 429 },
       );
-    const data = await saveInquiry({
-      version: 1,
-      id: parsed.data.idempotencyKey,
+    const envelope = {
+      id: parsed.payload.idempotencyKey,
       receivedAt: new Date().toISOString(),
-      payload: parsed.data,
-    });
+    };
+    const data = await saveInquiry(
+      parsed.version === 2
+        ? { ...envelope, version: 2, payload: parsed.payload }
+        : { ...envelope, version: 1, payload: parsed.payload },
+    );
     if (!data.duplicate) {
-      after(() =>
-        sendMetaLead(
-          request,
-          data,
-          parsed.data.service,
-          parsed.data.attribution.submitPath,
-        ),
-      );
+      if (!localMode())
+        after(() =>
+          sendMetaLead(
+            request,
+            data,
+            parsed.version === 2 ? parsed.payload.kind : parsed.payload.service,
+            parsed.payload.attribution.submitPath,
+          ),
+        );
       after(async () => {
         try {
           await notifyInquiry(data.inquiryId);

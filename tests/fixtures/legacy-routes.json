@@ -1,0 +1,338 @@
+{
+  "sitemap": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "status": 200
+    },
+    {
+      "path": "/privacy",
+      "status": 200
+    },
+    {
+      "path": "/terms",
+      "status": 200
+    },
+    {
+      "path": "/about/team",
+      "status": 301,
+      "location": "/about"
+    },
+    {
+      "path": "/guides/project-checklist",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content/references",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content/contact",
+      "status": 301,
+      "location": "/contact"
+    },
+    {
+      "path": "/content/insights",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content/services/webtoon",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content/services/animation",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content/services/ai-influencer",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content/services/motion-graphics",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content/services/brand-film",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content/services/ad",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content/insights/preparation",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content/insights/process",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/content/insights/consultation",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/contact",
+      "status": 301,
+      "location": "/contact"
+    },
+    {
+      "path": "/marketing/work",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/insights",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/services/integrated",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/services/sns",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/services/ai-influencer",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/services/seo",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/insights/preparation",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/insights/process",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/insights/consultation",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/lab",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/lab/references",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/lab/insights",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/lab/services/website",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/lab/services/shopping-mall",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/lab/services/automation",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/lab/services/program",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/lab/insights/website-pages",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/lab/insights/shopping-mall-scope",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/lab/insights/automation-inputs",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/lab/insights/program-roles",
+      "status": 301,
+      "location": "/"
+    }
+  ],
+  "additional": [
+    {
+      "path": "/team",
+      "status": 301,
+      "location": "/about"
+    },
+    {
+      "path": "/guides/project-checklist/download",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/quote",
+      "status": 301,
+      "location": "/contact"
+    },
+    {
+      "path": "/pricing",
+      "status": 301,
+      "location": "/contact"
+    },
+    {
+      "path": "/ko",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/KO/about",
+      "status": 301,
+      "location": "/about"
+    },
+    {
+      "path": "/en",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/dev",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/video",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/video/contact",
+      "status": 301,
+      "location": "/contact"
+    },
+    { "path": "/lab/contact", "status": 301, "location": "/contact" },
+    { "path": "/dev/contact", "status": 301, "location": "/contact" },
+    { "path": "/ko/services/development/contact", "status": 301, "location": "/contact" },
+    { "path": "/lab/website", "status": 301, "location": "/" },
+    { "path": "/dev/website", "status": 301, "location": "/" },
+    { "path": "/lab/not-registered", "status": 301, "location": "/" },
+    { "path": "/services/development", "status": 301, "location": "/" },
+    { "path": "/services/marketing", "status": 301, "location": "/" },
+    { "path": "/services/video", "status": 301, "location": "/" },
+    { "path": "/services/video-content", "status": 301, "location": "/" },
+    { "path": "/services/shopping-mall", "status": 301, "location": "/" },
+    { "path": "/services/design", "status": 301, "location": "/about" },
+    { "path": "/video/services/EDITING", "status": 301, "location": "/" },
+    { "path": "/en/ViDeO/services/eDiTiNg", "status": 301, "location": "/" },
+    {
+      "path": "/services",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/services/website",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/services/automation-app",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/services/business",
+      "status": 301,
+      "location": "/about"
+    },
+    {
+      "path": "/content/services/editing",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/work/example-integrated",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/work/example-sns",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/work/example-ai-influencer",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/marketing/work/example-seo",
+      "status": 301,
+      "location": "/"
+    },
+    {
+      "path": "/go/a001/ig",
+      "status": 307,
+      "location": "/contact?utm_source=instagram&utm_medium=social&utm_campaign=a001_aio_contents&utm_term=profile"
+    }
+  ],
+  "missing": [
+    "/work/unknown",
+    "/work/bwl-aqua-ad",
+    "/content/projects/yofree-mg30",
+    "/content/services/unknown",
+    "/content/insights/unknown",
+    "/lab/insights/not-registered",
+    "/lab/references/not-registered",
+    "/marketing/contact/unknown",
+    "/services/unknown",
+    "/ko/unknown",
+    "/unknown"
+  ]
+}

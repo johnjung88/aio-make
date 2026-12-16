@@ -100,13 +100,13 @@ function caseServer({ seed = [], rows = [], ready = true, error = null } = {}) {
     "./db": { database, databaseReady: () => ready },
     "./service-case-schema": { CASE_BODY_PREFIX, casesForService, mergeServiceCases, parseServiceCaseBody, serviceCaseSchema },
   };
-  const module = { exports: {} };
+  const libraryModule = { exports: {} };
   const require = (name) => {
     assert.ok(Object.hasOwn(imports, name), `server test refuses an unreviewed dependency: ${name}`);
     return imports[name];
   };
-  new Function("require", "exports", "module", compiled)(require, module.exports, module);
-  return { ...module.exports, calls };
+  new Function("require", "exports", "module", compiled)(require, libraryModule.exports, libraryModule);
+  return { ...libraryModule.exports, calls };
 }
 
 test("result-only registration is usable without inventing a brief or production process", () => {
