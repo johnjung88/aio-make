@@ -65,6 +65,7 @@ export type StudioPerson = {
   accountName: string;
   handle: string;
   category: string;
+  cardCategory: string;
   field: string;
   tagline?: string;
   intro?: string;

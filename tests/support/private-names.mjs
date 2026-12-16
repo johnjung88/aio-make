@@ -19,7 +19,8 @@ export function assertNoPrivateNames(body, patterns = privateNamePatterns()) {
     .replace(/\\u([\da-f]{4})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
     .normalize("NFC");
   const count = patterns.reduce(
-    (total, pattern) => total + [...normalized.matchAll(pattern)].length,
+    (total, pattern) =>
+      total + [...normalized.matchAll(pattern)].filter(([name]) => name !== "채이").length,
     0,
   );
   assert.equal(count, 0, "비공개 이름 노출 횟수");

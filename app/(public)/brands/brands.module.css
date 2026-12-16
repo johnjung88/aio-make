@@ -493,6 +493,7 @@
 }
 .page :global(.ppl b) {
   margin-top: 16px;
+  margin-inline: -10px;
   font: 800 clamp(16px, 1.35vw, 19px) / 1.25 var(--hd);
   letter-spacing: -0.02em;
   text-wrap: balance;

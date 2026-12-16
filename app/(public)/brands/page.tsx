@@ -203,7 +203,7 @@ export default function BrandsPage() {
                   height={480}
                   unoptimized
                 />
-                <b>밤 11시의 노래</b>
+                <b>채이</b>
                 <span className="dn">음악</span>
               </li>
               <li>
@@ -226,7 +226,7 @@ export default function BrandsPage() {
                   unoptimized
                 />
                 <b>Kasia Rumieniec</b>
-                <span className="dn">K-뷰티</span>
+                <span className="dn">모델</span>
               </li>
               <li>
                 <Image
@@ -237,7 +237,7 @@ export default function BrandsPage() {
                   unoptimized
                 />
                 <b>편집자 도현</b>
-                <span className="dn">영상 편집</span>
+                <span className="dn">편집</span>
               </li>
             </ul>
           </article>

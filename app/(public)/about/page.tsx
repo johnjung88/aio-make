@@ -216,7 +216,7 @@ export default function AboutPage() {
                       height={720}
                       unoptimized
                     />
-                    <b>밤 11시의 노래</b>
+                    <b>채이</b>
                     <span className="en">SINGER-SONGWRITER</span>
                   </li>
                   <li>

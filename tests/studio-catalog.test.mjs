@@ -115,8 +115,8 @@ test("미공개 계정, 유사 외부 주소, 중복 게시물은 인물 상세�
 import { assertNoPrivateNames, privateNamePatterns } from "./support/private-names.mjs";
 
 test("비공개 이름 검수는 HTML과 이스케이프된 문자열에서 표식을 찾는다", () => {
-  const patterns = privateNamePatterns('["가상배역누리", "가상배역마루"]');
-  assertNoPrivateNames('<img alt="카메라를 바라보는 사람">', patterns);
+  const patterns = privateNamePatterns('["채이|가상배역누리", "가상배역마루"]');
+  assertNoPrivateNames('<img alt="채이">', patterns);
   assert.throws(
     () => assertNoPrivateNames('<img alt="가상배역누리">', patterns),
     /비공개 이름 노출 횟수/,

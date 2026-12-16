@@ -80,7 +80,7 @@ export function PersonCard({
       <span className="tg">{person.category}</span>
       <Heading>{person.accountName}</Heading>
       <p className="hn">@{person.handle}</p>
-      {person.tagline && <p className="one">{person.tagline}</p>}
+      <p className="one">{person.cardCategory}</p>
     </>
   );
 
