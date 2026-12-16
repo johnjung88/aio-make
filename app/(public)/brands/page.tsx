@@ -72,13 +72,13 @@ export default function BrandsPage() {
             <div className="pcard">
               <Image
                 src="/studio/brands-inf_bab.jpg"
-                alt="앞치마를 두른 밥우성의 얼굴 사진"
+                alt="앞치마를 두른 우성의 얼굴 사진"
                 width={480}
                 height={480}
                 unoptimized
               />
               <div>
-                <b>밥우성</b>
+                <b>우성</b>
                 <span className="hn">@babwoosung</span>
                 <span className="tg">CHEF</span>
               </div>
@@ -209,23 +209,23 @@ export default function BrandsPage() {
               <li>
                 <Image
                   src="/studio/brands-inf_bab.jpg"
-                  alt="앞치마를 두른 밥우성의 얼굴 사진"
+                  alt="앞치마를 두른 우성의 얼굴 사진"
                   width={480}
                   height={480}
                   unoptimized
                 />
-                <b>밥우성</b>
+                <b>우성</b>
                 <span className="dn">요리</span>
               </li>
               <li>
                 <Image
                   src="/studio/brands-inf_kasia.jpg"
-                  alt="Kasia Rumieniec의 얼굴 사진"
+                  alt="카샤의 얼굴 사진"
                   width={480}
                   height={480}
                   unoptimized
                 />
-                <b>Kasia Rumieniec</b>
+                <b>카샤</b>
                 <span className="dn">모델</span>
               </li>
               <li>
@@ -236,7 +236,7 @@ export default function BrandsPage() {
                   height={480}
                   unoptimized
                 />
-                <b>편집자 도현</b>
+                <b>도현</b>
                 <span className="dn">편집</span>
               </li>
             </ul>

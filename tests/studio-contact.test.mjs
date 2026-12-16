@@ -54,6 +54,7 @@ test("새 문의에는 유효한 이메일, 동의, UUID와 일치하는 대상�
     { work: "not-registered" },
     { work: "ai-boyfriend", kind: "other" },
     { person: "babwoosung" },
+    { person: "sera", kind: "influencer-ad" },
   ]) {
     assert.equal(
       parseContactRequest({ ...payload, ...change }, false).success,
@@ -65,7 +66,7 @@ test("새 문의에는 유효한 이메일, 동의, UUID와 일치하는 대상�
   assert.equal(work.payload.target.slug, "ai-boyfriend");
   assert.equal(
     studioInquiryTarget("influencer-ad", undefined, "babwoosung").label,
-    "밥우성",
+    "우성",
   );
 });
 

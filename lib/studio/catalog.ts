@@ -74,6 +74,7 @@ export type StudioPerson = {
   bio?: string[];
   portrait?: StudioImage;
   profileUrl: string;
+  inquiryEligible: boolean;
   exposure: "hidden" | "account" | "profile";
   detailReady: boolean;
   posts: StudioPost[];

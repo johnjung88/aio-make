@@ -195,13 +195,13 @@ export function StudioHome() {
             kicker="AIO MAKE STUDIO가 운영합니다"
             sub="AI로 만든 인물과 그 인물의 SNS 계정"
           />
-          <ScrollRow className="people" label="AI 인플루언서">
+          <ul className="people" aria-labelledby="h-infl">
             {studioPeople().map((person) => (
               <li key={person.slug}>
                 <PersonCard person={person} />
               </li>
             ))}
-          </ScrollRow>
+          </ul>
         </div>
       </section>
       <section className="band sec" aria-labelledby="h-ch">

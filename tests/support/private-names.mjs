@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 
+const publicNames = new Set(["우성", "카샤", "도현", "채이", "세라"]);
+
 export function privateNamePatterns(value = process.env.AIO_QA_FORBIDDEN_NAMES) {
   if (!value) return [];
   try {
@@ -20,7 +22,7 @@ export function assertNoPrivateNames(body, patterns = privateNamePatterns()) {
     .normalize("NFC");
   const count = patterns.reduce(
     (total, pattern) =>
-      total + [...normalized.matchAll(pattern)].filter(([name]) => name !== "채이").length,
+      total + [...normalized.matchAll(pattern)].filter(([name]) => !publicNames.has(name)).length,
     0,
   );
   assert.equal(count, 0, "비공개 이름 노출 횟수");

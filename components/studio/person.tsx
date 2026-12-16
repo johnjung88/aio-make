@@ -12,7 +12,6 @@ import {
   type StudioPerson,
 } from "@/lib/studio/catalog";
 import { PersonCard, PlayIcon, StudioPicture } from "./cards";
-import { ScrollRow } from "./scroll-row";
 import { StudioChannelIcon } from "./shell";
 import styles from "./people.module.css";
 
@@ -291,13 +290,13 @@ export function PersonDetail({
         <section className="band sec others" aria-labelledby="h-others">
           <div className="wrap">
             <h2 id="h-others">다른 AI 인플루언서</h2>
-            <ScrollRow className="people" label="다른 AI 인플루언서">
+            <ul className="people" aria-labelledby="h-others">
               {others.map((item) => (
                 <li key={item.slug}>
                   <PersonCard person={item} />
                 </li>
               ))}
-            </ScrollRow>
+            </ul>
           </div>
         </section>
       )}

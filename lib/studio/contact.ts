@@ -19,7 +19,9 @@ export function studioInquiryTarget(
     if (record) return { type: "work", slug: record.slug, label: record.title };
   }
   if (kind === "influencer-ad" && person && !work) {
-    const record = studioPeople().find((item) => item.slug === person);
+    const record = studioPeople().find(
+      (item) => item.slug === person && item.inquiryEligible,
+    );
     if (record)
       return { type: "person", slug: record.slug, label: record.accountName };
   }

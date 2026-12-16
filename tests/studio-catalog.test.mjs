@@ -21,9 +21,11 @@ const part = (number, values = {}) => ({
   ...values,
 });
 
-test("초기 자료는 작품 하나, 예정 화 다섯, 계정 넷, 게시 0", () => {
+test("초기 자료는 작품 하나, 예정 화 다섯, 계정 다섯, 게시 0", () => {
   assert.equal(studioCatalog.works.length, 1);
-  assert.equal(studioPeople().length, 4);
+  assert.deepEqual(studioPeople().map(({ accountName }) => accountName), [
+    "채이", "우성", "카샤", "도현", "세라",
+  ]);
   const work = studioWork("ai-boyfriend");
   assert.equal(work.episodes.length, 5);
   assert.equal(studioEpisode(work, "01"), undefined);
@@ -32,6 +34,7 @@ test("초기 자료는 작품 하나, 예정 화 다섯, 계정 넷, 게시 0", 
   assert.deepEqual(studioSynopsis(work), work.preReleaseSynopsis);
   assertNoPrivateNames(studioSynopsis(work).join("\n"));
   assert.equal(publicPerson("babwoosung"), undefined);
+  assert.equal(publicPerson("sera"), undefined);
 });
 
 test("한 편을 더하면 화 상태, 홈의 최근 편과 채널에서 함께 확인한다", () => {
@@ -108,15 +111,15 @@ test("미공개 계정, 유사 외부 주소, 중복 게시물은 인물 상세�
   });
   assert.equal(publicPerson(person.slug, catalog).slug, person.slug);
   person.exposure = "hidden";
-  assert.equal(studioPeople(catalog).length, 3);
+  assert.equal(studioPeople(catalog).length, 4);
   assert.equal(publicPerson(person.slug, catalog), undefined);
 });
 
 import { assertNoPrivateNames, privateNamePatterns } from "./support/private-names.mjs";
 
 test("비공개 이름 검수는 HTML과 이스케이프된 문자열에서 표식을 찾는다", () => {
-  const patterns = privateNamePatterns('["채이|가상배역누리", "가상배역마루"]');
-  assertNoPrivateNames('<img alt="채이">', patterns);
+  const patterns = privateNamePatterns('["우성|카샤|도현|채이|세라|가상배역누리", "가상배역마루", "AI 세라"]');
+  assertNoPrivateNames('<img alt="우성 카샤 도현 채이 세라">', patterns);
   assert.throws(
     () => assertNoPrivateNames('<img alt="가상배역누리">', patterns),
     /비공개 이름 노출 횟수/,
@@ -125,9 +128,13 @@ test("비공개 이름 검수는 HTML과 이스케이프된 문자열에서 표�
     () => assertNoPrivateNames(String.raw`"\uac00상배역마루"`, patterns),
     /비공개 이름 노출 횟수/,
   );
+  assert.throws(
+    () => assertNoPrivateNames("AI 세라", patterns),
+    /비공개 이름 노출 횟수/,
+  );
 });
 
-test("공개 계정의 인스타그램 주소를 시안 네 계정과 대조한다", () => {
+test("공개 계정 다섯의 인스타그램 주소를 대조한다", () => {
   assert.deepEqual(
     studioPeople().map((person) => person.profileUrl),
     [
@@ -135,6 +142,7 @@ test("공개 계정의 인스타그램 주소를 시안 네 계정과 대조한�
       "https://www.instagram.com/babwoosung/",
       "https://www.instagram.com/kasiarumieniec/",
       "https://www.instagram.com/editor.dohyun/",
+      "https://www.instagram.com/again.sera/",
     ],
   );
   assert.ok(studioPeople().every((person) => person.posts.length === 0));

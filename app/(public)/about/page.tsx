@@ -112,7 +112,7 @@ export default function AboutPage() {
             <li>
               <Image
                 src="/studio/inf_bab.jpg"
-                alt="앞치마를 두른 밥우성의 얼굴 사진"
+                alt="앞치마를 두른 우성의 얼굴 사진"
                 width={720}
                 height={720}
                 unoptimized
@@ -121,7 +121,7 @@ export default function AboutPage() {
             <li>
               <Image
                 src="/studio/inf_kasia.jpg"
-                alt="Kasia Rumieniec의 얼굴 사진"
+                alt="카샤의 얼굴 사진"
                 width={720}
                 height={720}
                 unoptimized
@@ -222,23 +222,23 @@ export default function AboutPage() {
                   <li>
                     <Image
                       src="/studio/inf_bab.jpg"
-                      alt="앞치마를 두른 밥우성의 얼굴 사진"
+                      alt="앞치마를 두른 우성의 얼굴 사진"
                       width={720}
                       height={720}
                       unoptimized
                     />
-                    <b>밥우성</b>
+                    <b>우성</b>
                     <span className="en">CHEF</span>
                   </li>
                   <li>
                     <Image
                       src="/studio/inf_kasia.jpg"
-                      alt="Kasia Rumieniec의 얼굴 사진"
+                      alt="카샤의 얼굴 사진"
                       width={720}
                       height={720}
                       unoptimized
                     />
-                    <b>Kasia Rumieniec</b>
+                    <b>카샤</b>
                     <span className="en">MODEL</span>
                   </li>
                   <li>
@@ -249,7 +249,7 @@ export default function AboutPage() {
                       height={720}
                       unoptimized
                     />
-                    <b>편집자 도현</b>
+                    <b>도현</b>
                     <span className="en">EDITOR</span>
                   </li>
                 </ul>
