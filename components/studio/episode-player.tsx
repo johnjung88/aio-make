@@ -180,9 +180,7 @@ export function EpisodePlayer({
                     key={channel.platform}
                   >
                     <StudioChannelIcon platform={channel.platform} />
-                    {channel.platform === "instagram"
-                      ? "인스타그램에서 팔로우"
-                      : "유튜브에서 구독"}
+                    {channel.followLabel}
                   </a>
                 ))}
               </div>

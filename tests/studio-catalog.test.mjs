@@ -47,6 +47,7 @@ test("한 편을 더하면 화 상태, 홈의 최근 편과 채널에서 함께 
   assert.equal(episodeLabel(episode), "공개 중 · 1편까지");
   assert.equal(recentStudioParts(catalog, "youtube").length, 1);
   assert.equal(recentStudioParts(catalog, "instagram").length, 1);
+  assert.deepEqual(recentStudioParts(catalog, "tiktok"), []);
   work.cast.push({
     name: "1화 인물",
     description: "",

@@ -339,11 +339,11 @@ export default function AboutPage() {
               </span>
               <span className="en">01</span>
               <h3>
-                <span>릴스 · 쇼츠</span>
+                <span>릴스 · 쇼츠 · 틱톡</span>
               </h3>
               <p>
                 <span className="dn">
-                  새 편은 인스타그램 릴스와 유튜브 쇼츠에 먼저 공개합니다
+                  새 편은 인스타그램 릴스, 유튜브 쇼츠, 틱톡에 먼저 공개합니다
                 </span>
               </p>
             </li>

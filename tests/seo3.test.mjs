@@ -28,6 +28,7 @@ test("스튜디오 검색·공유 정보에는 기존 가격 대신 실제 브�
   assert.deepEqual(organizationSchema.sameAs, [
     "https://www.instagram.com/aio.make.studio/",
     "https://www.youtube.com/@aio.make.studio",
+    "https://www.tiktok.com/@aiomakestudio",
   ]);
   assert.equal(websiteSchema.publisher["@id"], organizationSchema["@id"]);
 });

@@ -11,14 +11,26 @@ import {
   studioPartners,
   studioWorks,
   workHref,
+  type StudioPlatform,
 } from "@/lib/studio/catalog";
 import { StudioMenu } from "./menu";
 
 export function StudioChannelIcon({
   platform,
 }: {
-  platform: "instagram" | "youtube";
+  platform: StudioPlatform;
 }) {
+  if (platform === "tiktok") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M14 3h3a4.5 4.5 0 0 0 4 4.5v3a7.4 7.4 0 0 1-4-1.4v6.4a5.5 5.5 0 1 1-5.5-5.5h.5v3h-.5a2.5 2.5 0 1 0 2.5 2.5z"
+        />
+      </svg>
+    );
+  }
+
   return platform === "instagram" ? (
     <svg
       viewBox="0 0 24 24"

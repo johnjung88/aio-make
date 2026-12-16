@@ -135,6 +135,7 @@ export const studioCatalog: StudioCatalog = {
       profileUrl: "https://www.instagram.com/aio.make.studio/",
       homeIntro: "AI 드라마를 릴스로 한 편씩 올립니다",
       workIntro: "릴스 · 1화부터 차례로",
+      followLabel: "인스타그램에서 팔로우",
     },
     {
       platform: "youtube",
@@ -143,6 +144,16 @@ export const studioCatalog: StudioCatalog = {
       profileUrl: "https://www.youtube.com/@aio.make.studio",
       homeIntro: "AI 드라마를 쇼츠로 한 편씩 올리고 한 화 전체도 올립니다",
       workIntro: "쇼츠 · 1화부터 차례로",
+      followLabel: "유튜브에서 구독",
+    },
+    {
+      platform: "tiktok",
+      handle: "@aiomakestudio",
+      label: "틱톡",
+      profileUrl: "https://www.tiktok.com/@aiomakestudio",
+      homeIntro: "AI 드라마를 틱톡 영상으로 한 편씩 올립니다",
+      workIntro: "틱톡 · 1화부터 차례로",
+      followLabel: "틱톡에서 팔로우",
     },
   ],
   partners: [

@@ -500,7 +500,7 @@
 /* ④ 채널 */
 .page :global(.chs) {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 1.6vw, 22px);
 }
 .page :global(.ch) {
@@ -772,6 +772,9 @@
   .page :global(.chs),
   .page :global(.routes) {
     grid-template-columns: 1fr;
+  }
+  .page :global(.chs:not(:has(.three))) {
+    grid-auto-rows: 1fr;
   }
   .page :global(.rt .th) {
     width: 86px;

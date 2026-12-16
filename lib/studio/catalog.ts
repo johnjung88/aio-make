@@ -6,7 +6,7 @@ export type StudioImage = {
   width?: number;
   height?: number;
 };
-export type StudioPlatform = "instagram" | "youtube";
+export type StudioPlatform = "instagram" | "youtube" | "tiktok";
 export type StudioVideo = {
   published: true;
   publishedAt: string;
@@ -90,6 +90,7 @@ export type StudioCatalog = {
     profileUrl: string;
     homeIntro: string;
     workIntro: string;
+    followLabel: string;
   }[];
   partners: {
     name: string;
@@ -284,6 +285,8 @@ export function recentStudioParts(
   catalog = studioCatalog,
   platform?: StudioPlatform,
 ) {
+  if (platform === "tiktok") return [];
+
   return studioWorks(catalog)
     .flatMap((work) =>
       work.episodes.flatMap((episode) =>

@@ -219,7 +219,7 @@ export function WorkDetail({ work }: { work: StudioWork }) {
           <SectionHeading
             id="h-ch"
             title="AIO MAKE STUDIO 채널"
-            kicker="릴스 · 쇼츠"
+            kicker="릴스 · 쇼츠 · 틱톡"
           />
           <ChannelCards work={work} />
         </div>
