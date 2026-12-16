@@ -1105,6 +1105,27 @@
   border-color: var(--lav);
   color: var(--lav);
 }
+@media (min-width: 761px) {
+  .page :global(.eside) {
+    container: episode-side / inline-size;
+    max-width: none;
+  }
+  .page :global(.eside > *) {
+    max-width: 600px;
+  }
+  .page :global(.chlinks .chl) {
+    overflow-wrap: anywhere;
+  }
+  @container episode-side (min-width: 640px) {
+    .page :global(.cb2) {
+      max-width: none;
+    }
+    .page :global(.chlinks) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    }
+  }
+}
 
 @media (max-width: 760px) {
   .page :global(.epbar) {

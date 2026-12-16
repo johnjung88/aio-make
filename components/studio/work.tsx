@@ -150,18 +150,20 @@ export function WorkDetail({ work }: { work: StudioWork }) {
                   {available.number}화 보기
                 </Link>
               )}
-              {studioChannels.map((channel) => (
-                <a
-                  className="chl ext"
-                  href={channel.profileUrl}
-                  target="_blank"
-                  rel="noopener"
-                  key={channel.platform}
-                >
-                  <StudioChannelIcon platform={channel.platform} />
-                  {channel.label}
-                </a>
-              ))}
+              <div className="chlinks">
+                {studioChannels.map((channel) => (
+                  <a
+                    className="chl ext"
+                    href={channel.profileUrl}
+                    target="_blank"
+                    rel="noopener"
+                    key={channel.platform}
+                  >
+                    <StudioChannelIcon platform={channel.platform} />
+                    {channel.label}
+                  </a>
+                ))}
+              </div>
             </div>
             <p className="aimark">AI로 만든 작품입니다</p>
           </div>
