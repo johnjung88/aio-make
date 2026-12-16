@@ -5,7 +5,7 @@ const accounts = [
     slug: "songs-at-11pm",
     accountName: "채이",
     handle: "songs.at.11pm",
-    category: "SINGER-SONGWRITER",
+    category: "SINGER",
     cardCategory: "음악",
     field: "음악",
     tagline: "밤 11시에 쓰고 부르는 노래",
@@ -170,7 +170,7 @@ export const studioCatalog: StudioCatalog = {
         height: 447,
       },
       heading: "콘텐츠 제작 문의는 콘텐츠클리닉",
-      description: "홈페이지 · 브랜드 영상 · SNS 광고 제작",
+      description: "홈페이지 및 브랜드, SNS 광고 제작",
     },
   ],
 };

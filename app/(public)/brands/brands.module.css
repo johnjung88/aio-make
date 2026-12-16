@@ -961,7 +961,7 @@
     grid-template-columns: 1fr;
   }
   .page :global(.rt .th) {
-    width: 104px;
+    width: 86px;
   }
 
   .page :global(.flow) {

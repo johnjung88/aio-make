@@ -217,7 +217,7 @@ export default function AboutPage() {
                       unoptimized
                     />
                     <b>채이</b>
-                    <span className="en">SINGER-SONGWRITER</span>
+                    <span className="en">SINGER</span>
                   </li>
                   <li>
                     <Image
