@@ -11,53 +11,9 @@
   font-weight: 800;
 }
 
-.schedule {
-  width: 100%;
-  max-width: 720px;
-  margin-inline: auto;
-  text-align: center;
-}
-
-.episodeSchedule {
-  padding: 2rem var(--gl) 3rem;
-}
-
-.schedule h2,
 .watch h2 {
   font-size: clamp(1.3rem, 2vw, 1.65rem);
   font-weight: 700;
-}
-
-.schedule p {
-  margin: 0.45rem 0 1.25rem;
-  font-size: 0.9rem;
-}
-
-.schedule table {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(0.76rem, 2.8vw, 0.95rem);
-}
-
-.schedule th,
-.schedule td {
-  padding: 0.68rem 0.22rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.schedule time {
-  display: inline-block;
-}
-
-.schedule small {
-  display: block;
-  margin-top: 0.22em;
-  font-weight: 700;
-}
-
-.highlight {
-  background: color-mix(in srgb, currentColor 7%, transparent);
 }
 
 .watch {

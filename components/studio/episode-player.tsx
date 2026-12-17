@@ -5,6 +5,7 @@ import {
   episodeState,
   nextEpisodeRelease,
   studioChannels,
+  upcomingParts,
   workHref,
   type StudioEpisode,
   type StudioWork,
@@ -12,9 +13,8 @@ import {
 import { episodePlayback } from "@/lib/studio/playback";
 import { StudioPicture } from "./cards";
 import { PlayerSlot } from "./player-slot";
-import { NextPart, ReleaseSchedule } from "./episode-release";
+import { NextPart, OpenTime } from "./episode-release";
 import { ReleaseRefresh } from "./release-refresh";
-import releaseStyles from "./episode-release.module.css";
 import { StudioChannelIcon } from "./shell";
 import styles from "./episode.module.css";
 
@@ -28,11 +28,9 @@ export function EpisodePlayer({
   requested?: string | string[];
 }) {
   const now = Date.now();
-  const { choices, active, external, embed, next, pending } = episodePlayback(
-    episode,
-    requested,
-    now,
-  );
+  const { choices, active, external, embed, next, pending, pendingAt } =
+    episodePlayback(episode, requested, now);
+  const upcoming = upcomingParts(episode, now);
   const caption = episode.number + "화" + (active ? " · " + active.label : "");
   const still = active?.video.thumbnail ?? episode.still;
   const href = episodeHref(work.slug, episode.number);
@@ -69,7 +67,15 @@ export function EpisodePlayer({
           <div className="player">
             <div className="vbox pic" aria-label={caption}>
               {pending ? (
-                <p>{pending}편 공개 예정</p>
+                <p>
+                  {pending}편
+                  {pendingAt && (
+                    <>
+                      <br />
+                      <OpenTime at={pendingAt} /> 공개
+                    </>
+                  )}
+                </p>
               ) : (
                 active && (
                   <PlayerSlot
@@ -148,6 +154,12 @@ export function EpisodePlayer({
                       {choice.short ? choice.key : choice.label}
                     </Link>
                   ))}
+                  {upcoming.map((part) => (
+                    <span className="upcoming" key={part.number}>
+                      <b>{part.number}</b>
+                      <OpenTime at={part.publishedAt} />
+                    </span>
+                  ))}
                 </div>
                 {!episode.mediaSource &&
                   !choices.some(({ key }) => key === "full") && (
@@ -220,11 +232,6 @@ export function EpisodePlayer({
           </div>
         </div>
       </div>
-      {episode.parts.some((part) => part.snsScheduledAt) && (
-        <div className={releaseStyles.episodeSchedule}>
-          <ReleaseSchedule episode={episode} now={now} />
-        </div>
-      )}
     </div>
   );
 }

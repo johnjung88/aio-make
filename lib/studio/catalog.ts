@@ -112,9 +112,6 @@ const youtubeIdPattern = /^[\w-]{11}$/;
 const positiveInt = (n: number) => Number.isSafeInteger(n) && n > 0;
 const validDate = (value: string) =>
   /^\d{4}-\d{2}-\d{2}(T|$)/.test(value) && Number.isFinite(Date.parse(value));
-const dayMs = 24 * 60 * 60 * 1000;
-const koreaOffsetMs = 9 * 60 * 60 * 1000;
-const koreanDay = (time: number) => Math.floor((time + koreaOffsetMs) / dayMs);
 
 function instagramPath(value: string | undefined) {
   if (!value) return null;
@@ -156,30 +153,12 @@ function videoReady(video: StudioVideo, now: number) {
   );
 }
 
-export function episodeSchedule(episode: StudioEpisode, now = Date.now()) {
-  const { parts } = episodeState(episode, now);
-  const open = new Set(parts.map(({ number }) => number));
-  return episode.parts
-    .flatMap(({ number, publishedAt, snsScheduledAt }) =>
-      snsScheduledAt && validDate(snsScheduledAt)
-        ? [
-            {
-              number,
-              publishedAt,
-              snsScheduledAt,
-              open: open.has(number),
-              today:
-                open.has(number) &&
-                koreanDay(Date.parse(publishedAt)) === koreanDay(now),
-            },
-          ]
-        : [],
-    )
+// 아직 사이트에 안 열린 편: 편 번호와 사이트 공개 시각만 낸다(미디어 주소 · 포스터는 열린 뒤에만)
+export function upcomingParts(episode: StudioEpisode, now = Date.now()) {
+  return scheduledParts(episode)
+    .filter(({ publishedAt }) => Date.parse(publishedAt) > now)
+    .map(({ number, publishedAt }) => ({ number, publishedAt }))
     .sort((a, b) => a.number - b.number);
-}
-
-export function nextKoreanMidnight(now: number) {
-  return (koreanDay(now) + 1) * dayMs - koreaOffsetMs;
 }
 
 export function nextEpisodeRelease(episodes: StudioEpisode[], now: number) {

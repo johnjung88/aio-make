@@ -404,6 +404,20 @@
 .page :global(.vid:hover p) {
   color: #fff;
 }
+.page :global(.vid.upcoming .pic) {
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(244, 243, 239, 0.18);
+  background: transparent;
+  text-align: center;
+  font: 600 14px/1.5 var(--bd);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.page :global(.vid.upcoming p),
+.page :global(.vid.upcoming:hover p) {
+  color: var(--muted);
+}
 .page :global(.endl) {
   display: flex;
   justify-content: flex-end;

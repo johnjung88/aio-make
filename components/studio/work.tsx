@@ -10,6 +10,7 @@ import {
   studioCast,
   studioChannels,
   studioSynopsis,
+  upcomingParts,
   workHref,
   type StudioEpisode,
   type StudioWork,
@@ -23,7 +24,7 @@ import {
   VideoCard,
 } from "./cards";
 import { ScrollRow } from "./scroll-row";
-import { NextPart, ReleaseSchedule } from "./episode-release";
+import { NextPart, OpenTime } from "./episode-release";
 import { PlayerSlot } from "./player-slot";
 import { ReleaseRefresh } from "./release-refresh";
 import releaseStyles from "./episode-release.module.css";
@@ -33,11 +34,14 @@ import styles from "./work.module.css";
 function WorkEpisode({
   work,
   episode,
+  now,
 }: {
   work: StudioWork;
   episode: StudioEpisode;
+  now: number;
 }) {
-  const { parts, fullVideo, status } = episodeState(episode);
+  const { parts, fullVideo, status } = episodeState(episode, now);
+  const upcoming = upcomingParts(episode, now);
   if (status === "planned")
     return (
       <li className="er soon">
@@ -72,6 +76,20 @@ function WorkEpisode({
                   label={part.number + "편"}
                   href={episodeHref(work.slug, episode.number, part.number)}
                 />
+              </li>
+            ))}
+            {upcoming.map((part) => (
+              <li key={part.number}>
+                <div className="vid upcoming">
+                  <div className="pic">
+                    <span>
+                      <OpenTime at={part.publishedAt} />
+                      <br />
+                      공개
+                    </span>
+                  </div>
+                  <p>{part.number}편</p>
+                </div>
               </li>
             ))}
           </ScrollRow>
@@ -202,9 +220,7 @@ export function WorkDetail({
                 poster={active.video.thumbnail?.src}
                 embed={playback?.embed}
                 external={playback?.external}
-                videoId={
-                  work.slug + "-" + scheduled?.number + "-" + active.key
-                }
+                videoId={work.slug + "-" + scheduled?.number + "-" + active.key}
                 contentSlug={work.slug + "-" + scheduled?.number}
                 key={
                   active.key +
@@ -236,13 +252,6 @@ export function WorkDetail({
           </div>
         </section>
       )}
-      {scheduled && (
-        <div className="band sec">
-          <div className="wrap">
-            <ReleaseSchedule episode={scheduled} now={now} />
-          </div>
-        </div>
-      )}
       <section className="band sec" aria-labelledby="h-eps">
         <div className="wrap">
           <SectionHeading
@@ -254,7 +263,12 @@ export function WorkDetail({
           />
           <ol className="eplist">
             {work.episodes.map((episode) => (
-              <WorkEpisode episode={episode} work={work} key={episode.number} />
+              <WorkEpisode
+                episode={episode}
+                work={work}
+                now={now}
+                key={episode.number}
+              />
             ))}
           </ol>
         </div>

@@ -31,6 +31,7 @@ export function episodePlayback(
     choices,
     active,
     pending: pending?.number,
+    pendingAt: pending?.publishedAt,
     next: active && choices[choices.indexOf(active) + 1],
     external: youtube ?? active?.video.instagramUrl,
     embed:
