@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { episodeSchedule, type StudioEpisode } from "@/lib/studio/catalog";
+import {
+  episodeSchedule,
+  nextKoreanMidnight,
+  workHref,
+  type StudioEpisode,
+} from "@/lib/studio/catalog";
+import { ReleaseRefresh } from "./release-refresh";
 import styles from "./episode-release.module.css";
 
 const localDate = new Intl.DateTimeFormat("en-US", {
@@ -13,18 +19,50 @@ const localTime = new Intl.DateTimeFormat("en-GB", {
   minute: "2-digit",
   hourCycle: "h23",
 });
-const calendarDay = new Intl.DateTimeFormat("en-CA", {
+const releaseDate = new Intl.DateTimeFormat("ko-KR", {
   timeZone: "Asia/Seoul",
-  year: "numeric",
-  month: "numeric",
+  month: "long",
   day: "numeric",
 });
 
-export function ReleaseSchedule({ episode }: { episode: StudioEpisode }) {
-  const now = Date.now();
+export function EpisodeWaiting({
+  title,
+  slug,
+  checkedAt,
+  opensAt,
+}: {
+  title: string;
+  slug: string;
+  checkedAt: number;
+  opensAt: number;
+}) {
+  return (
+    <section className={styles.waiting}>
+      <ReleaseRefresh checkedAt={checkedAt} nextAt={opensAt} />
+      <p>{title}</p>
+      <h1>1화 공개 예정</h1>
+      <p>
+        <time dateTime={new Date(opensAt).toISOString()}>
+          {releaseDate.format(opensAt)} {localTime.format(opensAt)}
+        </time>
+        {" · 한국 시간"}
+      </p>
+      <Link className={styles.next} href={workHref(slug)}>
+        작품으로 돌아가기
+      </Link>
+    </section>
+  );
+}
+
+export function ReleaseSchedule({
+  episode,
+  now,
+}: {
+  episode: StudioEpisode;
+  now: number;
+}) {
   const rows = episodeSchedule(episode, now);
   if (!rows.length) return null;
-  const today = calendarDay.format(now);
   const next = rows.find(
     ({ publishedAt, open }) => !open && Date.parse(publishedAt) > now,
   );
@@ -33,6 +71,9 @@ export function ReleaseSchedule({ episode }: { episode: StudioEpisode }) {
       className={styles.schedule}
       aria-label={episode.number + "화 공개 일정"}
     >
+      {rows.some(({ today }) => today) && (
+        <ReleaseRefresh checkedAt={now} nextAt={nextKoreanMidnight(now)} />
+      )}
       <h2>공개 일정</h2>
       <p>2편부터 사이트에서 하루 먼저 · 한국 시간</p>
       <table>
@@ -54,16 +95,15 @@ export function ReleaseSchedule({ episode }: { episode: StudioEpisode }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ number, publishedAt, snsScheduledAt, open }) => {
+          {rows.map(({ number, publishedAt, snsScheduledAt, open, today }) => {
             const published = new Date(publishedAt);
             const sns = new Date(snsScheduledAt);
             const date = localDate.format(published);
-            const flag =
-              open && calendarDay.format(published) === today
-                ? "오늘 공개"
-                : next?.number === number
-                  ? "다음 공개"
-                  : undefined;
+            const flag = today
+              ? "오늘 공개"
+              : next?.number === number
+                ? "다음 공개"
+                : undefined;
             return (
               <tr key={number} className={flag ? styles.highlight : undefined}>
                 <th scope="row">

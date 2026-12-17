@@ -6,6 +6,8 @@ import {
   episodeState,
   episodeSchedule,
   episodeLabel,
+  firstEpisodeRelease,
+  nextKoreanMidnight,
   publicPerson,
   recentStudioParts,
   studioCast,
@@ -92,6 +94,51 @@ test("사이트와 SNS 일정 14편은 한국 시각에 맞고 일정에는 미�
     ),
     [1, 2, 3],
   );
+});
+
+test("1화의 유효한 첫 공개 시각 전까지만 대기 화면을 열 수 있다", () => {
+  const work = studioWork("ai-boyfriend");
+  const first = work.episodes[0];
+  const boundary = Date.parse("2026-12-17T19:30:00+09:00");
+  assert.equal(firstEpisodeRelease(first, boundary - 1), boundary);
+  assert.equal(firstEpisodeRelease(first, boundary), undefined);
+  assert.equal(
+    firstEpisodeRelease({ ...first, number: 2 }, boundary - 1),
+    undefined,
+  );
+  assert.equal(
+    firstEpisodeRelease({ ...first, parts: [] }, boundary - 1),
+    undefined,
+  );
+  const invalid = {
+    ...first,
+    parts: [part(1, { publishedAt: "잘못된 날짜" })],
+  };
+  assert.equal(firstEpisodeRelease(invalid, boundary - 1), undefined);
+});
+
+test("오늘 공개는 한국 자정에 끝나고 이미 열린 편은 그대로 표시된다", (t) => {
+  t.after(() => delete process.env.STUDIO_EPISODE_MEDIA);
+  process.env.STUDIO_EPISODE_MEDIA = JSON.stringify(media);
+  const episode = studioWork("ai-boyfriend").episodes[0];
+  const midnight = Date.parse("2026-12-19T00:00:00+09:00");
+  assert.equal(nextKoreanMidnight(midnight - 1), midnight);
+  assert.equal(
+    nextKoreanMidnight(midnight),
+    Date.parse("2026-12-20T00:00:00+09:00"),
+  );
+  assert.deepEqual(
+    episodeSchedule(episode, midnight - 1)
+      .filter((row) => row.today)
+      .map((row) => row.number),
+    [3],
+  );
+  const after = episodeSchedule(episode, midnight);
+  assert.equal(
+    after.some((row) => row.today),
+    false,
+  );
+  assert.equal(after.find((row) => row.number === 3).open, true);
 });
 
 test("결번, 중복, 미게시와 허용 목록 밖 링크는 공개 범위를 넓히지 않는다", () => {

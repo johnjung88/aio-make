@@ -112,6 +112,9 @@ const youtubeIdPattern = /^[\w-]{11}$/;
 const positiveInt = (n: number) => Number.isSafeInteger(n) && n > 0;
 const validDate = (value: string) =>
   /^\d{4}-\d{2}-\d{2}(T|$)/.test(value) && Number.isFinite(Date.parse(value));
+const dayMs = 24 * 60 * 60 * 1000;
+const koreaOffsetMs = 9 * 60 * 60 * 1000;
+const koreanDay = (time: number) => Math.floor((time + koreaOffsetMs) / dayMs);
 
 function instagramPath(value: string | undefined) {
   if (!value) return null;
@@ -165,11 +168,18 @@ export function episodeSchedule(episode: StudioEpisode, now = Date.now()) {
               publishedAt,
               snsScheduledAt,
               open: open.has(number),
+              today:
+                open.has(number) &&
+                koreanDay(Date.parse(publishedAt)) === koreanDay(now),
             },
           ]
         : [],
     )
     .sort((a, b) => a.number - b.number);
+}
+
+export function nextKoreanMidnight(now: number) {
+  return (koreanDay(now) + 1) * dayMs - koreaOffsetMs;
 }
 
 export function nextEpisodeRelease(episodes: StudioEpisode[], now: number) {
@@ -181,17 +191,32 @@ export function nextEpisodeRelease(episodes: StudioEpisode[], now: number) {
   return times.length ? Math.min(...times) : undefined;
 }
 
-export function episodeState(episode: StudioEpisode, now = Date.now()) {
+function scheduledParts(episode: StudioEpisode) {
   const counts = new Map<number, number>();
   for (const part of episode.parts)
     counts.set(part.number, (counts.get(part.number) ?? 0) + 1);
-  const released = episode.parts.filter(
+  return episode.parts.filter(
     (part) =>
       positiveInt(part.number) &&
       counts.get(part.number) === 1 &&
       part.published === true &&
-      validDate(part.publishedAt) &&
-      Date.parse(part.publishedAt) <= now,
+      validDate(part.publishedAt),
+  );
+}
+
+export function firstEpisodeRelease(episode: StudioEpisode, now: number) {
+  if (episode.number !== 1) return undefined;
+  const firstAt = Math.min(
+    ...scheduledParts(episode).map(({ publishedAt }) =>
+      Date.parse(publishedAt),
+    ),
+  );
+  return Number.isFinite(firstAt) && firstAt > now ? firstAt : undefined;
+}
+
+export function episodeState(episode: StudioEpisode, now = Date.now()) {
+  const released = scheduledParts(episode).filter(
+    ({ publishedAt }) => Date.parse(publishedAt) <= now,
   );
   const media =
     episode.mediaSource === "episode-env" && released.length

@@ -20,7 +20,7 @@ export function PlayerSlot({
   children?: React.ReactNode;
 }) {
   const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [notice, setNotice] = useState<"delayed" | "failed">();
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const container = host.current;
@@ -38,19 +38,34 @@ export function PlayerSlot({
     container.appendChild(iframe);
     let player: ReturnType<typeof youtubePlayer> | undefined;
     let active = true;
-    const timeout = window.setTimeout(() => setFailed(true), 12000);
+    const timeout = window.setTimeout(() => setNotice("delayed"), 12000);
+    const clearDelay = () => {
+      if (!active) return;
+      window.clearTimeout(timeout);
+      setNotice((current) => (current === "delayed" ? undefined : current));
+    };
     void loadYoutube()
       .then((api) => {
         if (!active) return;
         player = youtubePlayer(api, iframe, {
-          onReady: () => {
+          onReady: clearDelay,
+          onStateChange: ({ data }) => {
+            if (!active || data !== 1) return; // 유튜브 PLAYING 상태
             window.clearTimeout(timeout);
+            setNotice(undefined);
           },
-          onError: () => setFailed(true),
+          onError: () => {
+            if (!active) return;
+            window.clearTimeout(timeout);
+            setNotice("failed");
+          },
         });
       })
       .catch(() => {
-        if (active) setFailed(true);
+        // API 로드 실패만으로 iframe 안의 영상 재생 실패를 판단할 수 없다.
+        if (!active) return;
+        window.clearTimeout(timeout);
+        setNotice("delayed");
       });
     return () => {
       active = false;
@@ -73,7 +88,7 @@ export function PlayerSlot({
           controls
           playsInline
           preload="none"
-          onError={() => setFailed(true)}
+          onError={() => setNotice("failed")}
         />
       ) : (
         <>
@@ -92,9 +107,11 @@ export function PlayerSlot({
           )}
         </>
       )}
-      {failed && (
+      {notice && (
         <div className={styles.playbackError} role="status">
-          지금 재생이 어렵습니다
+          {notice === "delayed"
+            ? "유튜브 재생 준비가 늦어지고 있습니다"
+            : "지금 재생이 어렵습니다"}
           {embed && external && (
             <>
               {" "}

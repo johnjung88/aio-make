@@ -218,7 +218,7 @@ export function EpisodePlayer({
       </div>
       {episode.parts.some((part) => part.snsScheduledAt) && (
         <div className={releaseStyles.episodeSchedule}>
-          <ReleaseSchedule episode={episode} />
+          <ReleaseSchedule episode={episode} now={now} />
         </div>
       )}
     </div>

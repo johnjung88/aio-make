@@ -235,7 +235,7 @@ export function WorkDetail({
       {scheduled && (
         <div className="band sec">
           <div className="wrap">
-            <ReleaseSchedule episode={scheduled} />
+            <ReleaseSchedule episode={scheduled} now={now} />
           </div>
         </div>
       )}

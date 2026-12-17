@@ -31,7 +31,17 @@ let passed = 0;
 
 async function check(
   path,
-  { rsc = false, status = 200, closed, active, rows, youtube, text },
+  {
+    rsc = false,
+    status = 200,
+    closed,
+    active,
+    rows,
+    youtube,
+    text,
+    waiting,
+    absent,
+  },
 ) {
   const response = await fetch(origin + path, {
     headers: rsc ? { RSC: "1" } : undefined,
@@ -63,6 +73,12 @@ async function check(
     if (part.youtubeId) assert.ok(!body.includes(part.youtubeId));
   }
   if (text) assert.ok(body.replaceAll("<!-- -->", "").includes(text), path);
+  if (absent) assert.ok(!body.includes(absent), path);
+  if (waiting) {
+    assert.doesNotMatch(body, /<video\b|<iframe\b/);
+    if (!rsc)
+      assert.match(body, /<meta name="robots" content="noindex, nofollow"/);
+  }
   if (active) {
     assert.ok(
       body.includes(media[active - 1].previewVideo),
@@ -151,7 +167,15 @@ try {
   assert.ok(listening, "로컬 Next 서버 시작 실패");
 
   await setClock("2026-12-17T19:29:59+09:00");
-  await check(episode, { status: 404, closed: 1 });
+  for (const rsc of [false, true]) {
+    await check(episode + "?part=2", {
+      rsc,
+      closed: 1,
+      waiting: true,
+      text: "1화 공개 예정",
+    });
+  }
+  await check(work + "/2", { status: 404, closed: 1 });
   await check("/about", { closed: 1, text: "1화 공개 예정" });
   await check(work, { closed: 1, rows: ["1편 공개 예정", "2편 공개 예정"] });
   await check("/sitemap.xml", { closed: 1 });
@@ -183,6 +207,19 @@ try {
     await check("/", { closed });
     await check("/", { rsc: true, closed });
     await check("/sitemap.xml", { closed });
+  }
+  await setClock("2026-12-18T23:59:59+09:00");
+  for (const path of [work, episode]) {
+    await check(path + "?part=3", { closed: 4, active: 3, text: "오늘 공개" });
+  }
+  await setClock("2026-12-19T00:00:00+09:00");
+  for (const path of [work, episode]) {
+    await check(path + "?part=3", {
+      closed: 4,
+      active: 3,
+      absent: "오늘 공개",
+      text: "다음 공개",
+    });
   }
   for (const part of parts.slice(3)) {
     const before = new Date(Date.parse(part.publishedAt) - 1000).toISOString();
