@@ -161,7 +161,7 @@ export const studioCatalog: StudioCatalog = {
       handle: "@aio.make.studio",
       label: "인스타그램",
       profileUrl: "https://www.instagram.com/aio.make.studio/",
-      workIntro: "릴스 · 준비 중",
+      workIntro: "릴스 · 매일 19:30 예정",
       followLabel: "인스타그램에서 팔로우",
     },
     {
