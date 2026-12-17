@@ -42,6 +42,13 @@ const PRIVACY_PROCESSORS = [
     "광고 성과 측정, 맞춤형 광고",
     "facebook.com/privacy/policy",
   ],
+  [
+    "TikTok Pte. Ltd.",
+    "싱가포르",
+    "5의 방문·클릭 기록, 문의 완료 여부, IP 주소, 브라우저 종류, 틱톡 쿠키값",
+    "광고 성과 측정, 맞춤형 광고",
+    "tiktok.com/legal/page/global/partner-privacy-policy/ko",
+  ],
 ];
 
 export const metadata = pageMetadata(
@@ -112,7 +119,7 @@ export default function Privacy() {
             ["사이트 자체 쿠키(5의 표)", "저장일로부터 90일 뒤 자동 만료"],
             ["Google 애널리틱스 방문 통계", "14개월"],
             [
-              "광고 사업자(Google·Meta·카카오·네이버)가 받은 정보",
+              "광고 사업자(Google·Meta·TikTok·카카오·네이버)가 받은 정보",
               "각 사업자 정책에 따름",
             ],
           ]}
@@ -199,6 +206,7 @@ export default function Privacy() {
           rows={[
             ["Google LLC", "Google 애널리틱스, Google 태그 관리자, Google Ads"],
             ["Meta Platforms, Inc.", "메타 광고(픽셀·전환 API)"],
+            ["TikTok Pte. Ltd.", "틱톡 픽셀"],
             ["(주)카카오", "카카오 픽셀"],
             ["네이버(주)", "네이버 애널리틱스, 네이버 광고 전환추적(도입 시 적용)"],
           ]}
@@ -209,7 +217,8 @@ export default function Privacy() {
           <li>
             맞춤형 광고는 각 사업자 설정에서 끌 수 있습니다: Google 광고
             설정(adssettings.google.com), Meta 광고 기본
-            설정(accountscenter.meta.com), 카카오 맞춤형 광고 설정, 네이버
+            설정(accountscenter.meta.com), TikTok 광고
+            설정(tiktok.com/privacy/ads-and-your-data/ko), 카카오 맞춤형 광고 설정, 네이버
             맞춤형 광고 설정
           </li>
           <li>
@@ -238,7 +247,10 @@ export default function Privacy() {
         </p>
         <ul>
           <li>
-            {PRIVACY_EFFECTIVE_DATE} 네이버 애널리틱스 도입, 운영자 기기 표시 쿠키 추가
+            {PRIVACY_EFFECTIVE_DATE} 틱톡 픽셀 도입(TikTok Pte. Ltd., 싱가포르로 국외 이전)
+          </li>
+          <li>
+            2026년 12월 17일 네이버 애널리틱스 도입, 운영자 기기 표시 쿠키 추가
           </li>
           <li>
             2026년 12월 17일 방문 경로 정보 구체화, 처리 위탁·국외 이전,
