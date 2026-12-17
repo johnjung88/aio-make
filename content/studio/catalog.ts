@@ -76,7 +76,8 @@ const still = (name: string) => ({
 // 1편은 SNS 게시 편이지만 첫 편이라 사이트에도 2편과 함께 지금 연다(2편만 열리고 1편이 잠기면 거꾸로 보임 — 의장 12/18 02시 지적).
 // N+1편은 N편 SNS 게시 때 사이트에 먼저 연다(3편 = 12/18 19:30 … 14편 = 12/29 19:30)
 const firstSiteOpen = "2026-12-18T02:00:00+09:00";
-const firstSns = "2026-12-18T04:00:00+09:00";
+// 1편 SNS 실제 게시: 유튜브 02:03 · 틱톡 02:07 · 스레드 02:08 · 인스타 02:10(네 곳 다 올라간 때)
+const firstSns = "2026-12-18T02:10:00+09:00";
 const firstEpisodeParts: StudioPart[] = Array.from(
   { length: 14 },
   (_, index) => {
