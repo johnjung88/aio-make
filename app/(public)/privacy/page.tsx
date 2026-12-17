@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 import styles from "./privacy.module.css";
 
 // Update these three entries when the final publication wording is approved.
-const PRIVACY_EFFECTIVE_DATE = "2026년 12월 18일";
+const PRIVACY_EFFECTIVE_DATE = "2026년 12월 17일";
 const PRIVACY_OFFICER = "대표";
 const PRIVACY_PROCESSORS = [
   [
