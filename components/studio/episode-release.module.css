@@ -1,0 +1,99 @@
+.waiting {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: clamp(4rem, 12vh, 8rem) var(--gl);
+  text-align: center;
+}
+
+.waiting h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+}
+
+.watch h2 {
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 700;
+}
+
+.watch {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.watchFrame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 320px);
+  aspect-ratio: 9 / 16;
+  background: #000;
+  color: #fff;
+}
+
+.watchFrame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.watchFrame > button {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.85rem;
+  border-radius: 50%;
+  color: #fff;
+  background: #000b;
+}
+
+.watchFrame svg {
+  fill: currentColor;
+}
+
+.youtube {
+  position: absolute;
+  inset: 0;
+}
+
+.youtube iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.playbackError {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 3.5rem;
+  padding: 0.75rem 0.4rem;
+  text-align: center;
+  color: #fff;
+  background: #000d;
+}
+
+.playbackError a {
+  text-decoration: underline;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #000;
+  border-radius: inherit;
+}
+
+.next {
+  display: table;
+  margin: 0.7rem auto 0;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  text-align: center;
+}

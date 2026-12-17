@@ -4,12 +4,14 @@ import {
   episodeHref,
   episodeLabel,
   episodeState,
+  nextEpisodeRelease,
   recentStudioParts,
   studioPeople,
   studioWorks,
   workHref,
   type StudioWork,
 } from "@/lib/studio/catalog";
+import { ReleaseRefresh } from "./release-refresh";
 import {
   ChannelCards,
   PartnerCards,
@@ -25,6 +27,12 @@ import styles from "./home.module.css";
 function FeaturedWork({ work }: { work: StudioWork }) {
   const episode = work.episodes[0];
   const open = episodeState(episode).status !== "planned";
+  const daily =
+    open &&
+    episode.parts.some(
+      (part) =>
+        part.snsScheduledAt && Date.parse(part.publishedAt) > Date.now(),
+    );
   const detail = workHref(work.slug);
   const href = open ? episodeHref(work.slug, episode.number) : detail;
   const label = open ? episode.number + "화 보기" : "작품 보기";
@@ -34,6 +42,7 @@ function FeaturedWork({ work }: { work: StudioWork }) {
       <span className="state">
         <i aria-hidden="true" />
         {episodeLabel(episode, true)}
+        {daily && " · 매일 한 편"}
       </span>
       <Link className="btn" href={href}>
         {open && <PlayIcon />}
@@ -126,8 +135,13 @@ export function StudioHome() {
   const latest = recentStudioParts().slice(0, 6);
   const detail = workHref(work.slug);
   const href = open ? episodeHref(work.slug, episode.number) : detail;
+  const now = Date.now();
   return (
     <div className={styles.page}>
+      <ReleaseRefresh
+        checkedAt={now}
+        nextAt={nextEpisodeRelease(work.episodes, now)}
+      />
       <FeaturedWork work={work} />
       <section className="band sec" aria-labelledby="h-works">
         <div className="wrap">
@@ -143,7 +157,14 @@ export function StudioHome() {
               {open && episode.title && <h3>{episode.title}</h3>}
               <span className="st">
                 <i aria-hidden="true" />
-                {episodeLabel(episode)}
+                {open &&
+                episode.parts.some(
+                  (part) =>
+                    part.snsScheduledAt &&
+                    Date.parse(part.publishedAt) > Date.now(),
+                )
+                  ? "공개 중 · 매일 한 편"
+                  : episodeLabel(episode)}
               </span>
               <span className="go">
                 {open && <PlayIcon />}

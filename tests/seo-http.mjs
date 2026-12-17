@@ -9,6 +9,7 @@ export async function checkStudioSeo(origin) {
     "/",
     "/about",
     "/works/ai-boyfriend",
+    "/works/ai-boyfriend/1",
     "/influencers",
     "/brands",
     "/contact",
@@ -40,7 +41,7 @@ export async function checkStudioSeo(origin) {
       assert.match(html, /"@type":"Organization"/);
       assert.doesNotMatch(
         html,
-        /올인원 에이전시|6편까지|1화 공개 중|data-ph=|phone_full|VideoObject/,
+        /올인원 에이전시|data-ph=|phone_full|VideoObject/,
       );
       assertNoPrivateNames(html, privateNames);
       assert.doesNotMatch(
@@ -77,7 +78,6 @@ export async function checkStudioSeo(origin) {
   }
   for (const [path, status] of [
     ["/works", 307],
-    ["/works/ai-boyfriend/1", 404],
     ["/influencers/babwoosung", 404],
   ]) {
     for (const rsc of [false, true]) {
@@ -143,7 +143,6 @@ export async function checkStudioSeo(origin) {
     );
   });
   for (const path of [
-    "/works/ai-boyfriend/1",
     "/influencers/babwoosung",
     "/studio/phone_full.jpg",
     "/studio/c_chae.jpg",

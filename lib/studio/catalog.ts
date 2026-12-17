@@ -1,4 +1,6 @@
+import "server-only";
 import { studioCatalog } from "../../content/studio/catalog.ts";
+import { readEpisodeMedia } from "./episode-media.ts";
 
 export type StudioImage = {
   src: string;
@@ -12,10 +14,14 @@ export type StudioVideo = {
   publishedAt: string;
   youtubeId?: string;
   instagramUrl?: string;
+  siteVideoUrl?: string;
   thumbnail?: StudioImage;
   adDisclosure?: boolean;
 };
-export type StudioPart = StudioVideo & { number: number };
+export type StudioPart = StudioVideo & {
+  number: number;
+  snsScheduledAt?: string;
+};
 export type StudioEpisode = {
   number: number;
   stage: "in-production" | "planned";
@@ -23,6 +29,7 @@ export type StudioEpisode = {
   summary?: string[];
   still?: StudioImage;
   parts: StudioPart[];
+  mediaSource?: "episode-env";
   expectedParts?: number;
   allPartsPosted?: boolean;
   fullVideo?: StudioVideo;
@@ -142,21 +149,78 @@ function videoReady(video: StudioVideo, now: number) {
     Date.parse(video.publishedAt) <= now &&
     (!video.youtubeId || Boolean(youtubeWatch(video.youtubeId))) &&
     (!video.instagramUrl || isInstagramPost(video.instagramUrl)) &&
-    Boolean(video.youtubeId || video.instagramUrl)
+    Boolean(video.youtubeId || video.instagramUrl || video.siteVideoUrl)
   );
 }
 
-export function episodeState(episode: StudioEpisode, now = Date.now()) {
+// 아직 사이트에 안 열린 편: 편 번호와 사이트 공개 시각만 낸다(미디어 주소 · 포스터는 열린 뒤에만)
+export function upcomingParts(episode: StudioEpisode, now = Date.now()) {
+  return scheduledParts(episode)
+    .filter(({ publishedAt }) => Date.parse(publishedAt) > now)
+    .map(({ number, publishedAt }) => ({ number, publishedAt }))
+    .sort((a, b) => a.number - b.number);
+}
+
+export function nextEpisodeRelease(episodes: StudioEpisode[], now: number) {
+  const times = episodes
+    .flatMap(({ parts }) => parts)
+    .flatMap(({ publishedAt, snsScheduledAt }) => [publishedAt, snsScheduledAt])
+    .map((time) => (time ? Date.parse(time) : NaN))
+    .filter((time) => time > now);
+  return times.length ? Math.min(...times) : undefined;
+}
+
+function scheduledParts(episode: StudioEpisode) {
   const counts = new Map<number, number>();
   for (const part of episode.parts)
     counts.set(part.number, (counts.get(part.number) ?? 0) + 1);
-  const parts = episode.parts
-    .filter(
-      (part) =>
-        positiveInt(part.number) &&
-        counts.get(part.number) === 1 &&
-        videoReady(part, now),
-    )
+  return episode.parts.filter(
+    (part) =>
+      positiveInt(part.number) &&
+      counts.get(part.number) === 1 &&
+      part.published === true &&
+      validDate(part.publishedAt),
+  );
+}
+
+export function firstEpisodeRelease(episode: StudioEpisode, now: number) {
+  if (episode.number !== 1) return undefined;
+  const firstAt = Math.min(
+    ...scheduledParts(episode).map(({ publishedAt }) =>
+      Date.parse(publishedAt),
+    ),
+  );
+  return Number.isFinite(firstAt) && firstAt > now ? firstAt : undefined;
+}
+
+export function episodeState(episode: StudioEpisode, now = Date.now()) {
+  const released = scheduledParts(episode).filter(
+    ({ publishedAt }) => Date.parse(publishedAt) <= now,
+  );
+  const media =
+    episode.mediaSource === "episode-env" && released.length
+      ? readEpisodeMedia()
+      : undefined;
+  const parts = released
+    .map((part) => {
+      if (episode.mediaSource !== "episode-env") return part;
+      const entry = media?.get(part.number);
+      const youtubeId =
+        part.snsScheduledAt &&
+        Date.parse(part.snsScheduledAt) <= now &&
+        youtubeWatch(entry?.youtubeId)
+          ? entry?.youtubeId
+          : undefined;
+      return {
+        ...part,
+        youtubeId,
+        siteVideoUrl: youtubeId ? undefined : entry?.previewVideo,
+        thumbnail: entry?.poster
+          ? { src: entry.poster, alt: "", width: 360, height: 640 }
+          : undefined,
+      };
+    })
+    .filter((part) => videoReady(part, now))
     .sort((a, b) => a.number - b.number);
   const gap = parts.findIndex((part, index) => part.number !== index + 1);
   const consecutive = gap < 0 ? parts.length : gap;
@@ -226,7 +290,7 @@ export function studioEpisode(work: StudioWork, number: string) {
 export function studioSynopsis(work: StudioWork) {
   return work.episodes.some((episode) => episodeState(episode).parts.length > 0)
     ? work.synopsis
-    : work.preReleaseSynopsis ?? [];
+    : (work.preReleaseSynopsis ?? []);
 }
 
 export function studioPeople(catalog = studioCatalog) {
