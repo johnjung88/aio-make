@@ -73,9 +73,9 @@ const still = (name: string) => ({
 });
 
 // 의장 12/18 01:38 「1화 1편은 sns 에 게시 / 2편은 사이트에서 등록」 · 00:03 「1편은 … 새벽중 개시. 2편부터는 매일 오후 7시 30분」
-// 1편은 선공개 없이 SNS 시각에 사이트에도 열고, 2편은 지금 사이트에 먼저 연다.
+// 1편은 SNS 게시 편이지만 첫 편이라 사이트에도 2편과 함께 지금 연다(2편만 열리고 1편이 잠기면 거꾸로 보임 — 의장 12/18 02시 지적).
 // N+1편은 N편 SNS 게시 때 사이트에 먼저 연다(3편 = 12/18 19:30 … 14편 = 12/29 19:30)
-const secondSiteOpen = "2026-12-18T02:00:00+09:00";
+const firstSiteOpen = "2026-12-18T02:00:00+09:00";
 const firstSns = "2026-12-18T04:00:00+09:00";
 const firstEpisodeParts: StudioPart[] = Array.from(
   { length: 14 },
@@ -85,11 +85,9 @@ const firstEpisodeParts: StudioPart[] = Array.from(
       number,
       published: true,
       publishedAt:
-        number === 1
-          ? firstSns
-          : number === 2
-            ? secondSiteOpen
-            : "2026-12-" + (15 + number) + "T19:30:00+09:00",
+        number <= 2
+          ? firstSiteOpen
+          : "2026-12-" + (15 + number) + "T19:30:00+09:00",
       snsScheduledAt:
         number === 1
           ? firstSns

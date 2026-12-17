@@ -75,7 +75,7 @@ export function ReleaseSchedule({
         <ReleaseRefresh checkedAt={now} nextAt={nextKoreanMidnight(now)} />
       )}
       <h2>공개 일정</h2>
-      <p>2편부터 사이트에서 하루 먼저 · 한국 시간</p>
+      <p>2편부터 사이트에서 먼저 · 한국 시간</p>
       <table>
         <thead>
           <tr>
@@ -91,7 +91,11 @@ export function ReleaseSchedule({
               <br />
               공개 예정
             </th>
-            <th scope="col">인스타 릴스</th>
+            <th scope="col">
+              인스타 릴스
+              <br />
+              공개 예정
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -125,7 +129,11 @@ export function ReleaseSchedule({
                     {localDate.format(sns)} {localTime.format(sns)}
                   </time>
                 </td>
-                <td>준비 중</td>
+                <td>
+                  <time dateTime={snsScheduledAt}>
+                    {localDate.format(sns)} {localTime.format(sns)}
+                  </time>
+                </td>
               </tr>
             );
           })}
