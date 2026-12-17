@@ -71,6 +71,7 @@ test("사이트와 SNS 일정 14편은 한국 시각에 맞고 안 열린 편에
   t.after(() => delete process.env.STUDIO_EPISODE_MEDIA);
   process.env.STUDIO_EPISODE_MEDIA = JSON.stringify(media);
   const episode = studioWork("ai-boyfriend").episodes[0];
+  assert.equal(episode.title, "7년간의 마침표");
   assert.equal(episode.parts.length, 14);
   for (const [index, row] of episode.parts.entries()) {
     const number = index + 1;

@@ -168,14 +168,19 @@ try {
   }
   await check(work + "/2", { status: 404, closed: 1 });
   await check("/about", { closed: 1, text: "1화 공개 예정" });
-  await check(work, { closed: 1, absent: schedule });
+  await check(work, { closed: 1, absent: [...schedule, "7년간의 마침표"] });
   await check("/sitemap.xml", { closed: 1 });
   // 의장 12/18 02:3x 「사이트 공개일만 써라 · 따로 빼지도 말아라」: 표 없이 편 목록 안에 사이트 공개 시각만
   await setClock("2026-12-18T02:00:00+09:00");
   await check(work, {
     closed: 3,
     active: 1,
-    text: [opens(parts[2]) + "<br/>공개", ">3편</p>", ">14편</p>"],
+    text: [
+      opens(parts[2]) + "<br/>공개",
+      ">3편</p>",
+      ">14편</p>",
+      "7년간의 마침표",
+    ],
     absent: schedule,
   });
   await check(episode + "?part=1", {

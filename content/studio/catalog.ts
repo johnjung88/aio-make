@@ -133,6 +133,8 @@ export const studioCatalog: StudioCatalog = {
       episodes: Array.from({ length: 5 }, (_, i) => ({
         number: i + 1,
         stage: i === 0 ? "in-production" : "planned",
+        // 의장 12/18 03:3x 「추천대로」 — 1화 제목(A03 `2612-A03-015_1화제목.txt`)
+        ...(i === 0 ? { title: "7년간의 마침표" } : {}),
         parts: i === 0 ? firstEpisodeParts : [],
         mediaSource: i === 0 ? "episode-env" : undefined,
         expectedParts: i === 0 ? firstEpisodeParts.length : undefined,
