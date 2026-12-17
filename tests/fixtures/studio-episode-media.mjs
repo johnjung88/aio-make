@@ -9,4 +9,12 @@ export const media = Array.from({ length: 14 }, (_, index) => ({
     ["https://unit-test", "public", "blob", "vercel-storage", "com/"].join("."),
   ).href,
   youtubeId: index === 0 ? "abcdefghijk" : index === 2 ? "lmnopqrstuv" : "",
+  ...(index === 0 || index === 2
+    ? {
+        instagramUrl: "https://www.instagram.com/reel/UnitTest" + index + "/",
+        tiktokUrl:
+          "https://www.tiktok.com/@aiomakestudio/video/700000000000000000" +
+          index,
+      }
+    : {}),
 }));

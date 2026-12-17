@@ -75,6 +75,12 @@ async function check(
       `${path}: ${part.number}편 포스터 주소가 공개됨`,
     );
     if (part.youtubeId) assert.ok(!body.includes(part.youtubeId));
+    for (const url of [part.instagramUrl, part.tiktokUrl])
+      if (url)
+        assert.ok(
+          !body.includes(url),
+          `${path}: ${part.number}편 SNS 주소가 공개됨`,
+        );
   }
   const plain = body.replaceAll("<!-- -->", "");
   for (const item of [text ?? []].flat())
@@ -181,7 +187,16 @@ try {
     ],
     absent: schedule,
   });
+  // 채널 칸: 1편 인스타 · 틱톡 주소는 SNS 게시(02:10) 전에는 없고 뒤에는 있다
+  await check("/", {
+    closed: 3,
+    absent: [media[0].instagramUrl, media[0].tiktokUrl],
+  });
   await setClock("2026-12-18T02:10:00+09:00");
+  await check("/", {
+    closed: 3,
+    text: [media[0].instagramUrl, media[0].tiktokUrl],
+  });
   await check(work, { closed: 3, youtube: 1, absent: schedule });
   await check(episode + "?part=2", { closed: 3, active: 2, absent: schedule });
   await check("/", { closed: 3 });

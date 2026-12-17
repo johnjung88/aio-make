@@ -185,8 +185,7 @@ export function ChannelCards({ work }: { work?: StudioWork }) {
             </a>
             {work && (
               <p className="ds">
-                《{work.title}》{" "}
-                <span className="b">{channel.workIntro}</span>
+                《{work.title}》 <span className="b">{channel.workIntro}</span>
               </p>
             )}
             {parts.length > 0 && (
@@ -199,7 +198,9 @@ export function ChannelCards({ work }: { work?: StudioWork }) {
                       href={
                         channel.platform === "instagram"
                           ? part.instagramUrl!
-                          : "https://www.youtube.com/shorts/" + part.youtubeId
+                          : channel.platform === "tiktok"
+                            ? part.tiktokUrl!
+                            : "https://www.youtube.com/shorts/" + part.youtubeId
                       }
                       external
                     />

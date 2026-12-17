@@ -112,6 +112,44 @@ test("사이트와 SNS 일정 14편은 한국 시각에 맞고 안 열린 편에
   );
 });
 
+test("인스타 · 틱톡 주소는 그 편 SNS 게시 시각부터 채널 칸에 나오고 다른 주소는 막는다", (t) => {
+  t.after(() => delete process.env.STUDIO_EPISODE_MEDIA);
+  process.env.STUDIO_EPISODE_MEDIA = JSON.stringify(media);
+  const episode = studioWork("ai-boyfriend").episodes[0];
+  const sns = Date.parse(episode.parts[2].snsScheduledAt);
+  const third = (now) =>
+    episodeState(episode, now).parts.find(({ number }) => number === 3);
+  assert.equal(third(sns - 1).instagramUrl, undefined);
+  assert.equal(third(sns - 1).tiktokUrl, undefined);
+  assert.equal(third(sns).instagramUrl, media[2].instagramUrl);
+  assert.equal(third(sns).tiktokUrl, media[2].tiktokUrl);
+  // 1편은 12/18 02:10에 이미 게시됨 — 세 채널 칸 모두 1편이 나온다
+  for (const platform of ["instagram", "youtube", "tiktok"]) {
+    const items = recentStudioParts(undefined, platform);
+    assert.ok(
+      items.some(({ part }) => part.number === 1),
+      platform,
+    );
+  }
+  assert.ok(
+    recentStudioParts(undefined, "tiktok").every(({ part }) => part.tiktokUrl),
+  );
+  process.env.STUDIO_EPISODE_MEDIA = JSON.stringify(
+    media.map((row) =>
+      row.number === 3
+        ? {
+            ...row,
+            instagramUrl: "https://instagram.example/reel/x/",
+            tiktokUrl: "https://www.tiktok.com/@aiomakestudio/video/1?x=1",
+          }
+        : row,
+    ),
+  );
+  assert.equal(third(sns).instagramUrl, undefined);
+  assert.equal(third(sns).tiktokUrl, undefined);
+  assert.equal(third(sns).youtubeId, media[2].youtubeId);
+});
+
 test("1화의 유효한 첫 공개 시각 전까지만 대기 화면을 열 수 있다", () => {
   const work = studioWork("ai-boyfriend");
   const first = work.episodes[0];
