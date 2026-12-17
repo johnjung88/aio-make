@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { pageTracking, track } from "@/lib/tracking-events";
 
 type Player = {
+  destroy: () => void;
   addEventListener: (
     name: string,
     callback: (event: { data: number }) => void,
@@ -22,7 +23,7 @@ declare global {
   }
 }
 let youtubeApi: Promise<Youtube> | undefined;
-function loadYoutube() {
+export function loadYoutube() {
   if (window.YT?.Player) return Promise.resolve(window.YT);
   return (youtubeApi ??= new Promise<Youtube>((resolve, reject) => {
     const previous = window.onYouTubeIframeAPIReady;
@@ -38,6 +39,22 @@ function loadYoutube() {
   }));
 }
 const players = new WeakMap<HTMLIFrameElement, Player>();
+
+export function youtubePlayer(
+  api: Youtube,
+  frame: HTMLIFrameElement,
+  events: { [name: string]: (event: { data: number }) => void },
+) {
+  const existing = players.get(frame);
+  if (existing) {
+    for (const [name, callback] of Object.entries(events))
+      existing.addEventListener(name, callback);
+    return existing;
+  }
+  const player = new api.Player(frame, { events });
+  players.set(frame, player);
+  return player;
+}
 
 export function SiteTracking({ pathname }: { pathname: string }) {
   const previous = useRef<string | null>(null);
@@ -144,13 +161,7 @@ export function SiteTracking({ pathname }: { pathname: string }) {
                   content_slug: pageTracking(pathname).slug,
                 });
               };
-              let player = players.get(frame);
-              if (!player) {
-                player = new api.Player(frame, {
-                  events: { onStateChange: state },
-                });
-                players.set(frame, player);
-              } else player.addEventListener("onStateChange", state);
+              const player = youtubePlayer(api, frame, { onStateChange: state });
               cleanups.push(() =>
                 player?.removeEventListener("onStateChange", state),
               );

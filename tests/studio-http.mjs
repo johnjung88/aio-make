@@ -54,7 +54,7 @@ export async function checkStudioHttp(origin) {
     { path: "/admin/login", status: 200 },
     { path: "/admin", status: 307, location: "/admin/login" },
     { path: "/api/admin/inquiries", status: 401 },
-    { path: "/works/ai-boyfriend/1?review=1", status: 404 },
+    { path: "/works/ai-boyfriend/1?review=1", status: 200 },
     { path: "/influencers/babwoosung?review=1", status: 404 },
     { path: "/influencers/sera", status: 404 },
     { path: "/assets/phone_full.jpg", status: 404 },

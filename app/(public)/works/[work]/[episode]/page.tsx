@@ -4,6 +4,8 @@ import { EpisodePlayer } from "@/components/studio/episode-player";
 import { episodeState, studioEpisode, studioWork } from "@/lib/studio/catalog";
 import { studioLocalReview } from "@/lib/studio/review";
 
+export const dynamic = "force-dynamic";
+
 type Props = {
   params: Promise<{ work: string; episode: string }>;
   searchParams: Promise<{ part?: string | string[] }>;

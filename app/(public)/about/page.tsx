@@ -3,7 +3,12 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { PartnerCards } from "@/components/studio/cards";
-import { episodeLabel, studioWorks } from "@/lib/studio/catalog";
+import { ReleaseRefresh } from "@/components/studio/release-refresh";
+import {
+  episodeLabel,
+  nextEpisodeRelease,
+  studioWorks,
+} from "@/lib/studio/catalog";
 import styles from "./about.module.css";
 
 export const metadata = pageMetadata(
@@ -12,10 +17,17 @@ export const metadata = pageMetadata(
   "/about",
 );
 
+export const dynamic = "force-dynamic";
+
 export default function AboutPage() {
   const [work] = studioWorks();
+  const now = Date.now();
   return (
     <div className={styles.page}>
+      <ReleaseRefresh
+        checkedAt={now}
+        nextAt={nextEpisodeRelease(work.episodes, now)}
+      />
       <section className="ab" aria-labelledby="h-top">
         <div className="tx">
           <h1 id="h-top" className="up">

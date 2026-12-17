@@ -1,4 +1,5 @@
-import type { StudioCatalog } from "../../lib/studio/catalog.ts";
+import "server-only";
+import type { StudioCatalog, StudioPart } from "../../lib/studio/catalog.ts";
 
 const accounts = [
   {
@@ -71,6 +72,19 @@ const still = (name: string) => ({
   height: 1000,
 });
 
+const firstEpisodeParts: StudioPart[] = Array.from(
+  { length: 14 },
+  (_, index) => {
+    const number = index + 1;
+    return {
+      number,
+      published: true,
+      publishedAt: "2026-12-" + Math.max(17, 15 + number) + "T19:30:00+09:00",
+      snsScheduledAt: "2026-12-" + (16 + number) + "T19:30:00+09:00",
+    };
+  },
+);
+
 export const studioCatalog: StudioCatalog = {
   works: [
     {
@@ -107,7 +121,9 @@ export const studioCatalog: StudioCatalog = {
       episodes: Array.from({ length: 5 }, (_, i) => ({
         number: i + 1,
         stage: i === 0 ? "in-production" : "planned",
-        parts: [],
+        parts: i === 0 ? firstEpisodeParts : [],
+        mediaSource: i === 0 ? "episode-env" : undefined,
+        expectedParts: i === 0 ? firstEpisodeParts.length : undefined,
       })),
       cast: [],
     },
@@ -133,7 +149,7 @@ export const studioCatalog: StudioCatalog = {
       handle: "@aio.make.studio",
       label: "인스타그램",
       profileUrl: "https://www.instagram.com/aio.make.studio/",
-      workIntro: "릴스 · 1화부터 차례로",
+      workIntro: "릴스 · 준비 중",
       followLabel: "인스타그램에서 팔로우",
     },
     {
@@ -141,7 +157,7 @@ export const studioCatalog: StudioCatalog = {
       handle: "@aio.make.studio",
       label: "유튜브",
       profileUrl: "https://www.youtube.com/@aio.make.studio",
-      workIntro: "쇼츠 · 1화부터 차례로",
+      workIntro: "쇼츠 · 매일 19:30 예정",
       followLabel: "유튜브에서 구독",
     },
     {
@@ -149,7 +165,7 @@ export const studioCatalog: StudioCatalog = {
       handle: "@aiomakestudio",
       label: "틱톡",
       profileUrl: "https://www.tiktok.com/@aiomakestudio",
-      workIntro: "틱톡 · 1화부터 차례로",
+      workIntro: "틱톡 · 매일 19:30 예정",
       followLabel: "틱톡에서 팔로우",
     },
   ],

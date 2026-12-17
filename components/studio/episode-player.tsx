@@ -3,6 +3,7 @@ import {
   episodeHref,
   episodeLabel,
   episodeState,
+  nextEpisodeRelease,
   studioChannels,
   workHref,
   type StudioEpisode,
@@ -11,6 +12,9 @@ import {
 import { episodePlayback } from "@/lib/studio/playback";
 import { StudioPicture } from "./cards";
 import { PlayerSlot } from "./player-slot";
+import { NextPart, ReleaseSchedule } from "./episode-release";
+import { ReleaseRefresh } from "./release-refresh";
+import releaseStyles from "./episode-release.module.css";
 import { StudioChannelIcon } from "./shell";
 import styles from "./episode.module.css";
 
@@ -23,9 +27,11 @@ export function EpisodePlayer({
   episode: StudioEpisode;
   requested?: string | string[];
 }) {
-  const { choices, active, external, embed } = episodePlayback(
+  const now = Date.now();
+  const { choices, active, external, embed, next, pending } = episodePlayback(
     episode,
     requested,
+    now,
   );
   const caption = episode.number + "화" + (active ? " · " + active.label : "");
   const still = active?.video.thumbnail ?? episode.still;
@@ -37,6 +43,10 @@ export function EpisodePlayer({
         styles.page + (work.aspect === "horizontal" ? " horizontal-player" : "")
       }
     >
+      <ReleaseRefresh
+        checkedAt={now}
+        nextAt={nextEpisodeRelease(work.episodes, now)}
+      />
       <nav className="epbar" aria-label="작품으로 돌아가기">
         <Link href={workHref(work.slug)}>
           <svg
@@ -58,14 +68,30 @@ export function EpisodePlayer({
         <div className="egrid">
           <div className="player">
             <div className="vbox pic" aria-label={caption}>
-              <PlayerSlot
-                embed={embed}
-                caption={caption}
-                key={active?.key ?? "empty"}
-              >
-                {still && active && <StudioPicture image={still} priority />}
-              </PlayerSlot>
+              {pending ? (
+                <p>{pending}편 공개 예정</p>
+              ) : (
+                active && (
+                  <PlayerSlot
+                    embed={embed}
+                    caption={caption}
+                    video={active.video.siteVideoUrl}
+                    poster={active.video.thumbnail?.src}
+                    external={external}
+                    key={
+                      active.key + ":" + (embed ?? active.video.siteVideoUrl)
+                    }
+                  >
+                    {still && !active.video.siteVideoUrl && (
+                      <StudioPicture image={still} priority />
+                    )}
+                  </PlayerSlot>
+                )
+              )}
             </div>
+            {next && (
+              <NextPart href={href + "?part=" + next.key} label={next.label} />
+            )}
             {external && (
               <a
                 className="player-external ext"
@@ -97,9 +123,11 @@ export function EpisodePlayer({
               <div className="blk pb">
                 <p className="lab">
                   편
-                  <span>
-                    지금 보는 편 <b>{active?.label}</b>
-                  </span>
+                  {active && (
+                    <span>
+                      지금 보는 편 <b>{active?.label}</b>
+                    </span>
+                  )}
                 </p>
                 <div className="pgrid" aria-label="편 선택">
                   {choices.map((choice) => (
@@ -107,6 +135,7 @@ export function EpisodePlayer({
                       key={choice.key}
                       href={href + "?part=" + choice.key}
                       scroll={false}
+                      prefetch={false}
                       aria-label={choice.label + " 보기"}
                       aria-current={
                         active?.key === choice.key ? "true" : undefined
@@ -116,11 +145,10 @@ export function EpisodePlayer({
                     </Link>
                   ))}
                 </div>
-                {!choices.some(({ key }) => key === "full") && (
-                  <p className="full">
-                    {episode.number}화 전체는 편이 모두 올라온 뒤 공개
-                  </p>
-                )}
+                {!episode.mediaSource &&
+                  !choices.some(({ key }) => key === "full") && (
+                    <p className="full">합본 공개일 미정</p>
+                  )}
               </div>
             )}
             <details className="blk syn sb">
@@ -188,6 +216,11 @@ export function EpisodePlayer({
           </div>
         </div>
       </div>
+      {episode.parts.some((part) => part.snsScheduledAt) && (
+        <div className={releaseStyles.episodeSchedule}>
+          <ReleaseSchedule episode={episode} />
+        </div>
+      )}
     </div>
   );
 }

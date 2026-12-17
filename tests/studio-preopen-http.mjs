@@ -1,0 +1,214 @@
+// npm run build 후 node --conditions=react-server tests/studio-preopen-http.mjs
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { readFile, mkdtemp, rm, rmdir, writeFile } from "node:fs/promises";
+import { createServer } from "node:net";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { setTimeout as wait } from "node:timers/promises";
+import { studioWork } from "../lib/studio/catalog.ts";
+import { media } from "./fixtures/studio-episode-media.mjs";
+
+const work = "/works/ai-boyfriend";
+const episode = work + "/1";
+const parts = studioWork("ai-boyfriend").episodes[0].parts;
+const folder = await mkdtemp(join(tmpdir(), "studio-preopen-"));
+const timeFile = join(folder, "time.txt");
+const preload = join(folder, "clock.cjs");
+const setClock = (value) => writeFile(timeFile, String(Date.parse(value)));
+
+const reservation = createServer().listen(0, "127.0.0.1");
+await once(reservation, "listening");
+const { port } = reservation.address();
+await new Promise((resolve, reject) =>
+  reservation.close((error) => (error ? reject(error) : resolve())),
+);
+const origin = "http://127.0.0.1:" + port;
+let server;
+let exited;
+let passed = 0;
+
+async function check(
+  path,
+  { rsc = false, status = 200, closed, active, rows, youtube, text },
+) {
+  const response = await fetch(origin + path, {
+    headers: rsc ? { RSC: "1" } : undefined,
+  });
+  assert.equal(response.status, status, path);
+  const cache = response.headers.get("cache-control") ?? "";
+  if (path === "/sitemap.xml" && !cache.includes("no-store")) {
+    assert.match(cache, /(?:^|,\s*)max-age=0(?:,|$)/);
+    assert.match(cache, /must-revalidate/);
+    assert.doesNotMatch(cache, /s-maxage|stale-while-revalidate/);
+  } else {
+    assert.match(cache, /no-store/);
+  }
+  if (rsc)
+    assert.match(
+      response.headers.get("content-type") ?? "",
+      /^text\/x-component/,
+    );
+  const body = await response.text();
+  for (const part of media.slice(closed - 1)) {
+    assert.ok(
+      !body.includes(part.previewVideo),
+      `${path}: ${part.number}편 주소가 공개됨`,
+    );
+    assert.ok(
+      !body.includes(part.poster),
+      `${path}: ${part.number}편 포스터 주소가 공개됨`,
+    );
+    if (part.youtubeId) assert.ok(!body.includes(part.youtubeId));
+  }
+  if (text) assert.ok(body.replaceAll("<!-- -->", "").includes(text), path);
+  if (active) {
+    assert.ok(
+      body.includes(media[active - 1].previewVideo),
+      `${path}: ${active}편 주소가 없음`,
+    );
+    if (!rsc) assert.match(body, /<video[^>]+controls/);
+  }
+  if (youtube) {
+    const item = media[youtube - 1];
+    assert.ok(
+      body.includes("youtube-nocookie.com/embed/" + item.youtubeId),
+      path,
+    );
+    assert.ok(!body.includes(item.previewVideo), path);
+    assert.doesNotMatch(body, /<video\b/);
+  }
+  if (rows) {
+    assert.equal(
+      (body.match(/<tbody>[\s\S]*?<\/tbody>/)?.[0].match(/<tr\b/g) ?? [])
+        .length,
+      14,
+    );
+    for (const label of [
+      "사이트 공개",
+      "유튜브 쇼츠",
+      "틱톡",
+      "인스타 릴스",
+      "준비 중",
+      "합본 공개일 미정",
+      "2편부터 사이트에서 하루 먼저",
+      ...rows,
+    ]) {
+      assert.ok(
+        body.replaceAll("<!-- -->", "").includes(label),
+        `${path}: 일정에 ${label} 없음`,
+      );
+    }
+  }
+  if (path === "/sitemap.xml") {
+    assert.ok(!body.includes("blob.vercel-storage.com"));
+    assert.equal(body.includes(episode + "</loc>"), closed > 1);
+  }
+  passed++;
+}
+
+try {
+  await readFile(".next/BUILD_ID", "utf8");
+  await setClock("2026-12-16T23:59:59+09:00");
+  await writeFile(
+    preload,
+    'const { readFileSync } = require("node:fs");\nDate.now = () => Number(readFileSync(process.env.STUDIO_HTTP_CLOCK, "utf8"));\n',
+  );
+  server = spawn(
+    process.execPath,
+    [
+      "--require",
+      preload,
+      "node_modules/next/dist/bin/next",
+      "start",
+      "-H",
+      "127.0.0.1",
+      "-p",
+      String(port),
+    ],
+    {
+      env: {
+        ...process.env,
+        STUDIO_HTTP_CLOCK: timeFile,
+        AIO_STUDIO_LOCAL_REVIEW: "0",
+        STUDIO_EPISODE_MEDIA: JSON.stringify(media),
+      },
+      stdio: "ignore",
+    },
+  );
+  exited = once(server, "exit");
+  let listening = false;
+  for (let attempt = 0; attempt < 100 && server.exitCode === null; attempt++) {
+    try {
+      await (await fetch(origin + "/robots.txt")).body?.cancel();
+      listening = true;
+      break;
+    } catch {
+      await wait(100);
+    }
+  }
+  assert.ok(listening, "로컬 Next 서버 시작 실패");
+
+  await setClock("2026-12-17T19:29:59+09:00");
+  await check(episode, { status: 404, closed: 1 });
+  await check("/about", { closed: 1, text: "1화 공개 예정" });
+  await check(work, { closed: 1, rows: ["1편 공개 예정", "2편 공개 예정"] });
+  await check("/sitemap.xml", { closed: 1 });
+  await setClock("2026-12-17T19:30:00+09:00");
+  await check(work, {
+    closed: 3,
+    youtube: 1,
+    rows: ["오늘 공개", "다음 공개", "3편 공개 예정"],
+  });
+  await check(episode + "?part=2", {
+    closed: 3,
+    active: 2,
+    rows: ["오늘 공개", "다음 공개"],
+  });
+  await check("/", { closed: 3 });
+  await check("/about", { closed: 3, text: "1화 공개 중" });
+  await check("/sitemap.xml", { closed: 3 });
+
+  for (const [time, closed, active] of [
+    ["2026-12-18T19:29:59+09:00", 3, undefined],
+    ["2026-12-18T19:30:00+09:00", 4, 3],
+  ]) {
+    await setClock(time);
+    for (const path of [work, episode]) {
+      for (const rsc of [false, true]) {
+        await check(path + "?part=3", { rsc, closed, active });
+      }
+    }
+    await check("/", { closed });
+    await check("/", { rsc: true, closed });
+    await check("/sitemap.xml", { closed });
+  }
+  for (const part of parts.slice(3)) {
+    const before = new Date(Date.parse(part.publishedAt) - 1000).toISOString();
+    await setClock(before);
+    await check(episode + "?part=" + part.number, {
+      closed: part.number,
+      text: part.number + "편 공개 예정",
+    });
+    await setClock(part.publishedAt);
+    await check(episode + "?part=" + part.number, {
+      closed: part.number + 1,
+      active: part.number,
+    });
+  }
+  await setClock("2026-12-19T19:29:59+09:00");
+  await check(episode + "?part=3", { closed: 4, active: 3 });
+  await setClock("2026-12-19T19:30:00+09:00");
+  await check(episode + "?part=3", { closed: 5, youtube: 3 });
+  await check(episode + "?part=2", { closed: 5, active: 2 });
+  console.log(`공개 시각 HTTP 검사 ${passed}건 통과`);
+} finally {
+  if (server?.exitCode === null) server.kill();
+  await exited;
+  await Promise.all([
+    rm(timeFile, { force: true }),
+    rm(preload, { force: true }),
+  ]);
+  await rmdir(folder);
+}

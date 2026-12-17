@@ -1169,6 +1169,8 @@
     position: relative;
     top: auto;
     display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
     margin-left: calc(-1 * var(--gl));
     margin-right: calc(-1 * var(--gr));

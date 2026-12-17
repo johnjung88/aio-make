@@ -10,6 +10,8 @@ import {
   workHref,
 } from "@/lib/studio/catalog";
 
+export const dynamic = "force-dynamic";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!indexable) return [];
   const works = studioWorks();
