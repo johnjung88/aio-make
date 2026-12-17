@@ -7,6 +7,9 @@ import {
   BUSINESS_ADDRESS,
 } from "./business-info.ts";
 
+// 화면 채널 목록에는 없지만 검색엔진에 알릴 공식 계정
+const searchOnlyProfiles = ["https://www.threads.com/@aio.make.studio"];
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -22,7 +25,10 @@ export const organizationSchema = {
     height: 512,
   },
   description: siteDescription,
-  sameAs: studioChannels.map((channel) => channel.profileUrl),
+  sameAs: [
+    ...studioChannels.map((channel) => channel.profileUrl),
+    ...searchOnlyProfiles,
+  ],
   email: BUSINESS_EMAIL,
   taxID: BUSINESS_TAX_ID,
   address: {
