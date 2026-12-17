@@ -34,7 +34,6 @@ for (const [key, source] of Object.entries({
     );
     assert.equal(response.status, 302);
     assert.equal(response.headers.get("cache-control"), "no-store");
-    assert.equal(response.headers.get("x-robots-tag"), "noindex");
     assert.equal(
       response.headers.get("location"),
       `/?utm_source=${source}&utm_medium=social&utm_campaign=profile`,

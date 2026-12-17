@@ -29,7 +29,6 @@ export function GET(request: Request) {
     headers: {
       Location: location,
       "Cache-Control": "no-store",
-      ...(!legacy && { "X-Robots-Tag": "noindex" }),
     },
   });
 }
