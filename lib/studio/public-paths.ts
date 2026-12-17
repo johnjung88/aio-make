@@ -8,6 +8,8 @@ import {
   workHref,
 } from "./catalog.ts";
 
+// app/sitemap.ts의 공개 경로 목록과 같은 규칙이다 — 한쪽을 바꾸면 다른 쪽도 맞춘다
+// (사이트맵 파일은 드라마 공개 브랜치와 겹치지 않게 따로 둔다, 12/17)
 export function publicStudioPaths(catalog?: Parameters<typeof studioWorks>[0]) {
   const works = studioWorks(catalog);
   return [
