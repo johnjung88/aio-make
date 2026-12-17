@@ -14,6 +14,7 @@ export type StudioVideo = {
   publishedAt: string;
   youtubeId?: string;
   instagramUrl?: string;
+  tiktokUrl?: string;
   siteVideoUrl?: string;
   thumbnail?: StudioImage;
   adDisclosure?: boolean;
@@ -136,6 +137,20 @@ export function isInstagramPost(value: string | undefined) {
   return pathname !== null && /^\/(p|reel|tv)\/[\w-]+\/?$/.test(pathname);
 }
 
+// 틱톡 영상 주소 `https://www.tiktok.com/@<계정>/video/<숫자>`만 받는다
+export function isTiktokVideo(value: string | undefined) {
+  if (!value || !URL.canParse(value)) return false;
+  const url = new URL(value);
+  return (
+    url.origin === "https://www.tiktok.com" &&
+    !url.username &&
+    !url.password &&
+    !url.search &&
+    !url.hash &&
+    /^\/@[\w.]+\/video\/\d+\/?$/.test(url.pathname)
+  );
+}
+
 export function youtubeWatch(id: string | undefined, short = false) {
   return id && youtubeIdPattern.test(id)
     ? "https://www.youtube.com/" + (short ? "shorts/" : "watch?v=") + id
@@ -149,6 +164,7 @@ function videoReady(video: StudioVideo, now: number) {
     Date.parse(video.publishedAt) <= now &&
     (!video.youtubeId || Boolean(youtubeWatch(video.youtubeId))) &&
     (!video.instagramUrl || isInstagramPost(video.instagramUrl)) &&
+    (!video.tiktokUrl || isTiktokVideo(video.tiktokUrl)) &&
     Boolean(video.youtubeId || video.instagramUrl || video.siteVideoUrl)
   );
 }
@@ -205,15 +221,23 @@ export function episodeState(episode: StudioEpisode, now = Date.now()) {
     .map((part) => {
       if (episode.mediaSource !== "episode-env") return part;
       const entry = media?.get(part.number);
+      // SNS 주소는 그 편 SNS 게시 시각부터만 낸다
+      const posted = Boolean(
+        part.snsScheduledAt && Date.parse(part.snsScheduledAt) <= now,
+      );
       const youtubeId =
-        part.snsScheduledAt &&
-        Date.parse(part.snsScheduledAt) <= now &&
-        youtubeWatch(entry?.youtubeId)
-          ? entry?.youtubeId
-          : undefined;
+        posted && youtubeWatch(entry?.youtubeId) ? entry?.youtubeId : undefined;
       return {
         ...part,
         youtubeId,
+        instagramUrl:
+          posted && isInstagramPost(entry?.instagramUrl)
+            ? entry?.instagramUrl
+            : undefined,
+        tiktokUrl:
+          posted && isTiktokVideo(entry?.tiktokUrl)
+            ? entry?.tiktokUrl
+            : undefined,
         siteVideoUrl: youtubeId ? undefined : entry?.previewVideo,
         thumbnail: entry?.poster
           ? { src: entry.poster, alt: "", width: 360, height: 640 }
@@ -348,8 +372,6 @@ export function recentStudioParts(
   catalog = studioCatalog,
   platform?: StudioPlatform,
 ) {
-  if (platform === "tiktok") return [];
-
   return studioWorks(catalog)
     .flatMap((work) =>
       work.episodes.flatMap((episode) =>
@@ -365,7 +387,9 @@ export function recentStudioParts(
         ? part.instagramUrl
         : platform === "youtube"
           ? part.youtubeId
-          : true,
+          : platform === "tiktok"
+            ? part.tiktokUrl
+            : true,
     )
     .sort(
       (a, b) =>

@@ -4,7 +4,12 @@ type EpisodeMedia = {
   previewVideo?: string;
   poster?: string;
   youtubeId?: string;
+  instagramUrl?: string;
+  tiktokUrl?: string;
 };
+
+const text = (value: unknown) =>
+  typeof value === "string" ? value : undefined;
 
 function blobUrl(value: unknown) {
   if (typeof value !== "string" || !URL.canParse(value)) return undefined;
@@ -42,7 +47,9 @@ export function readEpisodeMedia() {
     media.set(row.number, {
       previewVideo: blobUrl(row.previewVideo),
       poster: blobUrl(row.poster),
-      youtubeId: typeof row.youtubeId === "string" ? row.youtubeId : undefined,
+      youtubeId: text(row.youtubeId),
+      instagramUrl: text(row.instagramUrl),
+      tiktokUrl: text(row.tiktokUrl),
     });
   }
   return media;
