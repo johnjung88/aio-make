@@ -38,7 +38,14 @@ export async function POST(request: Request) {
         { status: 401 },
       );
     await setSession();
-    return NextResponse.json({ success: true });
+    const response = NextResponse.json({ success: true });
+    response.cookies.set("aio_internal", "1", {
+      path: "/",
+      maxAge: 63072000,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+    });
+    return response;
   } catch {
     return NextResponse.json(
       { error: "로그인 요청 형식을 확인해주세요" },

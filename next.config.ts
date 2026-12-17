@@ -34,7 +34,7 @@ const config: NextConfig = {
   },
   async headers() {
     return [
-      ...["/admin/:path*", "/api/:path*", "/go/:path*"].map((source) => ({
+      ...["/admin/:path*", "/api/:path*"].map((source) => ({
         source,
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
@@ -52,6 +52,14 @@ const config: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
         ],
+      },
+      {
+        source: "/go/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
+        source: "/go/a001/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
       },
     ];
   },
