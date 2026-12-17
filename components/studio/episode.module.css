@@ -976,7 +976,7 @@
 }
 .page :global(.pgrid a),
 .page :global(.pgrid span) {
-  height: 48px;
+  min-height: 48px;
   border-radius: 8px;
   display: grid;
   place-items: center;
@@ -999,6 +999,30 @@
 .page :global(.pgrid span) {
   color: #5c5b68;
   border: 1px dashed rgba(244, 243, 239, 0.12);
+}
+.page :global(.pgrid .upcoming) {
+  align-content: center;
+  gap: 3px;
+  padding: 6px 2px;
+  color: var(--muted);
+}
+.page :global(.pgrid .upcoming b) {
+  font: 700 15px/1 var(--bd);
+}
+.page :global(.pgrid .upcoming time) {
+  width: min-content;
+  font: 600 10.5px/1.25 var(--bd);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.page :global(.vbox > p) {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font: 600 17px/1.6 var(--bd);
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
 }
 .page :global(.full) {
   margin-top: 14px;

@@ -28,20 +28,24 @@ const origin = "http://127.0.0.1:" + port;
 let server;
 let exited;
 let passed = 0;
+// 지운 공개 일정 표의 글자
+const schedule = [
+  "공개 일정",
+  "유튜브 쇼츠",
+  "인스타 릴스",
+  "다음 공개",
+  "오늘 공개",
+  "합본 공개일 미정",
+];
+// 편 목록에 쓰는 사이트 공개 시각 「12/19 19:30」
+const opens = ({ publishedAt }) =>
+  `${Number(publishedAt.slice(5, 7))}/${Number(publishedAt.slice(8, 10))} ${publishedAt.slice(11, 16)}</time>`;
+const opensTime = (part) =>
+  `<time dateTime="${part.publishedAt}">` + opens(part);
 
 async function check(
   path,
-  {
-    rsc = false,
-    status = 200,
-    closed,
-    active,
-    rows,
-    youtube,
-    text,
-    waiting,
-    absent,
-  },
+  { rsc = false, status = 200, closed, active, youtube, text, waiting, absent },
 ) {
   const response = await fetch(origin + path, {
     headers: rsc ? { RSC: "1" } : undefined,
@@ -72,8 +76,11 @@ async function check(
     );
     if (part.youtubeId) assert.ok(!body.includes(part.youtubeId));
   }
-  if (text) assert.ok(body.replaceAll("<!-- -->", "").includes(text), path);
-  if (absent) assert.ok(!body.includes(absent), path);
+  const plain = body.replaceAll("<!-- -->", "");
+  for (const item of [text ?? []].flat())
+    assert.ok(plain.includes(item), `${path}: ${item} 없음`);
+  for (const item of [absent ?? []].flat())
+    assert.ok(!plain.includes(item), `${path}: ${item} 있음`);
   if (waiting) {
     assert.doesNotMatch(body, /<video\b|<iframe\b/);
     if (!rsc)
@@ -94,27 +101,6 @@ async function check(
     );
     assert.ok(!body.includes(item.previewVideo), path);
     assert.doesNotMatch(body, /<video\b/);
-  }
-  if (rows) {
-    assert.equal(
-      (body.match(/<tbody>[\s\S]*?<\/tbody>/)?.[0].match(/<tr\b/g) ?? [])
-        .length,
-      14,
-    );
-    for (const label of [
-      "사이트 공개",
-      "유튜브 쇼츠",
-      "틱톡",
-      "인스타 릴스",
-      "합본 공개일 미정",
-      "2편부터 사이트에서 먼저",
-      ...rows,
-    ]) {
-      assert.ok(
-        body.replaceAll("<!-- -->", "").includes(label),
-        `${path}: 일정에 ${label} 없음`,
-      );
-    }
   }
   if (path === "/sitemap.xml") {
     assert.ok(!body.includes("blob.vercel-storage.com"));
@@ -165,7 +151,7 @@ try {
   }
   assert.ok(listening, "로컬 Next 서버 시작 실패");
 
-  await setClock("2026-12-17T19:29:59+09:00");
+  await setClock("2026-12-18T01:59:59+09:00");
   for (const rsc of [false, true]) {
     await check(episode + "?part=2", {
       rsc,
@@ -176,22 +162,36 @@ try {
   }
   await check(work + "/2", { status: 404, closed: 1 });
   await check("/about", { closed: 1, text: "1화 공개 예정" });
-  await check(work, { closed: 1, rows: ["1편 공개 예정", "2편 공개 예정"] });
+  await check(work, { closed: 1, absent: schedule });
   await check("/sitemap.xml", { closed: 1 });
-  await setClock("2026-12-17T19:30:00+09:00");
+  // 의장 12/18 02:3x 「사이트 공개일만 써라 · 따로 빼지도 말아라」: 표 없이 편 목록 안에 사이트 공개 시각만
+  await setClock("2026-12-18T02:00:00+09:00");
   await check(work, {
     closed: 3,
-    youtube: 1,
-    rows: ["오늘 공개", "다음 공개", "3편 공개 예정"],
+    active: 1,
+    text: [opens(parts[2]) + "<br/>공개", ">3편</p>", ">14편</p>"],
+    absent: schedule,
   });
-  await check(episode + "?part=2", {
+  await check(episode + "?part=1", {
     closed: 3,
-    active: 2,
-    rows: ["오늘 공개", "다음 공개"],
+    active: 1,
+    text: [
+      "<b>3</b>" + opensTime(parts[2]),
+      "<b>14</b>" + opensTime(parts[13]),
+    ],
+    absent: schedule,
   });
+  await setClock("2026-12-18T02:10:00+09:00");
+  await check(work, { closed: 3, youtube: 1, absent: schedule });
+  await check(episode + "?part=2", { closed: 3, active: 2, absent: schedule });
   await check("/", { closed: 3 });
   await check("/about", { closed: 3, text: "1화 공개 중" });
   await check("/sitemap.xml", { closed: 3 });
+  await setClock("2026-12-18T19:29:59+09:00");
+  await check(episode + "?part=3", {
+    closed: 3,
+    text: ["3편<br/>" + opensTime(parts[2]) + " 공개"],
+  });
 
   for (const [time, closed, active] of [
     ["2026-12-18T19:29:59+09:00", 3, undefined],
@@ -207,25 +207,12 @@ try {
     await check("/", { rsc: true, closed });
     await check("/sitemap.xml", { closed });
   }
-  await setClock("2026-12-18T23:59:59+09:00");
-  for (const path of [work, episode]) {
-    await check(path + "?part=3", { closed: 4, active: 3, text: "오늘 공개" });
-  }
-  await setClock("2026-12-19T00:00:00+09:00");
-  for (const path of [work, episode]) {
-    await check(path + "?part=3", {
-      closed: 4,
-      active: 3,
-      absent: "오늘 공개",
-      text: "다음 공개",
-    });
-  }
   for (const part of parts.slice(3)) {
     const before = new Date(Date.parse(part.publishedAt) - 1000).toISOString();
     await setClock(before);
     await check(episode + "?part=" + part.number, {
       closed: part.number,
-      text: part.number + "편 공개 예정",
+      text: part.number + "편<br/>" + opensTime(part) + " 공개",
     });
     await setClock(part.publishedAt);
     await check(episode + "?part=" + part.number, {
