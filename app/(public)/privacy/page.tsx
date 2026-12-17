@@ -186,6 +186,11 @@ export default function Privacy() {
               "최근 광고 클릭 번호(Google·Meta·네이버)",
               "90일",
             ],
+            [
+              "aio_internal",
+              "운영자 기기 표시(이 기기의 방문은 통계와 광고 기록으로 보내지 않음)",
+              "2년",
+            ],
           ]}
         />
         <p>6. 방문·클릭 기록을 처리하는 사업자</p>
@@ -195,7 +200,7 @@ export default function Privacy() {
             ["Google LLC", "Google 애널리틱스, Google 태그 관리자, Google Ads"],
             ["Meta Platforms, Inc.", "메타 광고(픽셀·전환 API)"],
             ["(주)카카오", "카카오 픽셀"],
-            ["네이버(주)", "네이버 프리미엄 로그분석·전환추적(도입 시 적용)"],
+            ["네이버(주)", "네이버 애널리틱스, 네이버 광고 전환추적(도입 시 적용)"],
           ]}
         />
         <p>7. 거부 방법</p>
@@ -233,7 +238,10 @@ export default function Privacy() {
         </p>
         <ul>
           <li>
-            {PRIVACY_EFFECTIVE_DATE} 방문 경로 정보 구체화, 처리 위탁·국외 이전,
+            {PRIVACY_EFFECTIVE_DATE} 네이버 애널리틱스 도입, 운영자 기기 표시 쿠키 추가
+          </li>
+          <li>
+            2026년 12월 17일 방문 경로 정보 구체화, 처리 위탁·국외 이전,
             방문·클릭 기록 수집 사업자 추가(태그 설치와 같은 날 시행)
           </li>
           <li>2026년 10월 2일 최초 시행</li>

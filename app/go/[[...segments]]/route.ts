@@ -1,14 +1,34 @@
 import { NextResponse } from "next/server";
-import { shortLinkDestination } from "@/lib/tracking-config";
+import {
+  shortLinkDestination,
+  trackingAccounts,
+} from "@/lib/tracking-config";
+import { studioShortLinkDestination } from "@/lib/studio/short-links";
+
 export function GET(request: Request) {
   const url = new URL(request.url);
-  let segments: string[] = [];
+  const parts = url.pathname.slice(4).split("/");
+  const [channel, ...tail] = parts;
+  let legacy = false;
+  let location = "/";
   try {
-    segments = url.pathname.slice(4).split("/").map(decodeURIComponent);
+    legacy = Object.hasOwn(trackingAccounts, decodeURIComponent(channel));
   } catch {}
+  if (legacy) {
+    let segments: string[] = [];
+    try {
+      segments = parts.map(decodeURIComponent);
+    } catch {}
+    location = shortLinkDestination(segments, url.searchParams);
+  } else {
+    location = studioShortLinkDestination(channel, tail.join("/"));
+  }
   // A relative Location preserves the requesting host, including loopback previews.
   return new NextResponse(null, {
-    status: 307,
-    headers: { Location: shortLinkDestination(segments, url.searchParams), "Cache-Control": "no-store" },
+    status: legacy ? 307 : 302,
+    headers: {
+      Location: location,
+      "Cache-Control": "no-store",
+    },
   });
 }

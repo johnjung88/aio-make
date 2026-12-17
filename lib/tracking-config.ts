@@ -8,6 +8,11 @@ export const trackingSources: Readonly<Record<string, string>> = {
   fb: "facebook",
   th: "threads",
 };
+export const studioTrackingSources: Readonly<Record<string, string>> = {
+  ...trackingSources,
+  tt: "tiktok",
+};
+
 export const trackingPlacements = [
   "profile",
   "description",
