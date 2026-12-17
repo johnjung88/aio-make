@@ -80,7 +80,7 @@ test("사이트와 SNS 일정 14편은 한국 시각에 맞고 일정에는 미�
   for (const [index, row] of rows.entries()) {
     const number = index + 1;
     assert.equal(row.number, number);
-    // 의장 12/18: 1 · 2편 사이트 02:00 · 1편 SNS 새벽(04:00) · 2편부터 SNS 매일 19:30
+    // 의장 12/18: 1 · 2편 사이트 02:00 · 1편 SNS 02:10(실제 게시) · 2편부터 SNS 매일 19:30
     assert.equal(
       row.publishedAt,
       number <= 2
@@ -90,7 +90,7 @@ test("사이트와 SNS 일정 14편은 한국 시각에 맞고 일정에는 미�
     assert.equal(
       row.snsScheduledAt,
       number === 1
-        ? "2026-12-18T04:00:00+09:00"
+        ? "2026-12-18T02:10:00+09:00"
         : `2026-12-${16 + number}T19:30:00+09:00`,
     );
     assert.equal(row.open, number <= 2);
