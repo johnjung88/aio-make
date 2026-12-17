@@ -4,14 +4,17 @@ import {
   episodeHref,
   episodeLabel,
   episodeState,
+  nextEpisodeRelease,
   personHref,
   publicPerson,
   studioCast,
   studioChannels,
   studioSynopsis,
+  workHref,
   type StudioEpisode,
   type StudioWork,
 } from "@/lib/studio/catalog";
+import { episodePlayback } from "@/lib/studio/playback";
 import {
   ChannelCards,
   PlayIcon,
@@ -20,6 +23,10 @@ import {
   VideoCard,
 } from "./cards";
 import { ScrollRow } from "./scroll-row";
+import { NextPart, ReleaseSchedule } from "./episode-release";
+import { PlayerSlot } from "./player-slot";
+import { ReleaseRefresh } from "./release-refresh";
+import releaseStyles from "./episode-release.module.css";
 import { StudioChannelIcon } from "./shell";
 import styles from "./work.module.css";
 
@@ -39,13 +46,12 @@ function WorkEpisode({
       </li>
     );
   const href = episodeHref(work.slug, episode.number);
+  const still = episode.still ?? work.poster;
   return (
     <li className="er">
       <div className="erh">
         <Link className="erl" href={href}>
-          <span className="th">
-            {episode.still && <StudioPicture image={episode.still} />}
-          </span>
+          <span className="th">{still && <StudioPicture image={still} />}</span>
           <span className="en">{episode.number}화</span>
           {episode.title && <span className="et">{episode.title}</span>}
           <span className="st">
@@ -74,9 +80,7 @@ function WorkEpisode({
               {episode.number}화 전체 영상
             </Link>
           ) : (
-            <p className="full">
-              {episode.number}화 전체는 편이 모두 올라온 뒤 공개
-            </p>
+            !episode.mediaSource && <p className="full">합본 공개일 미정</p>
           )}
         </div>
       </details>
@@ -84,14 +88,32 @@ function WorkEpisode({
   );
 }
 
-export function WorkDetail({ work }: { work: StudioWork }) {
+export function WorkDetail({
+  work,
+  requested,
+}: {
+  work: StudioWork;
+  requested?: string | string[];
+}) {
   const first = work.episodes[0];
   const available = work.episodes.find(
     (episode) => episodeState(episode).status !== "planned",
   );
   const characters = studioCast(work);
+  const scheduled = work.episodes.find((episode) =>
+    episode.parts.some((part) => part.snsScheduledAt),
+  );
+  const now = Date.now();
+  const playback = scheduled && episodePlayback(scheduled, requested, now);
+  const active = playback?.active;
+  const next = playback?.next;
+  const caption = scheduled?.number + "화 · " + active?.label;
   return (
     <div className={styles.page}>
+      <ReleaseRefresh
+        checkedAt={now}
+        nextAt={nextEpisodeRelease(work.episodes, now)}
+      />
       <section
         className="whero band"
         aria-labelledby="h-work"
@@ -169,6 +191,58 @@ export function WorkDetail({ work }: { work: StudioWork }) {
           </div>
         </div>
       </section>
+      {active && (active.video.siteVideoUrl || playback?.embed) && (
+        <section className="band sec" aria-labelledby="h-watch">
+          <div className={`wrap ${releaseStyles.watch}`}>
+            <h2 id="h-watch">{caption}</h2>
+            <div className={releaseStyles.watchFrame}>
+              <PlayerSlot
+                caption={caption}
+                video={active.video.siteVideoUrl}
+                poster={active.video.thumbnail?.src}
+                embed={playback?.embed}
+                external={playback?.external}
+                videoId={
+                  work.slug + "-" + scheduled?.number + "-" + active.key
+                }
+                contentSlug={work.slug + "-" + scheduled?.number}
+                key={
+                  active.key +
+                  ":" +
+                  (playback?.embed ?? active.video.siteVideoUrl)
+                }
+              >
+                {playback?.embed && active.video.thumbnail && (
+                  <StudioPicture image={active.video.thumbnail} priority />
+                )}
+              </PlayerSlot>
+            </div>
+            {playback?.embed && playback.external && (
+              <a
+                className="ext"
+                href={playback.external}
+                target="_blank"
+                rel="noopener"
+              >
+                유튜브에서 보기
+              </a>
+            )}
+            {next && (
+              <NextPart
+                href={workHref(work.slug) + "?part=" + next.key}
+                label={next.label}
+              />
+            )}
+          </div>
+        </section>
+      )}
+      {scheduled && (
+        <div className="band sec">
+          <div className="wrap">
+            <ReleaseSchedule episode={scheduled} now={now} />
+          </div>
+        </div>
+      )}
       <section className="band sec" aria-labelledby="h-eps">
         <div className="wrap">
           <SectionHeading

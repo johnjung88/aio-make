@@ -45,6 +45,8 @@ test("첫 작품의 공개 1화, 공개 전 1화, 작품 없음에 맞춰 이동
   const catalog = structuredClone(studioCatalog);
   const [work] = catalog.works;
   const [episode] = work.episodes;
+  // 1화 영상은 운영에서 환경 변수로 받는다 — 이 시험은 편 자료의 유튜브 ID만으로 공개 여부를 본다
+  episode.mediaSource = undefined;
   const query =
     "?utm_source=tiktok&utm_medium=social&utm_campaign=post&utm_content=e1";
   episode.parts = [];

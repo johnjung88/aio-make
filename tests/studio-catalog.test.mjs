@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { studioCatalog } from "../content/studio/catalog.ts";
+import { media } from "./fixtures/studio-episode-media.mjs";
 import {
   episodeState,
+  episodeSchedule,
   episodeLabel,
+  firstEpisodeRelease,
+  nextKoreanMidnight,
   publicPerson,
   recentStudioParts,
   studioCast,
@@ -21,17 +25,22 @@ const part = (number, values = {}) => ({
   ...values,
 });
 
-test("초기 자료는 작품 하나, 예정 화 다섯, 계정 다섯, 게시 0", () => {
+test("초기 자료는 작품 하나, 1화 일정 14편, 계정 다섯, SNS 게시 0", () => {
   assert.equal(studioCatalog.works.length, 1);
-  assert.deepEqual(studioPeople().map(({ accountName }) => accountName), [
-    "채이", "우성", "카샤", "도현", "세라",
-  ]);
+  assert.deepEqual(
+    studioPeople().map(({ accountName }) => accountName),
+    ["채이", "우성", "카샤", "도현", "세라"],
+  );
   const work = studioWork("ai-boyfriend");
   assert.equal(work.episodes.length, 5);
   assert.equal(studioEpisode(work, "01"), undefined);
-  assert.equal(episodeLabel(work.episodes[0], true), "1화 공개 예정");
-  assert.deepEqual(recentStudioParts(), []);
-  assert.deepEqual(studioSynopsis(work), work.preReleaseSynopsis);
+  assert.equal(work.episodes[0].parts.length, 14);
+  assert.deepEqual(recentStudioParts(studioCatalog, "instagram"), []);
+  assert.deepEqual(recentStudioParts(studioCatalog, "youtube"), []);
+  assert.deepEqual(
+    studioSynopsis({ ...work, episodes: [] }),
+    work.preReleaseSynopsis,
+  );
   assertNoPrivateNames(studioSynopsis(work).join("\n"));
   assert.equal(publicPerson("babwoosung"), undefined);
   assert.equal(publicPerson("sera"), undefined);
@@ -41,9 +50,10 @@ test("한 편을 더하면 화 상태, 홈의 최근 편과 채널에서 함께 
   const catalog = structuredClone(studioCatalog);
   const work = studioWork("ai-boyfriend", catalog);
   const episode = studioEpisode(work, "1");
-  episode.parts.push(
+  delete episode.mediaSource;
+  episode.parts = [
     part(1, { instagramUrl: "https://www.instagram.com/reel/example/" }),
-  );
+  ];
   assert.equal(episodeLabel(episode), "공개 중 · 1편까지");
   assert.equal(recentStudioParts(catalog, "youtube").length, 1);
   assert.equal(recentStudioParts(catalog, "instagram").length, 1);
@@ -58,9 +68,93 @@ test("한 편을 더하면 화 상태, 홈의 최근 편과 채널에서 함께 
   assert.deepEqual(studioSynopsis(work), work.synopsis);
 });
 
+test("사이트와 SNS 일정 14편은 한국 시각에 맞고 일정에는 미디어 주소가 없다", (t) => {
+  t.after(() => delete process.env.STUDIO_EPISODE_MEDIA);
+  process.env.STUDIO_EPISODE_MEDIA = JSON.stringify(media);
+  const episode = studioWork("ai-boyfriend").episodes[0];
+  const rows = episodeSchedule(
+    episode,
+    Date.parse("2026-12-18T19:29:59+09:00"),
+  );
+  assert.equal(rows.length, 14);
+  for (const [index, row] of rows.entries()) {
+    const number = index + 1;
+    assert.equal(row.number, number);
+    // 의장 12/18: 1편은 SNS(04:00)와 함께 · 2편은 사이트 먼저(02:00) · 2편부터 SNS 매일 19:30
+    assert.equal(
+      row.publishedAt,
+      number === 1
+        ? "2026-12-18T04:00:00+09:00"
+        : number === 2
+          ? "2026-12-18T02:00:00+09:00"
+          : `2026-12-${15 + number}T19:30:00+09:00`,
+    );
+    assert.equal(
+      row.snsScheduledAt,
+      number === 1
+        ? "2026-12-18T04:00:00+09:00"
+        : `2026-12-${16 + number}T19:30:00+09:00`,
+    );
+    assert.equal(row.open, number <= 2);
+  }
+  assert.doesNotMatch(JSON.stringify(rows), /https?:|thumbnail|siteVideoUrl/);
+  assert.deepEqual(
+    episodeState(episode, Date.parse("2026-12-18T19:30:00+09:00")).parts.map(
+      ({ number }) => number,
+    ),
+    [1, 2, 3],
+  );
+});
+
+test("1화의 유효한 첫 공개 시각 전까지만 대기 화면을 열 수 있다", () => {
+  const work = studioWork("ai-boyfriend");
+  const first = work.episodes[0];
+  const boundary = Date.parse("2026-12-18T02:00:00+09:00");
+  assert.equal(firstEpisodeRelease(first, boundary - 1), boundary);
+  assert.equal(firstEpisodeRelease(first, boundary), undefined);
+  assert.equal(
+    firstEpisodeRelease({ ...first, number: 2 }, boundary - 1),
+    undefined,
+  );
+  assert.equal(
+    firstEpisodeRelease({ ...first, parts: [] }, boundary - 1),
+    undefined,
+  );
+  const invalid = {
+    ...first,
+    parts: [part(1, { publishedAt: "잘못된 날짜" })],
+  };
+  assert.equal(firstEpisodeRelease(invalid, boundary - 1), undefined);
+});
+
+test("오늘 공개는 한국 자정에 끝나고 이미 열린 편은 그대로 표시된다", (t) => {
+  t.after(() => delete process.env.STUDIO_EPISODE_MEDIA);
+  process.env.STUDIO_EPISODE_MEDIA = JSON.stringify(media);
+  const episode = studioWork("ai-boyfriend").episodes[0];
+  const midnight = Date.parse("2026-12-19T00:00:00+09:00");
+  assert.equal(nextKoreanMidnight(midnight - 1), midnight);
+  assert.equal(
+    nextKoreanMidnight(midnight),
+    Date.parse("2026-12-20T00:00:00+09:00"),
+  );
+  assert.deepEqual(
+    episodeSchedule(episode, midnight - 1)
+      .filter((row) => row.today)
+      .map((row) => row.number),
+    [1, 2, 3],
+  );
+  const after = episodeSchedule(episode, midnight);
+  assert.equal(
+    after.some((row) => row.today),
+    false,
+  );
+  assert.equal(after.find((row) => row.number === 3).open, true);
+});
+
 test("결번, 중복, 미게시와 허용 목록 밖 링크는 공개 범위를 넓히지 않는다", () => {
   const episode = {
     ...studioWork("ai-boyfriend").episodes[0],
+    mediaSource: undefined,
     expectedParts: 3,
     parts: [
       part(3),
@@ -116,10 +210,15 @@ test("미공개 계정, 유사 외부 주소, 중복 게시물은 인물 상세�
   assert.equal(publicPerson(person.slug, catalog), undefined);
 });
 
-import { assertNoPrivateNames, privateNamePatterns } from "./support/private-names.mjs";
+import {
+  assertNoPrivateNames,
+  privateNamePatterns,
+} from "./support/private-names.mjs";
 
 test("비공개 이름 검수는 HTML과 이스케이프된 문자열에서 표식을 찾는다", () => {
-  const patterns = privateNamePatterns('["우성|카샤|도현|채이|세라|가상배역누리", "가상배역마루", "AI 세라"]');
+  const patterns = privateNamePatterns(
+    '["우성|카샤|도현|채이|세라|가상배역누리", "가상배역마루", "AI 세라"]',
+  );
   assertNoPrivateNames('<img alt="우성 카샤 도현 채이 세라">', patterns);
   assert.throws(
     () => assertNoPrivateNames('<img alt="가상배역누리">', patterns),

@@ -1,4 +1,5 @@
-import type { StudioCatalog } from "../../lib/studio/catalog.ts";
+import "server-only";
+import type { StudioCatalog, StudioPart } from "../../lib/studio/catalog.ts";
 
 const accounts = [
   {
@@ -71,6 +72,32 @@ const still = (name: string) => ({
   height: 1000,
 });
 
+// 의장 12/18 01:38 「1화 1편은 sns 에 게시 / 2편은 사이트에서 등록」 · 00:03 「1편은 … 새벽중 개시. 2편부터는 매일 오후 7시 30분」
+// 1편은 선공개 없이 SNS 시각에 사이트에도 열고, 2편은 지금 사이트에 먼저 연다.
+// N+1편은 N편 SNS 게시 때 사이트에 먼저 연다(3편 = 12/18 19:30 … 14편 = 12/29 19:30)
+const secondSiteOpen = "2026-12-18T02:00:00+09:00";
+const firstSns = "2026-12-18T04:00:00+09:00";
+const firstEpisodeParts: StudioPart[] = Array.from(
+  { length: 14 },
+  (_, index) => {
+    const number = index + 1;
+    return {
+      number,
+      published: true,
+      publishedAt:
+        number === 1
+          ? firstSns
+          : number === 2
+            ? secondSiteOpen
+            : "2026-12-" + (15 + number) + "T19:30:00+09:00",
+      snsScheduledAt:
+        number === 1
+          ? firstSns
+          : "2026-12-" + (16 + number) + "T19:30:00+09:00",
+    };
+  },
+);
+
 export const studioCatalog: StudioCatalog = {
   works: [
     {
@@ -107,7 +134,9 @@ export const studioCatalog: StudioCatalog = {
       episodes: Array.from({ length: 5 }, (_, i) => ({
         number: i + 1,
         stage: i === 0 ? "in-production" : "planned",
-        parts: [],
+        parts: i === 0 ? firstEpisodeParts : [],
+        mediaSource: i === 0 ? "episode-env" : undefined,
+        expectedParts: i === 0 ? firstEpisodeParts.length : undefined,
       })),
       cast: [],
     },
@@ -133,7 +162,7 @@ export const studioCatalog: StudioCatalog = {
       handle: "@aio.make.studio",
       label: "인스타그램",
       profileUrl: "https://www.instagram.com/aio.make.studio/",
-      workIntro: "릴스 · 1화부터 차례로",
+      workIntro: "릴스 · 준비 중",
       followLabel: "인스타그램에서 팔로우",
     },
     {
@@ -141,7 +170,7 @@ export const studioCatalog: StudioCatalog = {
       handle: "@aio.make.studio",
       label: "유튜브",
       profileUrl: "https://www.youtube.com/@aio.make.studio",
-      workIntro: "쇼츠 · 1화부터 차례로",
+      workIntro: "쇼츠 · 매일 19:30 예정",
       followLabel: "유튜브에서 구독",
     },
     {
@@ -149,7 +178,7 @@ export const studioCatalog: StudioCatalog = {
       handle: "@aiomakestudio",
       label: "틱톡",
       profileUrl: "https://www.tiktok.com/@aiomakestudio",
-      workIntro: "틱톡 · 1화부터 차례로",
+      workIntro: "틱톡 · 매일 19:30 예정",
       followLabel: "틱톡에서 팔로우",
     },
   ],
