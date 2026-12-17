@@ -72,6 +72,10 @@ const still = (name: string) => ({
   height: 1000,
 });
 
+// 의장 12/18: 1 · 2편을 사이트에 먼저 열고 1편 SNS는 새벽, 2편부터 SNS는 매일 19:30.
+// N+1편은 N편 SNS 게시 때 사이트에 먼저 연다(3편 = 12/18 19:30 … 14편 = 12/29 19:30)
+const firstSiteOpen = "2026-12-18T02:00:00+09:00";
+const firstSns = "2026-12-18T04:00:00+09:00";
 const firstEpisodeParts: StudioPart[] = Array.from(
   { length: 14 },
   (_, index) => {
@@ -79,8 +83,14 @@ const firstEpisodeParts: StudioPart[] = Array.from(
     return {
       number,
       published: true,
-      publishedAt: "2026-12-" + Math.max(17, 15 + number) + "T19:30:00+09:00",
-      snsScheduledAt: "2026-12-" + (16 + number) + "T19:30:00+09:00",
+      publishedAt:
+        number <= 2
+          ? firstSiteOpen
+          : "2026-12-" + (15 + number) + "T19:30:00+09:00",
+      snsScheduledAt:
+        number === 1
+          ? firstSns
+          : "2026-12-" + (16 + number) + "T19:30:00+09:00",
     };
   },
 );

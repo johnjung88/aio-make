@@ -78,6 +78,10 @@ export function EpisodePlayer({
                     video={active.video.siteVideoUrl}
                     poster={active.video.thumbnail?.src}
                     external={external}
+                    videoId={
+                      work.slug + "-" + episode.number + "-" + active.key
+                    }
+                    contentSlug={work.slug + "-" + episode.number}
                     key={
                       active.key + ":" + (embed ?? active.video.siteVideoUrl)
                     }

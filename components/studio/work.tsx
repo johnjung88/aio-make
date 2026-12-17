@@ -202,6 +202,10 @@ export function WorkDetail({
                 poster={active.video.thumbnail?.src}
                 embed={playback?.embed}
                 external={playback?.external}
+                videoId={
+                  work.slug + "-" + scheduled?.number + "-" + active.key
+                }
+                contentSlug={work.slug + "-" + scheduled?.number}
                 key={
                   active.key +
                   ":" +

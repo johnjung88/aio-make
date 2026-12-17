@@ -158,7 +158,8 @@ export function SiteTracking({ pathname }: { pathname: string }) {
                 played = true;
                 track("aio_video_play", {
                   video_id: id,
-                  content_slug: pageTracking(pathname).slug,
+                  content_slug:
+                    frame.dataset.contentSlug || pageTracking(pathname).slug,
                 });
               };
               const player = youtubePlayer(api, frame, { onStateChange: state });

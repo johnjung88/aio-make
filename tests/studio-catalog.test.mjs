@@ -80,11 +80,19 @@ test("사이트와 SNS 일정 14편은 한국 시각에 맞고 일정에는 미�
   for (const [index, row] of rows.entries()) {
     const number = index + 1;
     assert.equal(row.number, number);
+    // 의장 12/18: 1 · 2편은 사이트 먼저(02:00) · 1편 SNS 새벽(04:00) · 2편부터 SNS 매일 19:30
     assert.equal(
       row.publishedAt,
-      `2026-12-${Math.max(17, 15 + number)}T19:30:00+09:00`,
+      number <= 2
+        ? "2026-12-18T02:00:00+09:00"
+        : `2026-12-${15 + number}T19:30:00+09:00`,
     );
-    assert.equal(row.snsScheduledAt, `2026-12-${16 + number}T19:30:00+09:00`);
+    assert.equal(
+      row.snsScheduledAt,
+      number === 1
+        ? "2026-12-18T04:00:00+09:00"
+        : `2026-12-${16 + number}T19:30:00+09:00`,
+    );
     assert.equal(row.open, number <= 2);
   }
   assert.doesNotMatch(JSON.stringify(rows), /https?:|thumbnail|siteVideoUrl/);
@@ -99,7 +107,7 @@ test("사이트와 SNS 일정 14편은 한국 시각에 맞고 일정에는 미�
 test("1화의 유효한 첫 공개 시각 전까지만 대기 화면을 열 수 있다", () => {
   const work = studioWork("ai-boyfriend");
   const first = work.episodes[0];
-  const boundary = Date.parse("2026-12-17T19:30:00+09:00");
+  const boundary = Date.parse("2026-12-18T02:00:00+09:00");
   assert.equal(firstEpisodeRelease(first, boundary - 1), boundary);
   assert.equal(firstEpisodeRelease(first, boundary), undefined);
   assert.equal(
@@ -131,7 +139,7 @@ test("오늘 공개는 한국 자정에 끝나고 이미 열린 편은 그대로
     episodeSchedule(episode, midnight - 1)
       .filter((row) => row.today)
       .map((row) => row.number),
-    [3],
+    [1, 2, 3],
   );
   const after = episodeSchedule(episode, midnight);
   assert.equal(

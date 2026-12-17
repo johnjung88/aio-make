@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { loadYoutube, youtubePlayer } from "@/components/tracking";
+import { track } from "@/lib/tracking-events";
 import styles from "./episode-release.module.css";
 
 export function PlayerSlot({
@@ -10,6 +11,8 @@ export function PlayerSlot({
   video,
   poster,
   external,
+  videoId,
+  contentSlug,
   children,
 }: {
   embed?: string;
@@ -17,11 +20,15 @@ export function PlayerSlot({
   video?: string;
   poster?: string;
   external?: string;
+  // 시청 시작 이벤트(aio_video_play) 값 — 사이트 영상은 videoId, 유튜브는 영상 ID를 쓴다
+  videoId?: string;
+  contentSlug?: string;
   children?: React.ReactNode;
 }) {
   const [loaded, setLoaded] = useState(false);
   const [notice, setNotice] = useState<"delayed" | "failed">();
   const host = useRef<HTMLDivElement>(null);
+  const played = useRef(false);
   useEffect(() => {
     const container = host.current;
     if (!embed || !loaded || !container) return;
@@ -35,6 +42,8 @@ export function PlayerSlot({
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allowFullscreen = true;
     iframe.src = url.href;
+    // components/tracking.tsx가 유튜브 재생 이벤트에 이 값을 싣는다
+    if (contentSlug) iframe.dataset.contentSlug = contentSlug;
     container.appendChild(iframe);
     let player: ReturnType<typeof youtubePlayer> | undefined;
     let active = true;
@@ -73,7 +82,7 @@ export function PlayerSlot({
       player?.destroy();
       iframe.remove();
     };
-  }, [caption, embed, loaded]);
+  }, [caption, contentSlug, embed, loaded]);
 
   return (
     <>
@@ -88,6 +97,14 @@ export function PlayerSlot({
           controls
           playsInline
           preload="none"
+          onPlay={() => {
+            if (played.current || !videoId || !contentSlug) return;
+            played.current = true;
+            track("aio_video_play", {
+              video_id: videoId,
+              content_slug: contentSlug,
+            });
+          }}
           onError={() => setNotice("failed")}
         />
       ) : (
