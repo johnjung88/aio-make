@@ -306,12 +306,8 @@ export function WorkDetail({
       )}
       <section className="band sec" aria-labelledby="h-ch">
         <div className="wrap">
-          <SectionHeading
-            id="h-ch"
-            title="AIO MAKE STUDIO 채널"
-            kicker="릴스 · 쇼츠 · 틱톡"
-          />
-          <ChannelCards work={work} />
+          <SectionHeading id="h-ch" title="AIO MAKE STUDIO 채널" />
+          <ChannelCards />
         </div>
       </section>
       <section className="band cb" aria-label="협업">

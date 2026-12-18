@@ -1,4 +1,4 @@
-/* 채널 칸 — 「함께하는 사이트」(PartnerCards) 줄과 같은 꼴: 왼쪽 그림 · 오른쪽 이름과 한 줄 */
+/* 채널 칸 — 「함께하는 사이트」(PartnerCards) 줄과 같은 꼴: 왼쪽 채널 그림(public/studio/ch_*.jpg) · 오른쪽 채널 이름과 @계정 */
 .list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -25,42 +25,19 @@
 
 .thumb {
   flex: none;
-  display: grid;
-  place-items: center;
   width: clamp(112px, 11vw, 150px);
   aspect-ratio: 2.2;
   border-radius: 8px;
   overflow: hidden;
   background: var(--ink3);
-  color: #fff;
 }
 
 .thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 45%;
-  filter: brightness(0.62) saturate(0.6);
+  filter: brightness(0.78) saturate(0.8);
   transition: filter 0.3s;
-}
-
-.thumb svg {
-  width: 30px;
-  height: 30px;
-}
-
-/* 그 채널에 올린 편이 아직 없을 때만 채널 색 칸 */
-.instagram:not(:has(img)) {
-  background: linear-gradient(135deg, #f9a03f, #e1306c 55%, #833ab4);
-}
-
-.youtube:not(:has(img)) {
-  background: #d00;
-}
-
-.tiktok:not(:has(img)) {
-  background: #111;
-  border: 1px solid var(--line);
 }
 
 .text {
@@ -88,10 +65,6 @@
   font-size: 14px;
   line-height: 1.5;
   color: var(--muted);
-}
-
-.intro {
-  white-space: nowrap;
 }
 
 .card:hover {
