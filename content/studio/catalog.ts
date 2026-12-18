@@ -163,7 +163,12 @@ export const studioCatalog: StudioCatalog = {
       handle: "@aio.make.studio",
       label: "인스타그램",
       profileUrl: "https://www.instagram.com/aio.make.studio/",
-      workIntro: "릴스 · 매일 19:30 예정",
+      thumbnail: {
+        src: "/studio/ch_instagram.jpg",
+        alt: "AIO MAKE STUDIO 인스타그램",
+        width: 660,
+        height: 300,
+      },
       followLabel: "인스타그램에서 팔로우",
     },
     {
@@ -171,7 +176,12 @@ export const studioCatalog: StudioCatalog = {
       handle: "@aio.make.studio",
       label: "유튜브",
       profileUrl: "https://www.youtube.com/@aio.make.studio",
-      workIntro: "쇼츠 · 매일 19:30 예정",
+      thumbnail: {
+        src: "/studio/ch_youtube.jpg",
+        alt: "AIO MAKE STUDIO 유튜브",
+        width: 660,
+        height: 300,
+      },
       followLabel: "유튜브에서 구독",
     },
     {
@@ -179,7 +189,12 @@ export const studioCatalog: StudioCatalog = {
       handle: "@aiomakestudio",
       label: "틱톡",
       profileUrl: "https://www.tiktok.com/@aiomakestudio",
-      workIntro: "틱톡 · 매일 19:30 예정",
+      thumbnail: {
+        src: "/studio/ch_tiktok.jpg",
+        alt: "AIO MAKE STUDIO 틱톡",
+        width: 660,
+        height: 300,
+      },
       followLabel: "틱톡에서 팔로우",
     },
   ],
