@@ -194,9 +194,11 @@ export function ChannelCards({ work }: { work?: StudioWork }) {
               <span className={channelStyles.text}>
                 <b className="ext">
                   <StudioChannelIcon platform={channel.platform} />
-                  {channel.label} {channel.handle}
+                  {channel.label}
                 </b>
-                <span>{channel.workIntro}</span>
+                <span>
+                  {channel.handle} · {channel.workIntro}
+                </span>
               </span>
             </a>
           </li>
