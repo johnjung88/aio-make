@@ -192,15 +192,22 @@ try {
     ],
     absent: schedule,
   });
-  // 채널 칸: 1편 인스타 · 틱톡 주소는 SNS 게시(02:10) 전에는 없고 뒤에는 있다
+  // 채널 칸(의장 12/18 05시 「이런식으로」 — 함께하는 사이트 줄 꼴): 카드는 채널 프로필로만 잇고 게시물 주소는 내지 않는다
+  const profiles = [
+    "https://www.instagram.com/aio.make.studio/",
+    "https://www.youtube.com/@aio.make.studio",
+    "https://www.tiktok.com/@aiomakestudio",
+  ];
   await check("/", {
     closed: 3,
+    text: profiles,
     absent: [media[0].instagramUrl, media[0].tiktokUrl],
   });
   await setClock("2026-12-18T02:10:00+09:00");
   await check("/", {
     closed: 3,
-    text: [media[0].instagramUrl, media[0].tiktokUrl],
+    text: profiles,
+    absent: [media[0].instagramUrl, media[0].tiktokUrl],
   });
   await check(work, { closed: 3, youtube: 1, absent: schedule });
   await check(episode + "?part=2", { closed: 3, active: 2, absent: schedule });

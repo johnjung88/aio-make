@@ -502,76 +502,6 @@
 }
 
 /* ④ 채널 */
-.page :global(.chs) {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 22px);
-}
-.page :global(.ch) {
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: clamp(18px, 2vw, 26px);
-  background: var(--ink2);
-}
-.page :global(.chh) {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  text-align: center;
-}
-.page :global(.channel-name) {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.page :global(.chh svg) {
-  width: 26px;
-  height: 26px;
-  flex: none;
-}
-.page :global(.chh b) {
-  font: 800 20px/1.2 var(--hd);
-}
-.page :global(.chh .ext) {
-  font: 500 15px/1 var(--bd);
-  color: var(--soft);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: rgba(244, 243, 239, 0.35);
-}
-.page :global(.chh:hover .ext),
-.page :global(.chh:hover b) {
-  color: var(--lav);
-}
-.page :global(.three) {
-  display: grid;
-  grid-template-columns: repeat(3, 118px);
-  gap: 10px;
-}
-.page :global(.three .vid .pic) {
-  border-radius: 8px;
-}
-.page :global(.three .vid p) {
-  margin-top: 8px;
-  font-size: 13px;
-}
-.page :global(.three .tri) {
-  width: 24px;
-  height: 24px;
-}
-@media (min-width: 761px) {
-  .page :global(.three) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .page :global(.three .vid .pic) {
-    aspect-ratio: 4/5;
-  }
-  .page :global(.three .vid img) {
-    object-position: 50% 30%;
-  }
-}
 
 /* ⑤ 함께하는 사이트 */
 .page :global(.routes) {
@@ -783,18 +713,12 @@
     border-radius: 3px;
     background: var(--paper);
   }
-  .page :global(.chs),
   .page :global(.routes) {
     grid-template-columns: 1fr;
   }
-  .page :global(.chs:not(:has(.three))) {
-    grid-auto-rows: 1fr;
-  }
+
   .page :global(.rt .th) {
     width: 86px;
-  }
-  .page :global(.three) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .page :global(.partner-band) {
