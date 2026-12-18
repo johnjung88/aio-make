@@ -224,7 +224,7 @@ export function StudioHome() {
           </ul>
         </div>
       </section>
-      <section className="band sec partner-band" aria-labelledby="h-sis">
+      <section className="band sec" aria-labelledby="h-sis">
         <div className="wrap">
           <SectionHeading id="h-sis" title="함께하는 사이트" />
           <PartnerCards />

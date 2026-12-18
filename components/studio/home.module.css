@@ -721,6 +721,3 @@
     width: 86px;
   }
 }
-.page :global(.partner-band) {
-  padding-top: clamp(8px, 1vw, 16px);
-}
