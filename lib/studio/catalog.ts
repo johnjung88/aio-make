@@ -96,7 +96,6 @@ export type StudioCatalog = {
     handle: string;
     label: string;
     profileUrl: string;
-    thumbnail: StudioImage;
     followLabel: string;
   }[];
   partners: {

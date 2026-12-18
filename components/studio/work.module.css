@@ -864,9 +864,6 @@
   .page :global(.wtxt) {
     container: work-intro / inline-size;
   }
-  .page :global([aria-labelledby="h-ch"] > .wrap) {
-    container: work-channels / inline-size;
-  }
   @container work-intro (min-width: 428px) {
     .page :global(.acts .chlinks) {
       display: grid;

@@ -17,7 +17,6 @@ import {
 } from "@/lib/studio/catalog";
 import { episodePlayback } from "@/lib/studio/playback";
 import {
-  ChannelCards,
   PlayIcon,
   SectionHeading,
   StudioPicture,
@@ -304,12 +303,6 @@ export function WorkDetail({
           </div>
         </section>
       )}
-      <section className="band sec" aria-labelledby="h-ch">
-        <div className="wrap">
-          <SectionHeading id="h-ch" title="AIO MAKE STUDIO 채널" />
-          <ChannelCards />
-        </div>
-      </section>
       <section className="band cb" aria-label="협업">
         <div className="wrap">
           <Link

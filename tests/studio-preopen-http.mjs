@@ -192,23 +192,25 @@ try {
     ],
     absent: schedule,
   });
-  // 채널 칸(의장 12/18 05시 「이런식으로」 — 함께하는 사이트 줄 꼴): 카드는 채널 프로필로만 잇고 게시물 주소는 내지 않는다
+  // 채널 칸은 지웠다(의장 12/18 17시 「이부분 그냥 아이에 깔끔하게 삭제해라」) — 채널 프로필 주소는 바닥글에만 남고 게시물 주소는 내지 않는다
   const profiles = [
     "https://www.instagram.com/aio.make.studio/",
     "https://www.youtube.com/@aio.make.studio",
     "https://www.tiktok.com/@aiomakestudio",
   ];
+  const noChannelSection = ["AIO MAKE STUDIO 채널", 'aria-labelledby="h-ch"'];
   await check("/", {
     closed: 3,
     text: profiles,
-    absent: [media[0].instagramUrl, media[0].tiktokUrl],
+    absent: [media[0].instagramUrl, media[0].tiktokUrl, ...noChannelSection],
   });
   await setClock("2026-12-18T02:10:00+09:00");
   await check("/", {
     closed: 3,
     text: profiles,
-    absent: [media[0].instagramUrl, media[0].tiktokUrl],
+    absent: [media[0].instagramUrl, media[0].tiktokUrl, ...noChannelSection],
   });
+  await check(work, { closed: 3, text: profiles, absent: noChannelSection });
   await check(work, { closed: 3, youtube: 1, absent: schedule });
   await check(episode + "?part=2", { closed: 3, active: 2, absent: schedule });
   await check("/", { closed: 3 });

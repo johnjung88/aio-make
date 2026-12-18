@@ -3,14 +3,12 @@ import Link from "next/link";
 import {
   personHref,
   publicPerson,
-  studioChannels,
   studioPartners,
   type StudioImage,
   type StudioPerson,
   type StudioPart,
 } from "@/lib/studio/catalog";
 import { StudioChannelIcon } from "./shell";
-import channelStyles from "./channel-cards.module.css";
 
 export function StudioPicture({
   image,
@@ -152,36 +150,6 @@ export function PartnerCards({ reverse = false }: { reverse?: boolean }) {
             <span>
               <b className="ext">{partner.heading}</b>
               <span>{partner.description}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-// 채널 칸: 「함께하는 사이트」 줄과 같은 꼴(의장 12/18 05시 「이런식으로 나오게 해라」)
-// 그림 = 채널마다 만든 그림(의장 15:4x 「sns 계정 박스에 들어간 이미지 만들어서 넣어」) · 글은 채널 이름과 @계정만 · 카드 전체가 채널 프로필로
-export function ChannelCards() {
-  return (
-    <ul className={channelStyles.list}>
-      {studioChannels.map((channel) => (
-        <li key={channel.platform}>
-          <a
-            className={channelStyles.card}
-            href={channel.profileUrl}
-            target="_blank"
-            rel="noopener"
-          >
-            <span className={channelStyles.thumb}>
-              <StudioPicture image={channel.thumbnail} sizes="150px" />
-            </span>
-            <span className={channelStyles.text}>
-              <b className="ext">
-                <StudioChannelIcon platform={channel.platform} />
-                {channel.label}
-              </b>
-              <span>{channel.handle}</span>
             </span>
           </a>
         </li>

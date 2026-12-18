@@ -13,7 +13,6 @@ import {
 } from "@/lib/studio/catalog";
 import { ReleaseRefresh } from "./release-refresh";
 import {
-  ChannelCards,
   PartnerCards,
   PersonCard,
   PlayIcon,
@@ -223,12 +222,6 @@ export function StudioHome() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-      <section className="band sec" aria-labelledby="h-ch">
-        <div className="wrap">
-          <SectionHeading id="h-ch" title="AIO MAKE STUDIO 채널" />
-          <ChannelCards />
         </div>
       </section>
       <section className="band sec partner-band" aria-labelledby="h-sis">
