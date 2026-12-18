@@ -5,7 +5,12 @@
   gap: clamp(12px, 1.6vw, 20px);
 }
 
+.list > li {
+  display: flex;
+}
+
 .card {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: clamp(12px, 1.4vw, 18px);
@@ -22,8 +27,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: clamp(96px, 8vw, 124px);
-  aspect-ratio: 1.6;
+  width: clamp(112px, 11vw, 150px);
+  aspect-ratio: 2.2;
   border-radius: 8px;
   overflow: hidden;
   background: var(--ink3);
@@ -59,21 +64,22 @@
 }
 
 .text {
+  flex: 1;
   min-width: 0;
 }
 
 .text b {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 7px;
-  font: 700 clamp(15px, 1.2vw, 17px) / 1.4 var(--bd);
+  display: block;
+  font: 700 clamp(16px, 1.3vw, 18px) / 1.4 var(--bd);
+  white-space: nowrap;
 }
 
 .text b svg {
+  display: inline-block;
   width: 18px;
   height: 18px;
-  flex: none;
+  margin-right: 7px;
+  vertical-align: -3px;
 }
 
 .text > span {
@@ -104,5 +110,9 @@
 
   .thumb {
     width: 86px;
+  }
+
+  .text {
+    text-align: center;
   }
 }
