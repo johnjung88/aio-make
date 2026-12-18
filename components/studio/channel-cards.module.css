@@ -1,0 +1,108 @@
+/* 채널 칸 — 「함께하는 사이트」(PartnerCards) 줄과 같은 꼴: 왼쪽 그림 · 오른쪽 이름과 한 줄 */
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 18px);
+  min-height: 96px;
+  padding: 14px clamp(14px, 1.6vw, 20px) 14px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+
+.thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 8vw, 124px);
+  aspect-ratio: 1.6;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ink3);
+  color: #fff;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: brightness(0.62) saturate(0.6);
+  transition: filter 0.3s;
+}
+
+.thumb svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* 그 채널에 올린 편이 아직 없을 때만 채널 색 칸 */
+.instagram:not(:has(img)) {
+  background: linear-gradient(135deg, #f9a03f, #e1306c 55%, #833ab4);
+}
+
+.youtube:not(:has(img)) {
+  background: #d00;
+}
+
+.tiktok:not(:has(img)) {
+  background: #111;
+  border: 1px solid var(--line);
+}
+
+.text {
+  min-width: 0;
+}
+
+.text b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+  font: 700 clamp(15px, 1.2vw, 17px) / 1.4 var(--bd);
+}
+
+.text b svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.text > span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.card:hover {
+  border-color: rgba(169, 155, 255, 0.5);
+  background: var(--ink2);
+}
+
+.card:hover .thumb img {
+  filter: none;
+}
+
+.card:hover b {
+  color: var(--lav);
+}
+
+@media (max-width: 760px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .thumb {
+    width: 86px;
+  }
+}

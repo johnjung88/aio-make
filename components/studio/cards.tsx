@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  episodeHref,
   personHref,
   publicPerson,
   recentStudioParts,
@@ -13,6 +12,7 @@ import {
   type StudioPart,
 } from "@/lib/studio/catalog";
 import { StudioChannelIcon } from "./shell";
+import channelStyles from "./channel-cards.module.css";
 
 export function StudioPicture({
   image,
@@ -162,55 +162,46 @@ export function PartnerCards({ reverse = false }: { reverse?: boolean }) {
   );
 }
 
+// 채널 칸: 「함께하는 사이트」 줄과 같은 꼴(의장 12/18 05시 「이런식으로 나오게 해라」)
+// 그림 = 그 채널에 마지막으로 올린 편 표지, 없으면 채널 색 칸 · 카드 전체가 채널 프로필로
 export function ChannelCards({ work }: { work?: StudioWork }) {
   return (
-    <div className="chs">
+    <ul className={channelStyles.list}>
       {studioChannels.map((channel) => {
-        const parts = recentStudioParts(undefined, channel.platform)
-          .filter((item) => !work || item.work === work.slug)
-          .slice(0, 3);
+        const latest = recentStudioParts(undefined, channel.platform).find(
+          (item) => !work || item.work === work.slug,
+        );
+        const image = latest?.part.thumbnail;
         return (
-          <div className="ch" key={channel.platform}>
+          <li key={channel.platform}>
             <a
+              className={channelStyles.card}
               href={channel.profileUrl}
               target="_blank"
               rel="noopener"
-              className="chh"
             >
-              <span className="channel-name">
-                <StudioChannelIcon platform={channel.platform} />
-                <b>{channel.label}</b>
+              <span
+                className={
+                  channelStyles.thumb + " " + channelStyles[channel.platform]
+                }
+              >
+                {image ? (
+                  <StudioPicture image={image} sizes="124px" />
+                ) : (
+                  <StudioChannelIcon platform={channel.platform} />
+                )}
               </span>
-              <span className="ext">{channel.handle}</span>
+              <span className={channelStyles.text}>
+                <b className="ext">
+                  <StudioChannelIcon platform={channel.platform} />
+                  {channel.label} {channel.handle}
+                </b>
+                <span>{channel.workIntro}</span>
+              </span>
             </a>
-            {work && (
-              <p className="ds">
-                《{work.title}》 <span className="b">{channel.workIntro}</span>
-              </p>
-            )}
-            {parts.length > 0 && (
-              <ul className="three">
-                {parts.map(({ work, episode, part }) => (
-                  <li key={episodeHref(work, episode, part.number)}>
-                    <VideoCard
-                      part={part}
-                      label={episode + "화 · " + part.number + "편"}
-                      href={
-                        channel.platform === "instagram"
-                          ? part.instagramUrl!
-                          : channel.platform === "tiktok"
-                            ? part.tiktokUrl!
-                            : "https://www.youtube.com/shorts/" + part.youtubeId
-                      }
-                      external
-                    />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }
