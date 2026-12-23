@@ -35,6 +35,24 @@ import {
 import { saveInquiry } from "../lib/inquiry-submit.ts";
 import { inquiryList, inquiryDetail, localDb } from "../lib/local-store.ts";
 
+test("an account with its own landing page keeps its campaign on that page", () => {
+  for (const [key, source] of [
+    ["ig", "instagram"],
+    ["th", "threads"],
+  ]) {
+    assert.equal(
+      shortLinkDestination(["a016", key], new URLSearchParams()),
+      "/?utm_source=" +
+        source +
+        "&utm_medium=social&utm_campaign=a016_againsera&utm_term=profile",
+    );
+  }
+  assert.equal(
+    shortLinkDestination(["a016", "bad"], new URLSearchParams()),
+    "/contact",
+  );
+});
+
 test("short links construct five UTMs from approved identifiers and reject every malformed component", () => {
   for (const [key, source] of Object.entries({
     yt: "youtube",
