@@ -1,6 +1,11 @@
 /** Add an account here when its public campaign is approved. */
 export const trackingAccounts: Readonly<Record<string, string>> = {
   a001: "a001_aio_contents",
+  a016: "a016_againsera",
+};
+/** Where a valid link lands when it is not the contact page. */
+export const trackingLandings: Readonly<Record<string, string>> = {
+  a016: "/",
 };
 export const trackingSources: Readonly<Record<string, string>> = {
   yt: "youtube",
@@ -78,5 +83,8 @@ export function shortLinkDestination(
   });
   if (placement) params.set("utm_term", placement);
   if (content) params.set("utm_content", contentId);
-  return fallback + "?" + params.toString();
+  const landing = Object.hasOwn(trackingLandings, account)
+    ? trackingLandings[account]
+    : fallback;
+  return landing + "?" + params.toString();
 }
