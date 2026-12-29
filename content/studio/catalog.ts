@@ -138,6 +138,22 @@ export const studioCatalog: StudioCatalog = {
         parts: i === 0 ? firstEpisodeParts : [],
         mediaSource: i === 0 ? "episode-env" : undefined,
         expectedParts: i === 0 ? firstEpisodeParts.length : undefined,
+        // 의장 12/28 「3. 응」 — 1화 전체 영상은 14편 SNS 게시 시각(12/30 19:30)부터
+        ...(i === 0
+          ? {
+              fullVideo: {
+                published: true as const,
+                publishedAt: "2026-12-30T19:30:00+09:00",
+                youtubeId: "gNg7-7erfC8",
+                thumbnail: {
+                  src: "/studio/ep1-full.jpg",
+                  alt: "",
+                  width: 360,
+                  height: 640,
+                },
+              },
+            }
+          : {}),
       })),
       cast: [],
     },
