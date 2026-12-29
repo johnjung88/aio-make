@@ -293,3 +293,28 @@ test("공개 계정 다섯의 인스타그램 주소를 대조한다", () => {
   );
   assert.ok(studioPeople().every((person) => person.posts.length === 0));
 });
+
+test("1화 전체 영상은 12/30 19:30부터 열린다", async () => {
+  const episode = studioCatalog.works[0].episodes[0];
+  const before = process.env.STUDIO_EPISODE_MEDIA;
+  process.env.STUDIO_EPISODE_MEDIA = JSON.stringify(
+    Array.from({ length: 14 }, (_, index) => ({
+      number: index + 1,
+      youtubeId: "abcdefghijk",
+    })),
+  );
+  try {
+    assert.equal(
+      episodeState(episode, Date.parse("2026-12-30T19:29:59+09:00")).fullVideo,
+      undefined,
+    );
+    assert.equal(
+      episodeState(episode, Date.parse("2026-12-30T19:30:00+09:00")).fullVideo
+        ?.youtubeId,
+      "gNg7-7erfC8",
+    );
+  } finally {
+    if (before === undefined) delete process.env.STUDIO_EPISODE_MEDIA;
+    else process.env.STUDIO_EPISODE_MEDIA = before;
+  }
+});
